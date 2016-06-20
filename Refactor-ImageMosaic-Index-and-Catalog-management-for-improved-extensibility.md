@@ -46,19 +46,19 @@ _This section is used to make sure your proposal is complete (did you remember d
    * ⚠️ Review and merge
 
 
-## Extract CatalogManager into an interface ##
+## Remove CatalogManager ##
 
-`CatalogManager` is currently responsible for managing a number of aspects of the GranuleCatalog, including creating the index schema, creating the index, updating the catalog with new coverages, etc. In order to allow some extensibility in these operations an interface will be extracted from CatalogManager (and the current implementation will become the default.
+`CatalogManager` is not a useful class with a singular purpose. Much of its functionality is in static utility methods. 
 
-## Delegate coverage acceptance to CatalogManager ##
+## Delegate coverage acceptance to a new GranuleAcceptor API ##
 
-Currently coverages that don't meet certain requirements aren't added to the ImageMosaic catalog (incompatible band models, incompatible CRS). This proposal moves these checks from `ImageMosaicConfigHandler` to `CatalogManager` where they can be overridden by future implementations.
+Currently coverages that don't meet certain requirements aren't added to the ImageMosaic catalog (incompatible band models, incompatible CRS). This proposal moves these checks to a new interface called GranuleAcceptor.
 
-* Before: ImageMosaicConfigHandler can reject rasters from the mosaic for a number of reasons (eg. incompatible color model, different CRSs).
+* Before: CatalogManager can reject rasters from the mosaic for a number of reasons (eg. incompatible color model, different CRSs).
 
   ```Java
-    ImageMosaicConfigHandler {
-      void updateConfiguration() {
+    CatalogManager {
+      void updateCatalog() {
         ...
         ///just an example of current code
         if (Utils.checkColorModels(colorModel, palette, actualCM)) {
@@ -71,28 +71,15 @@ Currently coverages that don't meet certain requirements aren't added to the Ima
     }
   ```
 
-* After: Whether a raster should be included or excluded from a mosaic is delegated to the CatalogManager
+* After: Whether a raster should be included or excluded from a mosaic is delegated to a new interface named GranuleAcceptor. ImageMosaicWalker uses this class to determine whether the granule it's handling should be added to the mosaic.
 
-  ```Java
-    public interface CatalogManager {
-      public boolean accepts(GridCoverage2DReader coverage, File fileBeingProcessed, MosaicConfigurationBean config, RasterManager rasterManager);
-    }
-    
-    ImageMosaicConfigHandler {
-      private CatalogManager catalogManager;
-      void updateConfiguration() {
-        ...
-        //delegate acceptance/rejection
-        if (catalogManager.accepts(coverage, fileBeingProcessed, config)) {
-          return null;
-        }
-      }
-    }
-  ```
+![Granule acceptor class diagram](http://i.imgur.com/mnIvNoi.png)
 
-## Pre-Process Granule Footprints in a Separate Method ##
+## Use PropertiesCollectors to set granule bounding box  ##
 
-CatalogManager will be updated to have a method to pre-process the footprints of granules when they're being added to the catalog.
+Use the existing PropertiesCollector interface to set the index feature geometry for each granule (eg. the bounding box of incoming granules) 
+rather than handling it separately. This will allow future implementations to pre-process the granule envelope without the need for an additional
+interface.
 
 * Before: Granule footprint is added to the index as is:
 
@@ -106,22 +93,56 @@ CatalogManager will be updated to have a method to pre-process the footprints of
     }
    ```
 
-* After: Granule footprint is pre-processed by a method:
+* After: PropertiesCollector is used to process granule envelope.
+
+## Refactor PropertiesCollector for improved type safety ##
+
+With the additional responsibility of PropertiesCollectors, the interface should be re-arranged slightly for improved type safety.
+Currently there are a number of `collect` methods, with no guarantees that they are called in any order. This should be consolidated to 
+one method.
+
+* Before: PropertiesCollector has a number of methods with no guarantees about how they're called 
+
+  ```Java
+  public abstract class PropertiesCollector  {
+
+  	public PropertiesCollector collect(final File  file){
+  		return this;
+  	}
+  	
+  	public PropertiesCollector collect(final ImageReader  imageReader){
+  		return this;
+  	}
+  	
+  	public PropertiesCollector collect(final GridCoverage2DReader  gridCoverageReader){
+  		return this;
+  	}		
+  	
+  	abstract public void setProperties(final SimpleFeature feature);
+  	
+  	abstract public void setProperties(final Map<String,Object> map);
+
+  }
+  ```
+  
+Clients are calling these methods however they like:
+
+  ```Java
+  pc.collect(fileBeingProcessed).collect(inputReader).setProperties(feature);
+  pc.reset();
+  ```
+    
+* After: Consolidated to one collect method:
 
     ```Java
-    CatalogManager {
-        updateCatalog(...) {
-            ...lots of code elided
-            //we set the geom attribute for the incoming granule
-            feature.setAttribute(indexSchema.getGeometryDescriptor().getLocalName(),
-                this.processGranuleEnvelope(
-                      coverageReader.getOriginalEnvelope(),
-                      geometryDescriptor,
-                      mosaicConfiguration,
-                      inputReader);
-        }
-
-        protected Geometry processGranuleEnvelope(Envelope coverageEnvelope, GeometryDescriptor propName,
-            MosaicConfigurationBean mosaicConfig, GridCoverage2DReader inputReader);
+    public abstract class PropertiesCollector  {
+    
+      public PropertiesCollector collect(
+        File  file, 
+        ImageReader reader, 
+        GridCoverage2DReader coverageReader
+        SimpleFeature feature,
+        Map<String, Object> propertyMap);
+      }
     }
-   ```
+    ```
