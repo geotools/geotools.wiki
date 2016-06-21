@@ -9,7 +9,7 @@
 
 The proposal expands on gt-mosaic's current abilities for customizing index and catalog management. Some of the use cases for this proposal:
 
-* Allow future implementations to subvert the ColorModel and heterogenous CRS limitations.
+* Allow future implementations to subvert the heterogenous CRS limitations.
 * Pre-process coverage footprints before being added to the mosaic index
 
 ## Status
