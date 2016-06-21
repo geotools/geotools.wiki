@@ -39,7 +39,7 @@ _This section is used to make sure your proposal is complete (did you remember d
 1. DT: ✅ Removed CatalogManager
 2. DT: ✅ Implemented GranuleAcceptInterface and SPI
 3. DT: ✅ Implemented GranuleGeometry and SPI
-4. DT: ✅ Pull request
+4. DT: ⚠️  Pull request (waiting on proposal being accepted)
 5. SG: Review (subject to this proposal being accepted)
 6. DT: User guide documentation upgrade
 
