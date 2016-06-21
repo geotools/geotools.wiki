@@ -2,7 +2,7 @@
 * Discussion: <http://osgeo-org.1560.x6.nabble.com/Proposal-Refactor-ImageMosaic-index-management-td5271633.html>
 * Tracker: <https://osgeo-org.atlassian.net/browse/GEOT-5392>
 * TLDR: Refactor ImageMosaic catalog management for improved extensibility
-* Branch: <https://github.com/dvntucker/geotools/tree/im_api_refactor>
+* Branch: <https://github.com/dvntucker/geotools/tree/granule_acceptors>
 * See also the [original proposal](https://github.com/geotools/geotools/wiki/Refactor-ImageMosaic-for-extensibility), which had a much larger scope
 
 ## Description ##
