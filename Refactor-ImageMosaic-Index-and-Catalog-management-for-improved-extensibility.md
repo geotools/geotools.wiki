@@ -36,15 +36,12 @@ Voting:
 
 _This section is used to make sure your proposal is complete (did you remember documentation?) and has enough paid or volunteer time lined up to be a success. Use initials to indicate volunteer, or :warning: where volunteer is needed. Proposals that lack resources to be successful are unlikely to be approved._
 
-1. DT: Introduce refactoring on feature branch
-   
-   * JG: Initial review
-   * :warning: Final review and merge (subject to this proposal being accepted)
-
-2. DT: Update documentation as necessary
-
-   * ⚠️ Review and merge
-
+1. DT: ✅ Removed CatalogManager
+2. DT: ✅ Implemented GranuleAcceptInterface and SPI
+3. DT: ✅ Implemented GranuleGeometry and SPI
+4. DT: ✅ Pull request
+5. SG: Review (subject to this proposal being accepted)
+6. DT: User guide documentation upgrade
 
 ## Remove CatalogManager ##
 
