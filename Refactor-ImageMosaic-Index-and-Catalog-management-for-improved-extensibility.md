@@ -103,3 +103,42 @@ This proposal adds a GranuleGeometryHandler for potentially pre-processing this 
     geometryHandler.handleGeometry(
         inputReader, feature, indexSchema imageMosaicConfiguration);
     ```
+
+    ```Java
+    /**
+     * Handle setting the geometry of the index feature for incoming granules
+     */
+    public interface GranuleGeometryHandler {
+    
+        /**
+         * Handle the case of a regular grid coverage being added to the mosaic. In the default case
+         * this is generally just taking the envelope from the coverage and adding it to the target
+         * feature.
+         * @param inputReader input reader of the incoming granule
+         * @param feature target index feature
+         * @param indexSchema schema of the index
+         * @param mosaicConfigurationBean the mosaic configuration
+         */
+        void handleGeometry(GridCoverage2DReader inputReader, SimpleFeature feature,
+                SimpleFeatureType indexSchema, MosaicConfigurationBean mosaicConfigurationBean);
+    
+        /**
+         * Handle the case of a structured grid coverage being added to the mosaic. In the default case
+         * this is just copying the geometry feature from the incoming granule.
+         *
+         * @param inputReader input reader of the incoming granule
+         * @param targetFeature the target index feature
+         * @param targetFeatureType the index schema
+         * @param inputFeature the incoming granule feature
+         * @param inputFeatureType the incoming coverage schema
+         * @param mosaicConfiguration the mosaic configuration
+         */
+        void handleGeometry(
+                StructuredGridCoverage2DReader inputReader,
+                SimpleFeature targetFeature,
+                SimpleFeatureType targetFeatureType,
+                SimpleFeature inputFeature,
+                SimpleFeatureType inputFeatureType,
+                MosaicConfigurationBean mosaicConfiguration);
+    }
+    ```
