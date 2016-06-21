@@ -75,11 +75,14 @@ Currently coverages that don't meet certain requirements aren't added to the Ima
 
 ![Granule acceptor class diagram](http://i.imgur.com/mnIvNoi.png)
 
-## Use PropertiesCollectors to set granule bounding box  ##
+## Create a GranuleGeometryHandler interface  ##
 
-Use the existing PropertiesCollector interface to set the index feature geometry for each granule (eg. the bounding box of incoming granules) 
-rather than handling it separately. This will allow future implementations to pre-process the granule envelope without the need for an additional
-interface.
+Currently the incoming granule geometry is handled one of two ways:
+
+- For most coverage types the coverage's envelope is taken from the coverage reader and used in the index.
+- For structured coverages, all the coverage feature attributes are copied directly and used in the image mosaic feature.
+
+This proposal adds a GranuleGeometryHandler for potentially pre-processing this geometry (in case we need to reproject it).
 
 * Before: Granule footprint is added to the index as is:
 
@@ -93,56 +96,10 @@ interface.
     }
    ```
 
-* After: PropertiesCollector is used to process granule envelope.
-
-## Refactor PropertiesCollector for improved type safety ##
-
-With the additional responsibility of PropertiesCollectors, the interface should be re-arranged slightly for improved type safety.
-Currently there are a number of `collect` methods, with no guarantees that they are called in any order. This should be consolidated to 
-one method.
-
-* Before: PropertiesCollector has a number of methods with no guarantees about how they're called 
-
-  ```Java
-  public abstract class PropertiesCollector  {
-
-  	public PropertiesCollector collect(final File  file){
-  		return this;
-  	}
-  	
-  	public PropertiesCollector collect(final ImageReader  imageReader){
-  		return this;
-  	}
-  	
-  	public PropertiesCollector collect(final GridCoverage2DReader  gridCoverageReader){
-  		return this;
-  	}		
-  	
-  	abstract public void setProperties(final SimpleFeature feature);
-  	
-  	abstract public void setProperties(final Map<String,Object> map);
-
-  }
-  ```
-  
-Clients are calling these methods however they like:
-
-  ```Java
-  pc.collect(fileBeingProcessed).collect(inputReader).setProperties(feature);
-  pc.reset();
-  ```
-    
-* After: Consolidated to one collect method:
+* After: Granule footprint is processed before being added to the index:
 
     ```Java
-    public abstract class PropertiesCollector  {
-    
-      public PropertiesCollector collect(
-        File  file, 
-        ImageReader reader, 
-        GridCoverage2DReader coverageReader
-        SimpleFeature feature,
-        Map<String, Object> propertyMap);
-      }
-    }
+    GranuleGeometryHandler geometryHandler = this.getGeometryHandler();
+    geometryHandler.handleGeometry(
+        inputReader, feature, indexSchema imageMosaicConfiguration);
     ```
