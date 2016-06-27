@@ -17,7 +17,7 @@ and https://sourceforge.net/p/geotools/mailman/message/32457750/
    adding a hint or connection param "use_wfs_legacy_naming"
    making WFSDataStore#createTypeNames() work with the hint while cooking up the names
 
-Default behaviour should be wfs legacy naming.
+   Default behaviour should be wfs legacy naming.
 
 * count() not using resultType=hits  (GEOT-5222)
    (old WFS did)
