@@ -5,11 +5,9 @@ and https://sourceforge.net/p/geotools/mailman/message/32457750/
 
 ## Outstanding issues with WFS-NG that prevent the removal of the deprecated WFS module
 
-* Verify works now with these servers:
-http://www502.regione.toscana.it/wmsraster/com.rt.wms.RTmap/wms?service=WFS&map=wmstest&request=GetCapabilities
-and http://www502.regione.toscana.it/wfsvector/com.rt.wfs.RTmap/wfs?service=WFS&request=GetCapabilities
+* Make unit test proving backwards compatibility (feeding config file for old wfs)
 
-* Make unit test proving backwards compatibility (feeding config file)
+* MapServer issues (GEOS-7607)
 
 * Naming compatibility issue (GEOT-4883)
 
@@ -29,5 +27,5 @@ Default behaviour should be wfs legacy naming.
 ## Other (non-blocking issues) WFS-NG
 
  * GEOT-4914 (Very Minor)
- * GEOT-5246 (Complex Features - unsupported by old WFS module anyway) 
  * GEOT-5132 - encoding spatial filters (WFS 2.0- unsupported by old WFS module anyway)
+ * GEOT-5246 (Complex Features - unsupported by old WFS module anyway) 
