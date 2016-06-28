@@ -24,7 +24,7 @@ Choose one of:
 
 Voting:
 
-* Andrea Aime: +1
+* Andrea Aime: +0
 * Ben Caradoc-Davies: +1
 * Christian Mueller: 
 * Ian Turton: 
