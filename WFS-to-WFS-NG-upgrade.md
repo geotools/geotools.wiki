@@ -26,6 +26,5 @@ and https://sourceforge.net/p/geotools/mailman/message/32457750/
 
 ## Other (non-blocking issues) WFS-NG
 
- * GEOT-4914 (Very Minor)
  * GEOT-5132 - encoding spatial filters (WFS 2.0- unsupported by old WFS module anyway)
  * GEOT-5246 (Complex Features - unsupported by old WFS module anyway) 
