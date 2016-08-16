@@ -7,11 +7,26 @@ There are two problems with JAI:
 * The Binary License / Research License is not open source
 * The project has been abandoned by Oracle
 
-In 2015 we took the first step on this road - [replacing the Vecmath](Replace-Vecmath) library used for matrix calculations. This allows GeoTools to be used, on a pure open source platform, for vector processing tasks. The next step is Replacing JAI allowing GeoTools to provide a similar freedom to those working with raster data.
+In 2015 we took the first step on this road - [replacing the Vecmath](Replace-Vecmath) library used for matrix calculations. This allows GeoTools to be used, on a pure open source platform, for vector processing tasks.
+
+The next step is Replacing JAI allowing GeoTools to provide a similar freedom to those working with raster data.
+
+The JAI-Ext project (from GeoSolutions) appears to be a front-runner to replace JAI for LocationTech use as it has already rewritten functionality for geospatial raster use. We have discussed the initial scope Simone Giannecchini (JAI-Ext project lead) on what it would take to make this a standalone project being extra careful about avoiding potential encumbrances.
+
+# Game Plan
+
+The larger picture (beyond just a proposal for a new project) is a three step joint initiative:
+
+* Raster Processing Engine API (LocationTech): definition of raster-processing-api
+* Raster Processing Engine (LocationTech) : reference pure-java implementation
+* Raster Processing Wrapper (OSGeo) : benchmark jai-wrapper implementation
+* GeoTools Replace JAI (OSGeo): migrate to raster processing engine api and coordinate transition affected projects (GeoServer, GeoNode, uDig, GeoScript, etc...)
+
+The advantage of this game plan is the ability to benchmark raster processing engine against java advanced imaging and confirm performance targets are met. By supporting the raster-processing-engine api each project can transition at their own pace.
 
 # Scope
 
-Create a *Tile Processing Engine*:
+Create a *Raster Processing Engine*:
 
 * New modern Java API
 * Pure Java implementation
