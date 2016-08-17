@@ -15,12 +15,12 @@ The JAI-Ext project (from GeoSolutions) appears to be a front-runner to replace 
 
 # Game Plan
 
-The larger picture (beyond just a proposal for a new project) is a three step joint initiative:
+The larger picture (beyond just a proposal for a new project) is a four step joint initiative:
 
-* Raster Processing Engine API (LocationTech): definition of raster-processing-api
-* Raster Processing Engine (LocationTech) : reference pure-java implementation
-* Raster Processing Wrapper (OSGeo) : benchmark jai-wrapper implementation
-* GeoTools Replace JAI (OSGeo): migrate to raster processing engine api and coordinate transition affected projects (GeoServer, GeoNode, uDig, GeoScript, etc...)
+1. Raster Processing Engine API (LocationTech): definition of raster-processing-api
+2. Raster Processing Engine (LocationTech) : reference pure-java implementation
+3. Raster Processing Wrapper (OSGeo) : benchmark jai-wrapper implementation
+4. GeoTools Replace JAI (OSGeo): migrate to raster processing engine api and coordinate transition affected projects (GeoServer, GeoNode, uDig, GeoScript, etc...)
 
 The advantage of this game plan is the ability to benchmark raster processing engine against java advanced imaging and confirm performance targets are met. By supporting the raster-processing-engine api each project can transition at their own pace.
 
