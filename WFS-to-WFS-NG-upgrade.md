@@ -5,11 +5,11 @@ and https://sourceforge.net/p/geotools/mailman/message/32457750/
 
 ## Outstanding issues with WFS-NG that prevent the removal of the deprecated WFS module
 
-* Make unit test proving backwards compatibility (feeding config file for old wfs)
+* :white_check_mark: Make unit test proving backwards compatibility (feeding config file for old wfs)
 
-* MapServer issues (GEOS-7607)
+* :white_check_mark: MapServer issues (GEOS-7607)
 
-* Naming compatibility issue (GEOT-4883)
+* :white_check_mark: Naming compatibility issue (GEOT-4883)
 
   (Andrea)
    "contribute a little utility wrapping store based on the GeoServer one that does the same thing as RetypingDataStore, but centralized in one place, and optional, only for those that actually need to do GML encoding. A DataUtilities.makeGmlCompatible(DataStore) -> DataStore of sorts."
@@ -19,10 +19,10 @@ and https://sourceforge.net/p/geotools/mailman/message/32457750/
 
    Default behaviour should be wfs legacy naming.
 
-* count() not using resultType=hits  (GEOT-5222)
+* :white_check_mark: count() not using resultType=hits  (GEOT-5222)
    (old WFS did)
 
-* proper exception reporting (GEOT-5134)
+* :white_check_mark: proper exception reporting (GEOT-5134)
 
 ## Other (non-blocking issues) WFS-NG
 
