@@ -4,7 +4,6 @@ The following are proposals considered by the GeoTools community, following our 
 
 Recently modified proposals are first:
 -   [Refactor ImageMosaic Index management for improved extensibility](Refactor-ImageMosaic-Index-and-Catalog-management-for-improved-extensibility)
--   [Z order control during map production](Z-order-control-during-map-production) - waiting docs
 -   [stroke dasharray as an expression](stroke dasharray as an expression) - in progress
 
 Completed
@@ -28,6 +27,7 @@ Proposals that have been approved and completed are listed under the release in 
     -   [Replace Vecmath](Replace-Vecmath)
 
 -   [JAI-EXT integration in GeoTools](JAI-EXT-integration-in-GeoTools)
+-   [Z order control during map production](Z-order-control-during-map-production)
 -   [ComplexFeature Parsing and Building
     Support](ComplexFeature-Parsing-and-Building-Support)
 -   [Add delete support on
