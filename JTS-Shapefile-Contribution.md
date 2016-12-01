@@ -9,7 +9,7 @@ To: Martin Davis
 Thanks Martin:
 
 We are happy to help, you have permission to redistribute the GeoTools 2.0.x code
-contained in org.locationtech.jtstest.testbuilder.io.shapefile under a BSD-3 license below:
+contained in [org.locationtech.jtstest.testbuilder.io.shapefile](https://github.com/locationtech/jts/tree/master/modules/app/src/main/java/org/locationtech/jtstest/testbuilder/io/shapefile) under a BSD-3 license below:
 
 * https://www.osgeo.org/sites/osgeo.org/files/Page/osgeo-bsd-license.txt
 
