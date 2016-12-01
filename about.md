@@ -3,42 +3,37 @@
 -   GeoTools is run by the Project Management Committee (PMC) (a group of volunteers who have made
     significant contributions to the project.)
 -   GeoTools is managed through an open [development
-    process](http://docs.codehaus.org/display/GEOT/Home), with public
-    [collaboration](http://docs.codehaus.org/display/GEOTOOLS/Mailing+Lists) on [new
-    ideas](http://docs.codehaus.org/display/GEOTOOLS/RnD). [Project
-    communication](http://docs.codehaus.org/display/GEOT/3+Communication) is [open to
-    all](http://docs.codehaus.org/display/GEOTOOLS/IRC+Logs), and we welcome new
-    [contributions](http://docs.codehaus.org/display/GEOTOOLS/How+to+Help).
+    process](http://docs.geotools.org/latest/developer/), with public
+    [collaboration](http://docs.geotools.org/latest/developer/communication.html) on [new
+    ideas](https://github.com/geotools/geotools/wiki/Proposals). We welcome new
+    [contributions](https://github.com/geotools/geotools/blob/master/CONTRIBUTING.md).
 -   In 2006, the GeoTools PMC decided to join the [Open Source Geospatial
-    Foundation](http://www.osgeo.org/) (OSGeo). Since that time, GeoTools has been following the
-    incubation process of OSGeo.
+    Foundation](http://www.osgeo.org/) (OSGeo), graduating in 2007.
 
 These pages collect information about the GeoTools project and the developers who work on GeoTools.
 See [this page](Graduate-from-OSGeo) for more information.
 
 -   [Birthday Coders](birthday-coders)
--   [Contact](http://docs.codehaus.org/display/GEOTOOLS/Contact)
--   [Feature List](http://docs.codehaus.org/display/GEOTOOLS/Feature+List)
--   [Formal Correspondence](http://docs.codehaus.org/display/GEOTOOLS/Formal+Correspondence)
--   [History](http://docs.codehaus.org/display/GEOTOOLS/History)
--   [How to Help](http://docs.codehaus.org/display/GEOTOOLS/How+to+Help)
--   [News](http://docs.codehaus.org/display/GEOTOOLS/News)
+-   [Feature List](http://docs.geotools.org/latest/userguide/geotools.html#core-features)
+-   [Formal Correspondence](Formal+Correspondence)
+-   [News](http://geotoolsnews.blogspot.ca)
 -   [OSGeo Membership](OSGeo-Membership)
--   [Papers and Presentations](http://docs.codehaus.org/display/GEOTOOLS/Papers+and+Presentations)
--   [Powered By](http://docs.codehaus.org/display/GEOTOOLS/Powered+By)
 -   [Screenshots](Screenshots)
--   [Team](http://docs.codehaus.org/display/GEOTOOLS/Team)
--   [Thanks](http://docs.codehaus.org/display/GEOTOOLS/Thanks)
--   [Websites](http://docs.codehaus.org/display/GEOTOOLS/Websites)
+-   [Team](https://github.com/orgs/geotools/people)
 
+Archived on [old.geotools.org](http://old.geotools.org):
 
+-   [Contact](http://old.geotools.org/Contact_57762.html)
+-   [History](http://old.geotools.org/History_8301.html)
+-   [How to Help](http://old.geotools.org/How-to-Help_691.html)
+-   [Papers and Presentations](http://old.geotools.org/Papers-and-Presentations_26808.html)
+-   [Powered By](http://old.geotools.org/Powered-By_19144.html)
+-   [Thanks](http://old.geotools.org/Thanks_9159.html)
+-   [Websites](http://old.geotools.org/Websites_8155.html)
 
 ### [Web Resources](http://docs.codehaus.org/display/GEOTOOLS/Web+Resources) 
 
--   [Issue Tracker](http://jira.codehaus.org/secure/BrowseProject.jspa?id=10270)
--   [SVN Repository](http://svn.osgeo.org/geotools)
--   [Source Forge GeoTools](http://sourceforge.net/projects/geotools/)
--   [Geotools CIA](http://cia.navi.cx/stats/project/geotools)
+-   [GitHub](http://github.com/geotools/geotools) (previously [svn](http://svn.osgeo.org/geotools) )
+-   [Issue Tracker](https://osgeo-org.atlassian.net/projects/GEOT/summary)
 -   [Maven Repository](http://download.osgeo.org/webdav/geotools/)
--   Modules - down
-
+-   [Source Forge GeoTools](http://sourceforge.net/projects/geotools/)
