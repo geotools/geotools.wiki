@@ -2,12 +2,13 @@ The GeoServer application can be extended to work with multiple styling language
 
 While some features (3d extrusions, camera and lighting angle) are not suitable for use by GeoServer the rest of it looks quite fun.
 
-
+  
 References:
-
+  
 [https://www.mapbox.com/mapbox-gl-style-spec/](https://www.mapbox.com/mapbox-gl-style-spec/)
-
+  
 [https://boundlessgeo.com/2017/01/using-mapbox-style-objects-open-layers/](https://boundlessgeo.com/2017/01/using-mapbox-style-objects-open-layers/)
+  
 Rough planning:
 * Focus on styling a single layer using a mapbox style
   + Requires a parser for mapbox style capable of producing the internal geotools style objects; package as a geotools community module.
