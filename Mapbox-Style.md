@@ -8,8 +8,8 @@ References:
 [https://boundlessgeo.com/2017/01/using-mapbox-style-objects-open-layers/](https://boundlessgeo.com/2017/01/using-mapbox-style-objects-open-layers/)
 Rough planning:
 * Focus on styling a single layer using a mapbox style
-* * Requires a parser for mapbox style capable of producing the internal geotools style objects; package as a geotools community module.
-* * Setup geoserver extension and integration for new style format
+* + Requires a parser for mapbox style capable of producing the internal geotools style objects; package as a geotools community module.
+* + Setup geoserver extension and integration for new style format
 * Whole map styling (optional)
-* * LayerGroup defines both an order of layers, and the style associated with each layer - this information can be defined from a single mapbox style
-* * (Optional) Consider offering SLD the same ability to define a LayerGroup
+* + LayerGroup defines both an order of layers, and the style associated with each layer - this information can be defined from a single mapbox style
+* + (Optional) Consider offering SLD the same ability to define a LayerGroup
