@@ -1,18 +1,63 @@
+* Contact: [jrbeckwith](https://github.com/jrbeckwith), [jody](https://github.com/jodygarnett), [Matt ]
+* Tracker: <https://osgeo-org.atlassian.net/browse/GEOT-1234>
+* TLDR: Style generator support for mapbox style specification
+* Branch: <https://github.com/geotools/geotools/tree/matrix>
+
+# Description
+
 The GeoServer application can be extended to work with multiple styling languages (SLD, CSS, YSLD). Mapbox has recently defined an open standard for drawing vector tiles that has been picked up by not only their own software but by the OpenLayers team. Initial investigation into this standard shows that it is a "whole" map standard similar to "sld" describing both the layers that make up the map, and the symbology used to represent them visually.
 
 While some features (3d extrusions, camera and lighting angle) are not suitable for use by GeoServer the rest of it looks quite fun.
-
   
 References:
   
 [https://www.mapbox.com/mapbox-gl-style-spec/](https://www.mapbox.com/mapbox-gl-style-spec/)
   
 [https://boundlessgeo.com/2017/01/using-mapbox-style-objects-open-layers/](https://boundlessgeo.com/2017/01/using-mapbox-style-objects-open-layers/)
-  
+
+# Status
+
+Choose one of:
+
+* [x] Under Discussion
+* [ ] In Progress
+* [ ] Completed
+* [ ] Rejected,
+* [ ] Deferred
+
+Voting:
+
+* Andrea Aime
+* Ben Caradoc-Davies
+* Christian Mueller
+* Ian Turton
+* Justin Deoliveira
+* Jody Garnett
+* Simone Giannecchini
+
+# Tasks
+
+_This section is used to make sure your proposal is complete (did you remember documentation?) and has enough paid or volunteer time lined up to be a success. Use initials to indicate volunteer, or :warning: where volunteer is neededs. Proposals that lack resources to be successful are unlikely to be approved._
+
 Rough planning:
 * Focus on styling a single layer using a mapbox style
-  + Requires a parser for mapbox style capable of producing the internal geotools style objects; package as a geotools community module.
-  + Setup geoserver extension and integration for new style format
+  
+  * Requires a parser for mapbox style capable of producing the internal geotools style objects; package as a geotools community module.
+  *  Setup geoserver extension and integration for new style format
+
 * Whole map styling (optional)
-  + LayerGroup defines both an order of layers, and the style associated with each layer - this information can be defined from a single mapbox style
-  + (Optional) Consider offering SLD the same ability to define a LayerGroup
+  
+  * LayerGroup defines both an order of layers, and the style associated with each layer - this information can be defined from a single mapbox style
+  * (Optional) Consider offering SLD the same ability to define a LayerGroup
+
+# API Change
+
+This is an extension and will be responsible for creating a MapBoxStyleParser:
+
+Code example:
+
+    import org.geotools.filter.Filter;
+    public void exampleMethod( DataStore store, Filter filter){
+        FeatureCollection collection = store.getFeatures( filter )
+         ...   
+    }
