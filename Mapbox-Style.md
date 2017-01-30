@@ -9,7 +9,9 @@ Mapbox has recently defined an open standard for drawing vector tiles that has b
 
 Here are the features we are looking to develop (first as a community module) and then extension extension:
 
-* MBStyleParser / MBStyle data structure - wrapping around parsed JSON file
+* MBStyleParser -  parse provided JSON file into MBStyle object for internal use
+- MBStyle data structure - Thin wrapping around parsed JSON file, providing utility methods for access as java objects and conversion to GeoTools data structures (literals, filters, expressions)
+* MBStyleGenerator - generate geotools style objects from the MB Style data structure
 * SpiteIconFactory - icon factory configured with PNG sheet and json file documenting icon name / location / bound offsets in sprite sheet
 
 While some features (3d extrusions, camera and lighting angle) are not suitable for use by GeoTools the rest of it looks quite fun.
