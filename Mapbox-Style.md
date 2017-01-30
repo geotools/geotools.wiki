@@ -2,6 +2,7 @@ The GeoServer application can be extended to work with multiple styling language
 
 While some features (3d extrusions, camera and lighting angle) are not suitable for use by GeoServer the rest of it looks quite fun.
 
+
 References:
 
 [https://www.mapbox.com/mapbox-gl-style-spec/](https://www.mapbox.com/mapbox-gl-style-spec/)
