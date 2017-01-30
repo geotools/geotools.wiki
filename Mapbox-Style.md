@@ -52,12 +52,13 @@ Rough planning:
 
 # API Change
 
-This is an extension and will be responsible for creating a MapBoxStyleParser:
+This is an extension and will be responsible for supporting the use of MapBox Style files.
 
 Code example:
 
-    import org.geotools.filter.Filter;
-    public void exampleMethod( DataStore store, Filter filter){
-        FeatureCollection collection = store.getFeatures( filter )
-         ...   
-    }
+    StyledLayerDescriptor style = MapBoxStyle.parse( reader );
+
+Code example:
+
+    String text = "...";
+    StyledLayerDescriptor style = MapBoxStyle.parse( text );
