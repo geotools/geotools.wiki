@@ -60,5 +60,5 @@ Code example:
 
 Code example:
 
-    String text = "...";
+    String text = "mapbox://styles/mapbox/streets-v9";
     StyledLayerDescriptor style = MapBoxStyle.parse( text );
