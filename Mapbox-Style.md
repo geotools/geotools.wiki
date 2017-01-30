@@ -5,9 +5,14 @@
 
 # Description
 
-The GeoServer application can be extended to work with multiple styling languages (SLD, CSS, YSLD). Mapbox has recently defined an open standard for drawing vector tiles that has been picked up by not only their own software but by the OpenLayers team. Initial investigation into this standard shows that it is a "whole" map standard similar to "sld" describing both the layers that make up the map, and the symbology used to represent them visually.
+Mapbox has recently defined an open standard for drawing vector tiles that has been picked up by not only their own software but by the OpenLayers team. Initial investigation into this standard shows that it is a "whole" map standard similar to "sld" describing both the layers that make up the map, and the symbology used to represent them visually. All the example uses we can find online are limited to styling a single layer at a time.
 
-While some features (3d extrusions, camera and lighting angle) are not suitable for use by GeoServer the rest of it looks quite fun.
+Here are the features we are looking to develop (first as a community module) and then extension extension:
+
+* MBStyleParser / MBStyle data structure - wrapping around parsed JSON file
+* SpiteIconFactory - icon factory configured with PNG sheet and json file documenting icon name / location / bound offsets in sprite sheet
+
+While some features (3d extrusions, camera and lighting angle) are not suitable for use by GeoTools the rest of it looks quite fun.
   
 References:
   
