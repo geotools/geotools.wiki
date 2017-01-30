@@ -1,4 +1,4 @@
-* Contact: [jrbeckwith](https://github.com/jrbeckwith), [jody](https://github.com/jodygarnett), [Matt ]
+* Contact: [jrbeckwith](https://github.com/jrbeckwith), [jody](https://github.com/jodygarnett), [Matt](https://github.com/mattkrusz)
 * Tracker: <https://osgeo-org.atlassian.net/browse/GEOT-1234>
 * TLDR: Style generator support for mapbox style specification
 * Branch: <https://github.com/geotools/geotools/tree/matrix>
