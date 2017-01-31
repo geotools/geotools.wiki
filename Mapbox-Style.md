@@ -61,6 +61,17 @@ References:
 * [https://www.mapbox.com/mapbox-gl-style-spec/](https://www.mapbox.com/mapbox-gl-style-spec/)
 * [https://boundlessgeo.com/2017/01/using-mapbox-style-objects-open-layers/](https://boundlessgeo.com/2017/01/using-mapbox-style-objects-open-layers/)
 
+## JSON Library
+
+GeoTools uses the following JSON libraries:
+
+* mongodb datastore: uses google gson
+* geojson datastore: uses geotools json (wrapping around org.json.simple.JSONAware)
+* sfs datastore: uses org.restlet.ext.json.JsonRepresentation
+* couchdb datastore: uses geotools json (wrapping around org.json.simple.JSONAwar)
+
+For context downstream GeoServer Jackson and Jettison (not recommended - project appears stuck).
+
 # Status
 
 Choose one of:
