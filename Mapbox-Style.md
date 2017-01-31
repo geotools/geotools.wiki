@@ -123,12 +123,14 @@ Which can be used to Generate Styler Layer Descriptor:
 
 ## Line Example
 
-Points of interest:
+Discussion:
 
 * hsv definition of color using percentages
 * minzoom
 * simple format of filter definition covering both geometry type and attribute checks
 * "line-dasharray" stops - the last example appears to be zoom dependency
+
+Example:
 
     {
       "id": "bridge-construction",
