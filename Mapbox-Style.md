@@ -13,15 +13,22 @@ Here are the features we are looking to develop (first as a community module) an
 * MBStyle data structure - wrapping around parsed JSON file, providing utility methods for access as java objects and conversion to GeoTools data structures (literals, filters, expressions)
   
   * MBLayer - subclass for each type providing access to specific options
+  * MBFunction - captures dynamic styling (attribute or zoom based)
+  * MBFilters
 
-* MBStyleGenerator - generate geotools style objects from the MB Style data structure
-
+* MBStyleTransform - generate geotools style objects from the MB Style data structure
 
 While some features (3d extrusions, camera and lighting angle) are not suitable for use by GeoTools the rest of it looks quite fun.
 
 To faithfully reproduce these styles some additional plugins will be needed for the renderer:
 
 * SpriteIconFactory - icon factory configured with PNG sheet and json file documenting icon name / location / bound offsets in sprite sheet
+
+Challenges:
+
+* "property and zoom function" is similar to interpolate with different ranges provided at each zoom level
+* best way to provide blur effect when the time comes
+* rendering transformation for hue rotation
   
 References:
   
