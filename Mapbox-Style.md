@@ -69,6 +69,8 @@ GeoTools uses the following JSON libraries:
 * `com.google.code.gson:gson`: mongodb datastore
 * `org.restlet:org.restlet.ext.json`: sfs datastore
 * `org.json:json`: sfs datastore
+* `com.amazonaws:aws-java-sdk-core` (includes its own json library): grib datastore
+* `com.fasterxml.jackson.core:jackson-core`: grib datastore, netcdf datastore
 
 For context downstream GeoServer Jackson and Jettison (not recommended - project appears stuck).
 
