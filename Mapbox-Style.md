@@ -65,10 +65,10 @@ References:
 
 GeoTools uses the following JSON libraries:
 
-* mongodb datastore: uses google gson
-* geojson datastore: uses geotools json (wrapping around org.json.simple.JSONAware)
-* sfs datastore: uses org.restlet.ext.json.JsonRepresentation
-* couchdb datastore: uses geotools json (wrapping around org.json.simple.JSONAwar)
+* `com.googlecode.json-simple:json-simple`: geotools json, couchdb datastore, geojson datastore
+* `com.google.code.gson:gson`: mongodb datastore
+* `org.restlet:org.restlet.ext.json`: sfs datastore
+* `org.json:json`: sfs datastore
 
 For context downstream GeoServer Jackson and Jettison (not recommended - project appears stuck).
 
