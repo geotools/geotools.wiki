@@ -53,7 +53,7 @@ Challenges:
     }
     ```
     
-* best way to provide blur effect when the time comes
+* best way to provide blur effect
 * rendering transformation for hue rotation
   
 References:
@@ -118,3 +118,51 @@ Internally the extension provides greater access to the parsed style:
 Which can be used to Generate Styler Layer Descriptor:
     
     StyleLayerDescriptor sld = MBStyleTransformer.transform( layers );
+
+# Examples
+
+## Line Example
+
+   {
+     "id": "bridge-construction",
+     "type": "line",
+     "metadata": {
+       "mapbox:group": "1444855799204.86"
+     },
+     "source": "composite",
+     "source-layer": "road",
+     "minzoom": 14,
+     "filter": [
+       "all",
+       ["==","$type","LineString"],
+       ["all",
+         ["==","class","construction"],
+         ["==","structure","bridge"]
+       ]
+     ],
+     "layout": {
+       "line-join": "miter"
+     },
+     "paint": {
+       "line-width": {
+         "base": 1.5,
+         "stops": [[12.5,0.5],[14,2],[18,18]]
+       },
+       "line-color": "hsl(230, 24%, 87%)",
+       "line-opacity": {
+         "base": 1,
+         "stops": [[13.99,0],[14,1]]
+       },
+       "line-dasharray": {
+         "base": 1,
+         "stops": [
+           [14,[0.4,0.8]],
+           [15,[0.3,0.6]],
+           [16,[0.2,0.3]],
+           [17,[0.2,0.25]],
+           [18,[0.15,0.15]]
+         ]
+       }
+     },
+     "interactive": true
+   }
