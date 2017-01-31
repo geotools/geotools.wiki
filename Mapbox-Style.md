@@ -4,14 +4,14 @@
 
 # Description
 
-Mapbox has recently defined an open standard for drawing vector tiles that has been picked up by not only their own software but by the OpenLayers team. Initial investigation into this standard shows that it is a "whole" map standard similar to "sld" describing both the layers that make up the map, and the symbology used to represent them visually. All the example uses we can find online are limited to styling a single layer at a time.
+Mapbox has recently defined an open standard for drawing vector tiles that has been picked up by not only their own software but by the OpenLayers team. Initial investigation into this standard shows that it is a "whole" map standard similar to "SLD" describing both the layers that make up the map, and the symbology used to represent them visually. All the example uses we can find online are limited to styling a single layer at a time.
 
 Here are the features we are looking to develop (first as a community module) and then extension extension:
 
 * MBStyleParser -  parse provided JSON file into MBStyle object for internal use
 - MBStyle data structure - Thin wrapping around parsed JSON file, providing utility methods for access as java objects and conversion to GeoTools data structures (literals, filters, expressions)
 * MBStyleGenerator - generate geotools style objects from the MB Style data structure
-* SpiteIconFactory - icon factory configured with PNG sheet and json file documenting icon name / location / bound offsets in sprite sheet
+* SpriteIconFactory - icon factory configured with PNG sheet and json file documenting icon name / location / bound offsets in sprite sheet
 
 While some features (3d extrusions, camera and lighting angle) are not suitable for use by GeoTools the rest of it looks quite fun.
   
@@ -60,10 +60,20 @@ Rough planning:
 This is an extension and will be responsible for supporting the use of MapBox Style files.
 
 Code example:
-
+    
+    // similar to Ysld code example
     StyledLayerDescriptor style = MapBoxStyle.parse( reader );
 
-Code example:
+Internally the extension provides greater access to the parsed style:
 
-    String text = "mapbox://styles/mapbox/streets-v9";
-    StyledLayerDescriptor style = MapBoxStyle.parse( text );
+    MBStyle mbstyle = MapBoxStyleParser.parse( reader );
+
+    // pull back all layers for a provided source
+    List<MBLayer> layers = mbstyle.layers( "mapbox://mapbox.mapbox-streets-v6" );
+    
+    // pull back selected layers for a provided source
+    List<MBLayer> layers = mbstyle.layers( "mapbox://mapbox.mapbox-streets-v6", "water" ); 
+    
+Which can be used to Generate Styler Layer Descriptor:
+    
+    StyleLayerDescriptor sld = MBStyleTransformer.transform( layers );
