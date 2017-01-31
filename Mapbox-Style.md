@@ -28,7 +28,7 @@ Challenges:
 
 * "property and zoom function" is similar to interpolate with different ranges provided at each zoom level
 
-  Example MapBox style:
+  Example MapBox property and zoom function:
 
     ```
     {
