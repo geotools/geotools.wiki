@@ -27,6 +27,32 @@ To faithfully reproduce these styles some additional plugins will be needed for 
 Challenges:
 
 * "property and zoom function" is similar to interpolate with different ranges provided at each zoom level
+
+  Example:
+
+    ```
+    {
+      "circle-radius": {
+        "property": "rating",
+        "stops": [
+
+          // zoom is 0 and "rating" is 0 -> circle radius will be 0px
+          [{zoom: 0, value: 0}, 0],
+
+          // zoom is 0 and "rating" is 5 -> circle radius will be 5px
+          [{zoom: 0, value: 5}, 5],
+
+          // zoom is 20 and "rating" is 0 -> circle radius will be 0px
+          [{zoom: 20, value: 0}, 0],
+
+          // zoom is 20 and "rating" is 5 -> circle radius will be 20px
+          [{zoom: 20, value: 5}, 20]
+
+        ]
+      }
+    }
+    ```
+    
 * best way to provide blur effect when the time comes
 * rendering transformation for hue rotation
   
