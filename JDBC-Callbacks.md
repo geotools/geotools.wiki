@@ -33,6 +33,7 @@ Voting:
 # Tasks
 
 1. Add new interfaces
+1. Update JDBC datastore adding new parameter, and loading of callback factory 
 1. Update JDBC datastore docs
 
 # API Change
@@ -54,7 +55,7 @@ The main addition is the top level `JDBCCallbackFactory` interface, that looks s
       JDBCReaderCallback createReaderCallback();
     }
 
-This factory is responsible for creating callbacks for specific JDBC data store components. At this time the only component for which this will occur is the feature reader. But the idea is that this could later be extended to include callbacks for other JDBC objects.
+This factory is responsible for creating callbacks for specific JDBC data store components. At this time the only component for which this will occur is the feature reader. But the idea is that this could later be extended to include callbacks for other JDBC objects. Factories are managed via the normal GeoTools SPI plugin framework.
 
 The factory creates instances of the `JDBCReaderCallback` interface that looks like:
 
@@ -109,3 +110,10 @@ The interface contains a number of methods that are called during the lifecycle 
 * before and after each row from the result set is obtained
 * on a database error
 * after the result set has been exhausted
+
+## Plugging in a callback factory
+
+Two methods of specifying a callback factory will be supported initially.
+
+1. Using a system property of the form `gt2.jdbc.callback`. The value of which will be the name of the callback factory.
+2. Using a datastore parameter on the JDBC datastore itself.
