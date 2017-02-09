@@ -1,0 +1,111 @@
+* Contact: [Justin Deoliveira](https://github.com/jdeolive
+* Tracker: <https://osgeo-org.atlassian.net/browse/GEOT-XXXX>
+* TLDR: Add callback interface for JDBC modules.
+* Branch: <https://github.com/geotools/geotools/tree/jdbc-callback>
+
+# Description
+
+The motivation for this proposal is to allow the plugging in of instrumentation code into the JDBC data access module. The use case being to add the ability to provide metrics in production about how communication with the database is performing. These sorts of metrics are common in many applications and a crucial part of managing applications in production. The [dropwizard metrics](http://metrics.dropwizard.io/) library has become a very common way of capturing and reporting app metrics. This proposal provides the underlying framework on top of which something like dropwizard could be used.  
+
+References:
+
+* [geotools-devel email discussion](http://osgeo-org.1560.x6.nabble.com/Replacing-Vecmath-td5185578.html)
+* [GeoTools change proposal](http://docs.geotools.org/latest/developer/procedures/proposal.html)
+
+# Status
+
+* [x] Under Discussion
+* [ ] In Progress
+* [ ] Completed
+* [ ] Rejected,
+* [ ] Deferred
+
+Voting:
+
+* Andrea Aime
+* Ben Caradoc-Davies
+* Christian Mueller
+* Ian Turton
+* Justin Deoliveira
+* Jody Garnett
+* Simone Giannecchini
+
+# Tasks
+
+1. Add new interfaces
+1. Update JDBC developer docs
+
+# API Change
+
+All API added as part of this proposal is additive, no existing API should be affected. 
+
+The main addition is the top level `JDBCCallbackFactory` interface, that looks something like:
+
+    interface JDBCCallbackFactory {
+    
+      /**
+       * Callback factory name.
+       */
+      String getName();
+    
+      /**
+       * Creates a callback for {@link JDBCFeatureReader}.
+       */
+      JDBCReaderCallback createReaderCallback();
+    }
+
+This factory is responsible for creating callbacks for specific JDBC data store components. At this time the only component for which this will occur is the feature reader. But the idea is that this could later be extended to include callbacks for other JDBC objects.
+
+The factory creates instances of the `JDBCReaderCallback` interface that looks like:
+
+    public interface JDBCReaderCallback {
+    
+      /**
+       * Called when the reader is created.
+       */
+      void init()
+    
+      /**
+       * Called directly before the reader makes it's initial query to the database.
+       */
+      void beforeQuery()
+    
+      /**
+       * Called directly after the reader makes it's initial query to the database.
+       */
+      void afterQuery()
+    
+      /**
+       * Called when an error occurs making the initial query to the database.
+       */
+      void queryError(Exception e)
+    
+      /**
+       * Called before the reader makes a call to {@link java.sql.ResultSet#next()}.
+       */
+      void beforeNext()
+    
+      /**
+       * Called after the reader makes a call to {@link java.sql.ResultSet#next()}.
+       * 
+       * @param hasMore Whether or not any more rows exist in the {@link java.sql.ResultSet}
+       */
+      void afterNext(boolean hasMore)
+    
+      /**
+       * Called when an error occurs fetching the next row in the result set. 
+       */
+      void rowError(Exception e)
+    
+      /**
+       * Called after the last row from the reader {@link java.sql.ResultSet} is read.
+       */
+      void finish()
+    }
+
+The interface contains a number of methods that are called during the lifecycle of a JDBC feature reader, specifically:
+
+* before and after the initial query to the database is made
+* before and after each row from the result set is obtained
+* on a database error
+* after the result set has been exhausted
