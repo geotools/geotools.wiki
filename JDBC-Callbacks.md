@@ -9,7 +9,7 @@ The motivation for this proposal is to allow the plugging in of instrumentation 
 
 References:
 
-* [geotools-devel email discussion](http://osgeo-org.1560.x6.nabble.com/Replacing-Vecmath-td5185578.html)
+* [geotools-devel email discussion](http://osgeo-org.1560.x6.nabble.com/JDBC-Metrics-td5301122.html)
 * [GeoTools change proposal](http://docs.geotools.org/latest/developer/procedures/proposal.html)
 
 # Status
@@ -33,7 +33,7 @@ Voting:
 # Tasks
 
 1. Add new interfaces
-1. Update JDBC developer docs
+1. Update JDBC datastore docs
 
 # API Change
 
