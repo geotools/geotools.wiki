@@ -1,7 +1,7 @@
-* Contact: [Justin Deoliveira](https://github.com/jdeolive
-* Tracker: <https://osgeo-org.atlassian.net/browse/GEOT-5639>
+* Contact: [Justin Deoliveira](https://github.com/jdeolive)
+* Tracker: [GEOT-5639](https://osgeo-org.atlassian.net/browse/GEOT-5639)
 * TLDR: Add callback interface for JDBC modules.
-* Branch: <https://github.com/geotools/geotools/tree/jdbc-callback>
+* Branch: [jdbc-callback](https://github.com/geotools/geotools/tree/jdbc-callback)
 
 # Description
 
