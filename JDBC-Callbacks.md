@@ -7,6 +7,8 @@
 
 The motivation for this proposal is to allow the plugging in of instrumentation code into the JDBC data access module. The use case being to add the ability to provide metrics in production about how communication with the database is performing. These sorts of metrics are common in many applications and a crucial part of managing applications in production. The [dropwizard metrics](http://metrics.dropwizard.io/) library has become a very common way of capturing and reporting app metrics. This proposal provides the underlying framework on top of which something like dropwizard could be used.  
 
+It should be clarified that at this time the callback proposal will not cover all communication with the database. It only covers the "normal query". Things like joins, aggregates, etc... are not covered. But the proposal leaves the "door open" for such callbacks to added at a future time.
+
 References:
 
 * [geotools-devel email discussion](http://osgeo-org.1560.x6.nabble.com/JDBC-Metrics-td5301122.html)
