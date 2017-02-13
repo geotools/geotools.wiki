@@ -63,45 +63,57 @@ The factory creates instances of the `JDBCReaderCallback` interface that looks l
     
       /**
        * Called when the reader is created.
+       * 
+       * @param reader The feature reader.
        */
-      void init()
+      void init(JDBCFeatureReader reader);
     
       /**
        * Called directly before the reader makes it's initial query to the database.
+       * 
+       * @param st The query statement being executed. 
        */
-      void beforeQuery()
+      void beforeQuery(Statement st);
     
       /**
        * Called directly after the reader makes it's initial query to the database.
+       * 
+       * @param st The query statement that was executed.
        */
-      void afterQuery()
+      void afterQuery(Statement st);
     
       /**
        * Called when an error occurs making the initial query to the database.
        */
-      void queryError(Exception e)
+      void queryError(Exception e);
     
       /**
        * Called before the reader makes a call to {@link java.sql.ResultSet#next()}.
+       * 
+       * @param rs The result set.
        */
-      void beforeNext()
+      void beforeNext(ResultSet rs);
     
       /**
        * Called after the reader makes a call to {@link java.sql.ResultSet#next()}.
-       * 
+       *
+       * @param rs The result set.
        * @param hasMore Whether or not any more rows exist in the {@link java.sql.ResultSet}
        */
-      void afterNext(boolean hasMore)
+      void afterNext(ResultSet rs, boolean hasMore);
     
       /**
        * Called when an error occurs fetching the next row in the result set. 
+       * @param e
        */
-      void rowError(Exception e)
+      void rowError(Exception e);
     
       /**
        * Called after the last row from the reader {@link java.sql.ResultSet} is read.
+       * 
+       * @param reader The feature reader.
        */
-      void finish()
+      void finish(JDBCFeatureReader reader);
     }
 
 The interface contains a number of methods that are called during the lifecycle of a JDBC feature reader, specifically:
