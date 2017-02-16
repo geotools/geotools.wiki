@@ -24,13 +24,13 @@ References:
 
 Voting:
 
-* Andrea Aime
-* Ben Caradoc-Davies
-* Christian Mueller
-* Ian Turton
+* Andrea Aime: 
+* Ben Caradoc-Davies: +1
+* Christian Mueller: 
+* Ian Turton: 
 * Justin Deoliveira: +1
-* Jody Garnett +1
-* Simone Giannecchini
+* Jody Garnett: +1
+* Simone Giannecchini: 
 
 # Tasks
 
