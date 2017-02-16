@@ -16,9 +16,9 @@ References:
 
 # Status
 
-* [x] Under Discussion
+* [ ] Under Discussion
 * [ ] In Progress
-* [ ] Completed
+* [x] Completed
 * [ ] Rejected,
 * [ ] Deferred
 
