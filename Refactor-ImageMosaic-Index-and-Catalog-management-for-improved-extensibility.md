@@ -16,9 +16,9 @@ The proposal expands on gt-mosaic's current abilities for customizing index and 
 
 Choose one of:
 
-* [x] Under Discussion
+* [ ] Under Discussion
 * [ ] In Progress
-* [ ] Completed
+* [x] Completed
 * [ ] Rejected
 * [ ] Deferred
 
@@ -39,9 +39,9 @@ _This section is used to make sure your proposal is complete (did you remember d
 1. DT: ✅ Removed CatalogManager
 2. DT: ✅ Implemented GranuleAcceptInterface and SPI
 3. DT: ✅ Implemented GranuleGeometry and SPI
-4. DT: ⚠️  Pull request (waiting on proposal being accepted)
-5. SG: Review
-6. DT: User guide documentation upgrade
+4. DT: ✅  Pull request (waiting on proposal being accepted)
+5. SG: ✅ Review
+6. MP: ✅ User guide documentation upgrade
 
 ## Remove CatalogManager ##
 
