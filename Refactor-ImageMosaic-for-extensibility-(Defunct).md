@@ -5,6 +5,8 @@
 
 # Description
 
+*This proposal is no longer being developed. It was eventually broken into a [proposal](https://github.com/geotools/geotools/wiki/Refactor-ImageMosaic-Index-and-Catalog-management-for-improved-extensibility) with a much smaller scope and completed in 16.x*
+
 The gt-mosaic plugin provides a infrastructure to mosaic raster data both spatially as well as across other dimensions like time and elevation. This proposal isolates and documents several gt-imagemosaic classes for reuse, allowing these classes to be used to make additional coverage formats.
 
 This refactoring introduces and documents interfaces (and default implementations) to configure behaviour:
@@ -60,10 +62,10 @@ Not in scope - existing functionality:
 
 Choose one of:
 
-* [x] Under Discussion
+* [ ] Under Discussion
 * [ ] In Progress
 * [ ] Completed
-* [ ] Rejected
+* [x] Rejected
 * [ ] Deferred
 
 Voting:
