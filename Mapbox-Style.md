@@ -1,4 +1,4 @@
-* Contact: [Reggie Beckwith](https://github.com/jrbeckwith), [Matt Kruszewski](https://github.com/mattkrusz), [Torben Barsballe](https://github.com/tbarsballe),
+* Contact: [David Vick](https://github.com/vickdw), [Matt Kruszewski](https://github.com/mattkrusz), [Torben Barsballe](https://github.com/tbarsballe),
 * Tracker: <https://osgeo-org.atlassian.net/browse/GEOT-5626>
 * TLDR: Style generator support for mapbox style specification
 
