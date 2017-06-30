@@ -18,7 +18,7 @@ References:
 
 * [OGC WMTS specification documents](http://www.opengeospatial.org/standards/wmts)
 * design docs
-* [geotools-devel email discussion -- not there yet](http://osgeo-org.1560.x6.nabble.com/)
+* [geotools-devel email discussion](http://osgeo-org.1560.x6.nabble.com/JIRA-GEOT-5766-Create-a-CoverageReader-for-remote-WMTS-tp5326189p5326285.html)
 * [GeoTools change proposal](http://docs.geotools.org/latest/developer/procedures/proposal.html)
 
 
