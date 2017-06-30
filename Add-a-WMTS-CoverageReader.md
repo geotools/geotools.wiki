@@ -63,9 +63,10 @@ Voting:
 
 # Tasks
 
-1. Update implementation [*IN PROGRESS*]
+1. Implement missing functionalities (to be discussed)
+1. Cleanup code [*IN PROGRESS*]
 2. Verify with test case [*IN PROGRESS*]
-3. Remove deprecated code
+3. Check requirements for `tile-client` graduation (needs another ticket?)
 4. Documentation changes
    * Update the user guide with code example
 
