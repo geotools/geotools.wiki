@@ -1,4 +1,3 @@
-WIP
 * Contact: [etj (Emanuele Tajariol)](https://github.com/etj)
 * Tracker: <https://osgeo-org.atlassian.net/browse/GEOT-5766>
 * TLDR: Add a WMTS CoverageReader to allow Cascading WMTS layers in GeoServer
@@ -6,18 +5,14 @@ WIP
 
 # Description
 
-_Take a couple paragraphs to describe the change, motivations and link out to any design documents. It is especially important to highlight any customer requirements or deadlines._
 This proposal aims to create a ``CoverageReader`` for remote WMTS layers, in the same way the [WMSCoverageReader](https://github.com/geotools/geotools/blob/master/modules/extension/wms/src/main/java/org/geotools/map/WMSCoverageReader.java) works on remote WMS layers.
 
+When data are requested to the CoverageReader, the logic shall:
+- find the TileMatrixSet which does not need reprojection for the current request (if possible)
+- locate the proper tiles at the right zoomlevel
+- request the tiles to the remote WMTS, 
+- mosaic the tiles
 
-
-
-
-```Java
-// As a Java Library most proposals will include a code example
-```
-
-_We expect proposals to be used to bounce ideas off the community before you have secured budget for the work. This is your chance to ask for a sanity check, confirm the technical approach and see if you forgot anything (such as documentation or QA requirements). Please present this proposal requirement to your management or customer as a way to reduce risk._
 
 References:
 
@@ -29,19 +24,21 @@ References:
 
 # Implementation
 
+*A note about the authors: Implementation has initially been done by Ian Turton, and then continued by Emanuele Tajariol*
+
 The changes for this proposal are split on several modules:
 
-* [ogc/net.opengis.wmtsv1|https://github.com/etj/geotools/tree/wmts_proposal_00/modules/ogc/net.opengis.wmtsv1]
+* [ogc/net.opengis.wmtsv1](https://github.com/etj/geotools/tree/wmts_proposal_00/modules/ogc/net.opengis.wmtsv1): new module; contains the XML schema as defined in the [XML GT documentation](http://docs.geotools.org/stable/userguide/library/xml/internal/index.html); includes the schema for GML311;
+* [extension/xsd/xsd-wmts](https://github.com/etj/geotools/tree/wmts_proposal_00/modules/extension/xsd/xsd-wmts): new module; contains the XML bindings as defined in the [XML GT documentation](http://docs.geotools.org/stable/userguide/library/xml/internal/index.html);
+* [unsupported/wmts](https://github.com/etj/geotools/tree/wmts_proposal_00/modules/unsupported/wmts): new module; contains
+   * a human-friendly [WMTSCapabilities model](https://github.com/etj/geotools/tree/wmts/modules/unsupported/wmts/src/main/java/org/geotools/data/wmts/model)
+   * logic for tiles handling
+   * WMTS client (extends the TileService in the [tile-client](https://github.com/etj/geotools/tree/wmts_proposal_00/modules/unsupported/tile-client) module), 
+   * the CoverageReader.
 
-
-* [extension/xsd/xsd-wmts|https://github.com/etj/geotools/tree/wmts_proposal_00/modules/extension/xsd/xsd-wmts]:  emf modeling
-* [unsupported/wmts|https://github.com/etj/geotools/tree/wmts_proposal_00/modules/unsupported/wmts]
-
-: Logic for handling the WMTS GetCapabilities; WMTS client
-
-Modified modules:
-* [extension/xsd/xsd-core|https://github.com/etj/geotools/tree/wmts_proposal_00/modules/extension/xsd/xsd-core]: Upgrade version of org.eclipse.emf
-* [unsupported/tile-client|https://github.com/etj/geotools/tree/wmts_proposal_00/modules/unsupported/tile-client]: minor compat changes 
+No major changes have be made on the other modules, except for some compatibility issues:
+* [extension/xsd/xsd-core](https://github.com/etj/geotools/tree/wmts_proposal_00/modules/extension/xsd/xsd-core): EMF dependency version has been bumped up (note that the artifactId has changed as well);
+* [unsupported/tile-client](https://github.com/etj/geotools/tree/wmts_proposal_00/modules/unsupported/tile-client): minor changes (`private` methods made `protected` to allow inheritance)
 
 
 # Status
@@ -66,13 +63,10 @@ Voting:
 
 # Tasks
 
-_This section is used to make sure your proposal is complete (did you remember documentation?) and has enough paid or volunteer time lined up to be a success. Use initials to indicate volunteer, or :warning: where volunteer is neededs. Proposals that lack resources to be successful are unlikely to be approved._
-
-1. Update implementation
-2. Verify with test case
+1. Update implementation [*IN PROGRESS*]
+2. Verify with test case [*IN PROGRESS*]
 3. Remove deprecated code
 4. Documentation changes
-   * API change make a note [upgrading page](http://docs.geotools.org/latest/userguide/welcome/upgrade.html).
    * Update the user guide with code example
 
 # API Change
@@ -81,7 +75,9 @@ No API change needed for this proposal.
 
 # Other required changes
 
-Since the WMTS cascading in GeoServer needs to be integrated into core modules, the related GT modules should not be ``unsupported``.
+Since the WMTS cascading in GeoServer needs to be integrated into core modules, the dependant GT modules should not be `unsupported`.
 
 Existing unsupported modules that needs to be moved are:
 - unsupported/tile-client
+
+Note that the `wmts` module in the forked repo is under `unsupported/` and should be moved out of there as well.
