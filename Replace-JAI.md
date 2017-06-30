@@ -19,6 +19,10 @@ The larger picture (beyond just a proposal for a new project) is a four step joi
 
 1. Raster Processing Engine API (LocationTech): definition of raster-processing-api
 2. Raster Processing Engine (LocationTech) : reference pure-java implementation
+
+   * core implementation
+   * migrate jai-ext implementation (operations etc...) to new api  
+
 3. Raster Processing Wrapper (OSGeo) : benchmark jai-wrapper implementation
 4. GeoTools Replace JAI (OSGeo): migrate to raster processing engine api and coordinate transition affected projects (GeoServer, GeoNode, uDig, GeoScript, etc...)
 
