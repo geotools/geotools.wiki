@@ -1,7 +1,8 @@
 * Contact: [etj (Emanuele Tajariol)](https://github.com/etj)
 * Tracker: <https://osgeo-org.atlassian.net/browse/GEOT-5766>
 * TLDR: Add a WMTS CoverageReader to allow Cascading WMTS layers in GeoServer
-* Branch: <https://github.com/etj/geotools/tree/wmts/>
+* Pull request: <https://github.com/geotools/geotools/pull/1651>
+* Branch: [squashed](https://github.com/etj/geotools/tree/GEOT-5766-wmts), [not squashed](https://github.com/etj/geotools/tree/wmts/)
 
 # Description
 
