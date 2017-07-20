@@ -15,7 +15,7 @@ References:
 
 * OGC documents
 * design docs
-* [geotools-devel email discussion](http://osgeo-org.1560.x6.nabble.com/Replacing-Vecmath-td5185578.html)
+* [geotools-devel email discussion](http://osgeo-org.1560.x6.nabble.com/Hue-Rotate-for-Rasters-td5327660.html)
 * [GeoTools change proposal](http://docs.geotools.org/latest/developer/procedures/proposal.html)
 
 # Status
