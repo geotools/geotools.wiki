@@ -13,8 +13,8 @@ _We expect proposals to be used to bounce ideas off the community before you hav
 
 References:
 
-* OGC documents
-* design docs
+* http://docs.geoserver.org/stable/en/user/styling/sld/extensions/rendering-transform.html
+* http://crawlingrobotfortress.blogspot.ca/2013/06/optimizing-hue-rotation-operator.html
 * [geotools-devel email discussion](http://osgeo-org.1560.x6.nabble.com/Hue-Rotate-for-Rasters-td5327660.html)
 * [GeoTools change proposal](http://docs.geotools.org/latest/developer/procedures/proposal.html)
 
@@ -64,6 +64,8 @@ _This section is used to make sure your proposal is complete (did you remember d
           <FeatureTypeStyle>
           <Transformation>
             <ogc:Function name="ras:HueRotate">
+              <ogc:Function name="property">
+                <ogc:Literal>data</ogc:Literal>
               <ogc:Function name="property">
                 <ogc:Literal>hue</ogc:Literal>
                 <ogc:Literal>30</ogc:Literal>
