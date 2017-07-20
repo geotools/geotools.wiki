@@ -66,6 +66,7 @@ _This section is used to make sure your proposal is complete (did you remember d
             <ogc:Function name="ras:HueRotate">
               <ogc:Function name="property">
                 <ogc:Literal>hue</ogc:Literal>
+                <ogc:Literal>30</ogc:Literal>
               </ogc:Function>
             </ogc:Function>
             <ogc:Function name="parameter">
@@ -88,14 +89,14 @@ _This section is used to make sure your proposal is complete (did you remember d
                </ogc:Function>
              </ogc:Function>
           </Transformation>
-        <Rule>
-          <RasterSymbolizer>
-            <Opacity>1.0</Opacity>
-          </RasterSymbolizer>
-        </Rule>
-      </FeatureTypeStyle>
-       </UserStyle>
-     </NamedLayer>
+          <Rule>
+            <RasterSymbolizer>
+              <Opacity>1.0</Opacity>
+            </RasterSymbolizer>
+          </Rule>
+          </FeatureTypeStyle>
+        </UserStyle>
+      </NamedLayer>
     </StyledLayerDescriptor>
 
 # API Change
