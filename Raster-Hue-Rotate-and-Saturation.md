@@ -3,7 +3,7 @@
 * TLDR: Support for hue rotate and saturation for 3 or 4 band rasters
 * Branch: <https://github.com/geotools/geotools/tree/matrix>
 
-Create a new rendering transformation option.  This approach would be considered a raster-to-raster transformation and would require creating and executing a new process and operation/function and extending its use to the <Transformation> SLD.
+Create a new rendering transformation option.  This approach would be considered a raster-to-raster transformation and would require creating and executing a new process and operation/function and extending its use to the `<Transformation>` SLD.
 
 _Take a couple paragraphs to describe the change, motivations and link out to any design documents. It is especially important to highlight any customer requirements or deadlines._
 
