@@ -1,4 +1,4 @@
-* Contact: [John Schlz](https://github.com/johngschulz)
+* Contact: [John Schulz](https://github.com/johngschulz)
 * Tracker: <https://osgeo-org.atlassian.net/browse/GEOT-5786>
 * TLDR: Support for hue rotate and saturation for 3 or 4 band rasters
 * Branch: <https://github.com/geotools/geotools/tree/matrix>
