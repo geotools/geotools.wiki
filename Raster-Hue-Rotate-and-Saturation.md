@@ -1,16 +1,9 @@
-* Contact: [whoami](https://github.com/whoami
-* Tracker: <https://osgeo-org.atlassian.net/browse/GEOT-1234>
-* TLDR: one line description
+* Contact: [John Schlz](https://github.com/johngschulz)
+* Tracker: <https://osgeo-org.atlassian.net/browse/GEOT-5786>
+* TLDR: Support for hue rotate and saturation for 3 or 4 band rasters
 * Branch: <https://github.com/geotools/geotools/tree/matrix>
 
-# Description
-In this discussion I believe there are two feasible approaches and was looking for any additional input in deciding the best way to move forward with the proposal.
-
-1.  Create a new rendering transformation option.  This approach would be considered a raster-to-raster transformation and would require creating and executing a new process and operation/function and extending its use to the <Transformation> SLD.
-
-2.  Create a new normalization process for colors similar to the Contrast Enhancement normalization, extending the RasterSymbolizer elements.  I feel that this option could be implemented in a couple of different ways as well.
-    a. Extend the algorithm vendor option to include HueRotate and Saturation algorithms for Normalize within Contrast Enhancement.
-    b. Create a new SLD element "ColorEnhancement" to follow in a similar fashion as Contrast Enhancement and the Normalize, but specifically altering the colorspace.
+Create a new rendering transformation option.  This approach would be considered a raster-to-raster transformation and would require creating and executing a new process and operation/function and extending its use to the <Transformation> SLD.
 
 _Take a couple paragraphs to describe the change, motivations and link out to any design documents. It is especially important to highlight any customer requirements or deadlines._
 
@@ -55,6 +48,55 @@ _This section is used to make sure your proposal is complete (did you remember d
 4. Documentation changes
    * API change make a note [upgrading page](http://docs.geotools.org/latest/userguide/welcome/upgrade.html).
    * Update the user guide with code example
+# Example
+    <?xml version="1.0" encoding="ISO-8859-1"?>
+    <StyledLayerDescriptor version="1.0.0"
+      xsi:schemaLocation="http://www.opengis.net/sld StyledLayerDescriptor.xsd"
+      xmlns="http://www.opengis.net/sld"
+      xmlns:ogc="http://www.opengis.net/ogc"
+      xmlns:xlink="http://www.w3.org/1999/xlink"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+      <NamedLayer>
+        <Name>hue_rotate</Name>
+        <UserStyle>
+          <Title>Hue Rotate</Title>
+          <Abstract>Rotates hue of each pixel from raster</Abstract>
+          <FeatureTypeStyle>
+          <Transformation>
+            <ogc:Function name="ras:HueRotate">
+              <ogc:Function name="property">
+                <ogc:Literal>hue</ogc:Literal>
+              </ogc:Function>
+            </ogc:Function>
+            <ogc:Function name="parameter">
+                 <ogc:Literal>outputBBOX</ogc:Literal>
+                 <ogc:Function name="env">
+                   <ogc:Literal>wms_bbox</ogc:Literal>
+                 </ogc:Function>
+               </ogc:Function>
+               <ogc:Function name="parameter">
+                 <ogc:Literal>outputWidth</ogc:Literal>
+                 <ogc:Function name="env">
+                   <ogc:Literal>wms_width</ogc:Literal>
+                 </ogc:Function>
+               </ogc:Function>
+               <ogc:Function name="parameter">
+                 <ogc:Literal>outputHeight</ogc:Literal>
+                 <ogc:Function name="env">
+                   <ogc:Literal>wms_height</ogc:Literal>
+                 </ogc:Function>
+               </ogc:Function>
+             </ogc:Function>
+          </Transformation>
+        <Rule>
+          <RasterSymbolizer>
+            <Opacity>1.0</Opacity>
+          </RasterSymbolizer>
+        </Rule>
+      </FeatureTypeStyle>
+       </UserStyle>
+     </NamedLayer>
+    </StyledLayerDescriptor>
 
 # API Change
 
