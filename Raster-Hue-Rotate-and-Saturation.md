@@ -5,6 +5,24 @@
 
 Create a new rendering transformation option.  This approach would be considered a raster-to-raster transformation and would require creating and executing a new process and operation/function and extending its use to the `<Transformation>` SLD.
 
+This will allow the transformation to adjust the color of 3 band rasters by changing the color space to rotate the images hue for aesthetic purposes before styling the raster layer.
+
+The steps that need to be taken are:
+1. Create a new HueRotateProcess.java at org.geotools.process.raster looking something like:
+
+    public class HueRotateProcess implements RasterProcess {
+      // make use of coverage processor and describe the parameters
+      .....
+      return (GridCoverage2d) PROCESSOR.doOperation(param);
+    }
+
+2. Create a HueRotateOperation.java at org.geotools.coverage.processing.operation looking something like:
+    public class HueRotateOperation extends Operation2D {
+      // create the operation to be invoked by HueRotateProcess by way of a constructing "HueRotate" operation
+      // with parameter descriptors
+    }
+
+3.  Add org.geotools.process.raster.HueRotateProcess to RasterProcess library org.geotools.process.raster.RasterProcess
 _Take a couple paragraphs to describe the change, motivations and link out to any design documents. It is especially important to highlight any customer requirements or deadlines._
 
     // As a Java Library most proposals will include a code example
