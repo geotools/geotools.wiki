@@ -18,12 +18,14 @@ The steps that need to be taken are:
         }
 
 2. Create a HueRotateOperation.java at org.geotools.coverage.processing.operation looking something like:
-        public class HueRotateOperation extends Operation2D {
-      // create the operation to be invoked by HueRotateProcess by way of a constructing "HueRotate" operation
-      // with parameter descriptors
-    }
+            public class HueRotateOperation extends Operation2D {
+           // create the operation to be invoked by HueRotateProcess by way of a constructing "HueRotate" operation
+          // with parameter descriptors
+        }
 
-3.  Add org.geotools.process.raster.HueRotateProcess to RasterProcess library org.geotools.process.raster.RasterProcess
+3.  Add org.geotools.process.raster.HueRotateProcess to RasterProcess META-INF library org.geotools.process.raster.RasterProcess
+
+
 _Take a couple paragraphs to describe the change, motivations and link out to any design documents. It is especially important to highlight any customer requirements or deadlines._
 
     // As a Java Library most proposals will include a code example
