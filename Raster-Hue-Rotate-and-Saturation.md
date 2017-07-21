@@ -11,8 +11,8 @@ The steps that need to be taken are:
 1. Create a new HueRotateProcess.java at org.geotools.process.raster looking something like:
 
     public class HueRotateProcess implements RasterProcess {
-      // make use of coverage processor and describe the parameters
-      .....
+    // make use of coverage processor and describe the parameters
+    //  .....
       return (GridCoverage2d) PROCESSOR.doOperation(param);
     }
 
