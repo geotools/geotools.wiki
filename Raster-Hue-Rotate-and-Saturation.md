@@ -17,7 +17,7 @@ The steps that need to be taken are:
     }
 
 2. Create a HueRotateOperation.java at org.geotools.coverage.processing.operation looking something like:
-    public class HueRotateOperation extends Operation2D {
+        public class HueRotateOperation extends Operation2D {
       // create the operation to be invoked by HueRotateProcess by way of a constructing "HueRotate" operation
       // with parameter descriptors
     }
