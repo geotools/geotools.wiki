@@ -62,7 +62,7 @@ Voting:
 
 # Tasks
 
-_This section is used to make sure your proposal is complete (did you remember documentation?) and has enough paid or volunteer time lined up to be a success. Use initials to indicate volunteer, or :warning: where volunteer is neededs. Proposals that lack resources to be successful are unlikely to be approved._
+Work is being done by John Schulz
 
 1. Update implementation
 2. Verify with test case
@@ -93,25 +93,6 @@ _This section is used to make sure your proposal is complete (did you remember d
                 <ogc:Literal>30</ogc:Literal>
               </ogc:Function>
             </ogc:Function>
-            <ogc:Function name="parameter">
-                 <ogc:Literal>outputBBOX</ogc:Literal>
-                 <ogc:Function name="env">
-                   <ogc:Literal>wms_bbox</ogc:Literal>
-                 </ogc:Function>
-               </ogc:Function>
-               <ogc:Function name="parameter">
-                 <ogc:Literal>outputWidth</ogc:Literal>
-                 <ogc:Function name="env">
-                   <ogc:Literal>wms_width</ogc:Literal>
-                 </ogc:Function>
-               </ogc:Function>
-               <ogc:Function name="parameter">
-                 <ogc:Literal>outputHeight</ogc:Literal>
-                 <ogc:Function name="env">
-                   <ogc:Literal>wms_height</ogc:Literal>
-                 </ogc:Function>
-               </ogc:Function>
-             </ogc:Function>
           </Transformation>
           <Rule>
             <RasterSymbolizer>
@@ -125,18 +106,4 @@ _This section is used to make sure your proposal is complete (did you remember d
 
 # API Change
 
-Before:
-
-    import org.geotools.filter.Filter;
-    public void exampleMethod( DataStore store, Filter filter){
-        FeatureCollection collection = store.getFeatures( filter )
-         ...   
-    }
-
-After:
-
-    import org.opengis.filter.Filter;
-    public void exampleMethod( Source source, Filter filter){
-        Collection collection = source.content( filter )
-        ...   
-    }
+I believe that this will not require any API change.  It should just add additional functions for rendering transformations.
