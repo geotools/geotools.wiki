@@ -103,4 +103,4 @@ Challenges will include using the JAI library to efficiently convert between HSV
 
 # API Change
 
-I believe that this will not require any API change.  It should just add additional functions for rendering transformations.
+I believe that this will not require any API change.  It should just add additional functions for rendering transformations on rasters.
