@@ -73,9 +73,9 @@ Challenges will include using the JAI library to efficiently convert between HSV
           <FeatureTypeStyle>
           <Transformation>
             <ogc:Function name="ras:HueRotate">
-              <ogc:Function name="property">
+              <ogc:Function name="parameter">
                 <ogc:Literal>data</ogc:Literal>
-              <ogc:Function name="property">
+              <ogc:Function name="parameter">
                 <ogc:Literal>hue</ogc:Literal>
                 <ogc:Literal>30</ogc:Literal>
               </ogc:Function>
