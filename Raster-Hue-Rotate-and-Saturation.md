@@ -58,11 +58,11 @@ Voting:
 
 Work is being done by John Schulz
 
-1. Update implementation
+1. Write implementation
 2. Verify with test case
-3. Remove deprecated code
-4. Documentation changes
+3. Documentation changes
    * API change make a note [upgrading page](http://docs.geotools.org/latest/userguide/welcome/upgrade.html).
+   * Explain the usage of new functions
    * Update the user guide with code example
 
 Challenges will include using the JAI library to efficiently convert between HSV and RGB for entire raster images to achieve desired transformation in HueRotateOperation.
