@@ -14,7 +14,7 @@ The steps that need to be taken are:
 2. Create a HueRotate.java operation to be executed by the HueRotateProcess at org.geotools.coverage.processing.operation
       The HueRotate operation should be able to take a raster as a source to work with. In the operation two parameters should be needed "data" should extract the GridCoverage2d to work with the color space and pixels, and "hue" should be a number indicating in degrees how far around the 'color wheel' the hue should be rotated.
 
-3.  Add org.geotools.process.raster.HueRotateProcess to RasterProcess META-INF library org.geotools.process.raster.RasterProcess
+3.  Add org.geotools.process.raster.HueRotateProcess to RasterProcess META-INF library org.geotools.process.raster.RasterProcess as part of the 'Process Raster Plugin'
 
 
 References:
