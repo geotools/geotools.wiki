@@ -8,21 +8,11 @@ Create a new rendering transformation option.  This approach would be considered
 This will allow the transformation to adjust the color of 3 band rasters by changing the color space to rotate the images hue for aesthetic purposes before styling the raster layer.
 
 The steps that need to be taken are:
-1. Create a new HueRotateProcess.java at org.geotools.process.raster looking something like:
+1. Create a new HueRotateProcess.java at org.geotools.process.raster.
+      The process should execute HueRotate when called ie. via wps request.
 
-        public class HueRotateProcess implements RasterProcess {
-
-        // make use of coverage processor and describe the parameters
-        //  .....
-          return (GridCoverage2d) PROCESSOR.doOperation(param);
-        }
-
-2. Create a HueRotateOperation.java at org.geotools.coverage.processing.operation looking something like:
-
-        public class HueRotateOperation extends Operation2D {
-        // create the operation to be invoked by HueRotateProcess by way of a constructing "HueRotate" operation
-        // with parameter descriptors
-        }
+2. Create a HueRotate.java operation to be executed by the HueRotateProcess at org.geotools.coverage.processing.operation
+      The HueRotate operation should be able to take a raster as a source to work with. In the operation two parameters should be needed "data" should extract the GridCoverage2d to work with the color space and pixels, and "hue" should be a number indicating in degrees how far around the 'color wheel' the hue should be rotated.
 
 3.  Add org.geotools.process.raster.HueRotateProcess to RasterProcess META-INF library org.geotools.process.raster.RasterProcess
 
@@ -101,6 +91,6 @@ Challenges will include using the JAI library to efficiently convert between HSV
       </NamedLayer>
     </StyledLayerDescriptor>
 
-# API Change
+# API / 
 
 I believe that this will not require any API change.  It should just add additional functions for rendering transformations on rasters.
