@@ -46,28 +46,28 @@ No major changes have be made on the other modules, except for some compatibilit
 
 Choose one of:
 
-* [x] Under Discussion
+* [ ] Under Discussion
 * [ ] In Progress
-* [ ] Completed
+* [x] Completed
 * [ ] Rejected,
 * [ ] Deferred
 
 Voting:
 
-* Andrea Aime
+* Andrea Aime +1
 * Ben Caradoc-Davies
 * Christian Mueller
 * Ian Turton
 * Justin Deoliveira
-* Jody Garnett
-* Simone Giannecchini
+* Jody Garnett +1
+* Simone Giannecchini +1
 
 # Tasks
 
-1. Implement missing functionalities (to be discussed)
-1. Cleanup code [*IN PROGRESS*]
-2. Verify with test case [*IN PROGRESS*]
-3. Check requirements for `tile-client` graduation (needs another ticket?)
+1. Implement missing functionalities
+1. Cleanup code 
+2. Verify with test case 
+3. Check requirements for `tile-client` graduation
 4. Documentation changes
    * Update the user guide with code example
 
