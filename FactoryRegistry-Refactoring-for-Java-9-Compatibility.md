@@ -1,0 +1,108 @@
+Details:
+
+* contact: Nicolai
+* issue: [GEOT-5289](https://osgeo-org.atlassian.net/browse/GEOT-5289)
+* TL;DR: `org.geotools.factory.FactoryRegistry` extends `javax.imageio.spi.ServiceRegistry`, but on Java 9 the latter throws an exception if extended by non-JDK classes; this breaks GeoTools on Java 9
+* pull request: [#1670](https://github.com/geotools/geotools/pull/1670)
+
+# Description
+
+In JDK 9 `javax.imageio.spi.ServiceRegistry` verifies that it is extended by JDK-classes only. For GeoTools' `org.geotools.factory.FactoryRegistry` that means that an exception is thrown, thus crashing GeoTools. To fix this, it is necessary to reimplement the `ServiceRegistry` functionality that is needed by GeoTools in `FactoryRegistry`.
+
+Any such reimplementation causes (at least) a runtime incompatibility, though: Factories that implement `javax.imageio.spi.RegisterableService` are supposed to be called when registered but [the interface's methods](http://download.java.net/java/jdk9/docs/api/javax/imageio/spi/RegisterableService.html) need to be called with a `ServiceRegistry` instance - which `FactoryRegistry` can no longer be.
+
+That incompatibility requires `FactoryRegistry` clients to invest some time into making their code work with the new version. This can be used to further improve the class' API:
+
+* name new methods according to GeoTools' terminology (e.g. `registerFactory`) as opposed to the service registry's (`registerServiceProvider`)
+* have registry methods return `Stream` instead of `Iterator` to allow clients use of more modern APIs and language features (note that [Stream::iterator](http://download.java.net/java/jdk9/docs/api/java/util/stream/BaseStream.html#iterator--) makes it easy to switch from streaming to iterating)
+* replace use of `javax.imageio.spi.RegisterableService` with the new `org.geotools.factory.RegistrableFactory`
+* replace use of `javax.imageio.spi.ServiceRegistry.Filter` with `java.util.function.Predicate`
+
+It is possible to provide deprecated overloads of all new methods that have the old signature (name, parameters, return types) and thus allow a smoother transition. Note that due to the required switch from  `RegisterableService` to `RegistrableFactory` this can still not provide 100% compatibility.
+
+# Status
+
+* [x] Under Discussion
+* [ ] In Progress
+* [ ] Completed
+* [ ] Rejected
+* [ ] Deferred
+
+# Tasks
+
+* [x] reimplement `ServiceRegistry` capabilities in `FactoryRegistry`, so that it works on Java 9
+* [x] use GeoTools' terminology for method names
+* [x] use `Predicate` instead of `ServiceRegistry.Filter`
+* [ ] return `Stream` instead of `Iterator`
+* [x] provide backwards-compatible overloads
+* [x] update GeoTools-internal calls to `FactoryRegistry`
+* [ ] document new API with JavaDoc
+* [ ] update GeoTools documentation to inform users of changes
+
+# API Changes
+
+## Registration/Deregistration of Factories
+
+### Before
+
+```java
+Iterator<?> factories = // ...
+registry.registerServiceProviders(factories)
+
+Object factory = // ...
+registry.deregisterServiceProvider(factory)
+```
+
+### After
+
+```java
+Iterator<?> factories = // ...
+registry.registerFactories(factories)
+
+Object factory = // ...
+registry.deregisterFactory(factory)
+```
+
+## Access to Factories
+
+### Before
+
+```java
+Class<?> category = // ...
+Filter filter = // ...
+boolean useOrdering = // ...
+
+for (final Iterator it = registry.getServiceProviders(category, filter, useOrdering); it.hasNext(); ) {
+    final Object factory = it.next();
+    // ....
+}
+```
+
+### After
+
+```java
+Class<?> category = // ...
+Filter filter = // ...
+boolean useOrdering = // ...
+
+registry.getFactories(category, filter, useOrdering)
+    .forEach( /* ... */ );
+```
+
+If stream don't work for some use case:
+
+```java
+for (final Iterator it = registry.getFactories(category, filter, useOrdering).iterator(); it.hasNext(); ) {
+    final Object factory = it.next();
+    // ....
+}
+```
+
+Alternatively:
+
+```java
+final Iterable<?> factories = registry.getFactories(category, filter, useOrdering)::iterator;
+for (Object factory : factories) {
+    // ....
+}
+```
