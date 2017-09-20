@@ -9,16 +9,18 @@ Details:
 
 In JDK 9 `javax.imageio.spi.ServiceRegistry` verifies that it is extended by JDK-classes only. For GeoTools' `org.geotools.factory.FactoryRegistry` that means that an exception is thrown, thus crashing GeoTools. To fix this, it is necessary to reimplement the `ServiceRegistry` functionality that is needed by GeoTools in `FactoryRegistry`.
 
-Any such reimplementation causes (at least) a runtime incompatibility, though: Factories that implement `javax.imageio.spi.RegisterableService` are supposed to be called when registered but [the interface's methods](http://download.java.net/java/jdk9/docs/api/javax/imageio/spi/RegisterableService.html) need to be called with a `ServiceRegistry` instance - which `FactoryRegistry` can no longer be.
+Any such reimplementation causes (at least) a runtime incompatibility, though: Factories that implement `javax.imageio.spi.RegisterableService` are supposed to be called when registered but [the interface's methods](http://download.java.net/java/jdk9/docs/api/javax/imageio/spi/RegisterableService.html) need to be called with a `ServiceRegistry` instance - which `FactoryRegistry` can no longer be. There is hence no way to call back to factories that implement `RegisterableService`.
 
 That incompatibility requires `FactoryRegistry` clients to invest some time into making their code work with the new version. This can be used to further improve the class' API:
 
 * name new methods according to GeoTools' terminology (e.g. `registerFactory`) as opposed to the service registry's (`registerServiceProvider`)
-* have registry methods return `Stream` instead of `Iterator` to allow clients use of more modern APIs and language features (note that [Stream::iterator](http://download.java.net/java/jdk9/docs/api/java/util/stream/BaseStream.html#iterator--) makes it easy to switch from streaming to iterating)
+* have registry methods return `Stream` instead of `Iterator` to allow clients to use more modern APIs and language features (note that [Stream::iterator](http://download.java.net/java/jdk9/docs/api/java/util/stream/BaseStream.html#iterator--) makes it easy to switch from streaming to iterating)
 * replace use of `javax.imageio.spi.RegisterableService` with the new `org.geotools.factory.RegistrableFactory`
 * replace use of `javax.imageio.spi.ServiceRegistry.Filter` with `java.util.function.Predicate`
 
-It is possible to provide deprecated overloads of all new methods that have the old signature (name, parameters, return types) and thus allow a smoother transition. Note that due to the required switch from  `RegisterableService` to `RegistrableFactory` this can still not provide 100% compatibility.
+Together, this would eliminate all dependencies on the `javax.imageio.spi` package.
+
+To give users a transition period, it is possible to provide deprecated overloads of all new methods that have the old signature (name, parameters, return types). Note that due to the required switch from  `RegisterableService` to `RegistrableFactory` this can still not provide 100% compatibility.
 
 # Status
 
@@ -89,7 +91,7 @@ registry.getFactories(category, filter, useOrdering)
     .forEach( /* ... */ );
 ```
 
-If stream don't work for some use case:
+If streams don't work for some use case:
 
 ```java
 for (final Iterator it = registry.getFactories(category, filter, useOrdering).iterator(); it.hasNext(); ) {
