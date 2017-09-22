@@ -65,7 +65,7 @@ Object factory = // ...
 registry.deregisterFactory(factory)
 ```
 
-## Access to Factories
+## Registry Access to Factories
 
 ### Before
 
@@ -107,4 +107,50 @@ final Iterable<?> factories = registry.getFactories(category, filter, useOrderin
 for (Object factory : factories) {
     // ....
 }
+```
+
+## Factory Finder Access to Factories
+
+FactoryFinder implementations are changed internally to use FactoryRegistry:
+
+BEFORE:
+
+```java
+public final class CommonFactoryFinder extends FactoryFinder {
+    /**
+     * The service registry for this manager.
+     * Will be initialized only when first needed.
+     */
+    private static FactoryRegistry registry;
+    
+    ...
+}
+```
+
+AFTER:
+
+```java
+public final class CommonFactoryFinder extends FactoryFinder {
+    /**
+     * The factory registry for this manager.
+     * Will be initialized only when first needed.
+     */
+    private static FactoryRegistry registry;
+    
+    ...
+}
+```
+
+Code using a FactoryFinder remains unchanged
+
+```java
+final FilterFactory ff = CommonFactoryFinder.getFilterFactory();
+Filter filter = ff.propertyLessThan( ff.property( "AGE"), ff.literal( 12 ) );
+```
+
+```java
+File file = new File("example.shp");
+Map map = new HashMap();
+map.put( "url", file.toURL() );
+DataStore dataStore = DataStoreFinder.getDataStore(map );
 ```
