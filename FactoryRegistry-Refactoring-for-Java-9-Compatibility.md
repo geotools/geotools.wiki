@@ -20,7 +20,7 @@ That incompatibility requires `FactoryRegistry` clients to invest some time into
 
 Together, this would eliminate all dependencies on the `javax.imageio.spi` package.
 
-To give users a transition period, it is possible to provide deprecated overloads of all new methods that have the old signature (name, parameters, return types). Note that due to the required switch from  `RegisterableService` to `RegistrableFactory` this can still not provide 100% compatibility.
+To give users a transition period, it is possible to provide deprecated overloads of all new methods that have the old signature (name, parameters, return types). Note that due to the required switch from `RegisterableService` to `RegistrableFactory` this can still not provide 100% compatibility. To inform users about this, we should detect instances of `RegisterableService` that are not also of type `RegistrableFactory` and log a warning.
 
 # Status
 
