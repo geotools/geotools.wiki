@@ -3,6 +3,7 @@ Change proposals are added to this page. To create a new proposal see [[Home]] f
 The following are proposals considered by the GeoTools community, following our [change proposal procedure](http://docs.geotools.org/latest/developer/procedures/proposal.html). The pages are the proposal in their final form, if you wish to explore the discussion associated with each proposal please review the Jira issue and email links provided with each one.
 
 Recently modified proposals are first:
+- [FactoryRegistry Refactoring for Java 9 Compatibility](FactoryRegistry-Refactoring-for-Java-9-Compatibility)
 - [Mapbox Style](Mapbox-Style) 
 - [stroke dasharray as an expression](stroke dasharray as an expression) - in progress
 
