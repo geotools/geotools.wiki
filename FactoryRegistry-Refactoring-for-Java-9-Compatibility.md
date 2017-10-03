@@ -44,7 +44,7 @@ To give users a transition period, it is possible to provide deprecated overload
 
 # API Changes
 
-## Factory Registry no longer extends Java Service Registry '
+## Factory Registry no longer extends Java Service Registry.
 
 ### Before
 
