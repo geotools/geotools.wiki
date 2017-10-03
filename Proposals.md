@@ -5,7 +5,7 @@ The following are proposals considered by the GeoTools community, following our 
 Recently modified proposals are first:
 - [FactoryRegistry Refactoring for Java 9 Compatibility](FactoryRegistry-Refactoring-for-Java-9-Compatibility)
 - [Mapbox Style](Mapbox-Style) 
-- [stroke dasharray as an expression](stroke dasharray as an expression) - in progress
+- [stroke dasharray as an expression](stroke-dasharray-as-an-expression) - in progress
 
 Completed
 =========
