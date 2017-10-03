@@ -31,6 +31,16 @@ To give users a transition period, it is possible to provide deprecated overload
 * [ ] Rejected
 * [ ] Deferred
 
+Voting:
+
+* Andrea Aime
+* Ben Caradoc-Davies
+* Christian Mueller
+* Ian Turton
+* Justin Deoliveira
+* Jody Garnett +1
+* Simone Giannecchini
+
 # Tasks
 
 * [x] reimplement `ServiceRegistry` capabilities in `FactoryRegistry`, so that it works on Java 9
