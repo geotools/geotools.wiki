@@ -4,6 +4,7 @@ Details:
 * issue: [GEOT-5289](https://osgeo-org.atlassian.net/browse/GEOT-5289)
 * TL;DR: `org.geotools.factory.FactoryRegistry` extends `javax.imageio.spi.ServiceRegistry`, but on Java 9 the latter throws an exception if extended by non-JDK classes; this breaks GeoTools on Java 9
 * pull request: [#1670](https://github.com/geotools/geotools/pull/1670)
+* target: GeoTools 19
 
 # Description
 
