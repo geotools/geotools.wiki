@@ -44,6 +44,30 @@ To give users a transition period, it is possible to provide deprecated overload
 
 # API Changes
 
+## Factory Registry no longer extends Java Service Registry '
+
+### Before
+
+```java
+public class FactoryRegistry extends ServiceRegistry {
+   ...
+   public synchronized <T> Iterator<T> getServiceProviders(final Class<T> category, final Filter filter, final Hints hints) {
+     ..
+   }
+   ...
+```
+
+### After
+
+```java
+public class FactoryRegistry {
+   ...
+   public synchronized <T> Iterator<T> getFactories(final Class<T> category, final Filter filter, final Hints hints) {
+     ..
+   }
+   ...
+```
+
 ## Registration/Deregistration of Factories
 
 ### Before
