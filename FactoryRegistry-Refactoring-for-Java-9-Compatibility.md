@@ -136,7 +136,7 @@ for (Object factory : factories) {
 
 ## Factory Finder Access to Factories
 
-FactoryFinder implementations are changed internally to use FactoryRegistry:
+FactoryFinder implementations already use GeoTools FactoryRegistry, the implementation is now standalone and no longer extends the Java ServiceRegistry base class.
 
 BEFORE:
 
@@ -166,7 +166,7 @@ public final class CommonFactoryFinder extends FactoryFinder {
 }
 ```
 
-Code using a FactoryFinder remains unchanged
+Code using a FactoryFinder remains unchanged:
 
 ```java
 final FilterFactory ff = CommonFactoryFinder.getFilterFactory();
