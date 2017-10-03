@@ -34,7 +34,7 @@ To give users a transition period, it is possible to provide deprecated overload
 Voting:
 
 * Andrea Aime
-* Ben Caradoc-Davies
+* Ben Caradoc-Davies +1
 * Christian Mueller
 * Ian Turton
 * Justin Deoliveira
