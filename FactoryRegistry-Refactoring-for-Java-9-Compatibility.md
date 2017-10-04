@@ -144,6 +144,23 @@ for (Object factory : factories) {
 }
 ```
 
+Reviewing the GeoServer codebase shows two sections that will need to be updated:
+
+[GeoServerExtensions.java](https://github.com/geoserver/geoserver/blob/2.12.x/src/platform/src/main/java/org/geoserver/platform/GeoServerExtensions.java#L166)
+```java
+            spiExtensions = new ArrayList<Object>();
+            Iterator i = FactoryRegistry.lookupFactories(extensionPoint);
+            while( i.hasNext() ) {
+                spiExtensions.add( i.next() );
+            }
+```
+
+
+[DXFWriterFinder.java](https://github.com/geoserver/geoserver/blob/2.12.x/src/extension/dxf/core/src/main/java/org/geoserver/wfs/response/dxf/DXFWriterFinder.java#L58)
+```java
+        Iterator<DXFWriter> it = writerRegistry.getFactories(DXFWriter.class, null, null)::iterator;
+``` 
+
 ## Factory Finder Access to Factories
 
 FactoryFinder implementations already use GeoTools FactoryRegistry, the implementation is now standalone and no longer extends the Java ServiceRegistry base class.
