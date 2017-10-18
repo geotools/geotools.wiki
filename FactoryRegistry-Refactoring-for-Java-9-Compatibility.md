@@ -46,7 +46,7 @@ Voting:
 * [x] reimplement `ServiceRegistry` capabilities in `FactoryRegistry`, so that it works on Java 9
 * [x] use GeoTools' terminology for method names
 * [x] use `Predicate` instead of `ServiceRegistry.Filter`
-* [ ] return `Stream` instead of `Iterator`
+* [x] return `Stream` instead of `Iterator`
 * [x] provide backwards-compatible overloads
 * [x] update GeoTools-internal calls to `FactoryRegistry`
 * [ ] document new API with JavaDoc
