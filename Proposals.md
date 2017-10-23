@@ -4,17 +4,28 @@ The following are proposals considered by the GeoTools community, following our 
 
 Recently modified proposals are first:
 - [FactoryRegistry Refactoring for Java 9 Compatibility](FactoryRegistry-Refactoring-for-Java-9-Compatibility)
-- [Mapbox Style](Mapbox-Style) 
-- [stroke dasharray as an expression](stroke-dasharray-as-an-expression) - in progress
+- [Mapbox Style](Mapbox-Style)
+- [stroke dasharray as an expression](stroke-dasharray-as-an-expression) - stuck?
 
 Completed
 =========
 
 Proposals that have been approved and completed are listed under the release in which they first make a public appearance.
 
-## [16.x](16.x) (Master)
+## [19.x](19.x) (Master)
+
+- TBD
+
+## [18.x](18.x) (Stable)
+
+- No key proposals made, ongoing RnD with community modules
+
+## [17.x](17.x) (Maintenance)
 
 -   [JDBC Callbacks](JDBC-Callbacks)
+
+## [16.x](16.x)
+
 -   [Updates to Copyright Header Policy](Updates-to-Copyright-Header-Policy)
 -   [Refactor ImageMosaic Index management for improved extensibility](Refactor-ImageMosaic-Index-and-Catalog-management-for-improved-extensibility)
 
