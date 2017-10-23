@@ -1,15 +1,12 @@
 This page is for miscellaneous GIS and spatial topics:
 
--   [Annual Report 2007](Annual-Report-2007)
--   [Annual Report 2008](Annual-Report-2008)
--   [Annual Report 2009](Annual-Report-2009)
--   [Annual Report 2010](Annual-Report-2010)
+-   [GeoTools Annual Report 2017](GeoTools-Annual-Report-2017)
+-   [GeoTools Report 2012](geotools-report-2012) - [blog](http://geotoolsnews.blogspot.ca/2013/04/geotools-report-2012.html)
 -   [Annual Report 2011](Annual-Report-2011)
-
-Additional articles are preserved on our blog:
-
--   [GeoTools at FOSS4G 2007](http://geotoolsnews.blogspot.ca/2007/10/geotools-was-really-well-represented-at.html)
--   [Annual Report 2012](http://geotoolsnews.blogspot.ca/2013/04/geotools-report-2012.html)
+-   [Annual Report 2010](Annual-Report-2010)
+-   [Annual Report 2009](Annual-Report-2009)
+-   [Annual Report 2008](Annual-Report-2008)
+-   [Annual Report 2007](Annual-Report-2007) - [blog](http://geotoolsnews.blogspot.ca/2007/10/geotools-was-really-well-represented-at.html)
 
 Additional articles are preserved at <old.geotools.org>:
 
