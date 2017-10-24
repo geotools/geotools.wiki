@@ -9,7 +9,7 @@ Content:
 
 * [[About]]
 * [[Articles]]
-* [[Formal-Correspondence]]
+* [[Formal Correspondence]]
 * [[Development]]
 * [[Linking to SVN]]
 
