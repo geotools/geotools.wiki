@@ -1,6 +1,8 @@
-[Formal Correspondence](Formal-Correspondence) to Martin Davis in response to a request to relicense GeoTools 2.0.x ORA code as part of the JTS Topology Suite at LocationTech. The JTS Topology Suite is relicensing from LGPL to BSD / EPL and needs our permission to relicense:
+[Formal Correspondence](Formal-Correspondence) to Martin Davis in response to a request to relicense GeoTools 2.0.x ORA code as part of the JTS Topology Suite at LocationTech.
 
-* [OraReader.java] (https://github.com/locationtech/jts/blob/master/modules/io/ora/src/main/java/org/locationtech/jts/io/oracle/OraReader.java)
+The JTS Topology Suite is relicensing from LGPL to BSD / EPL and needs our permission to relicense:
+
+* [OraReader.java](https://github.com/locationtech/jts/blob/master/modules/io/ora/src/main/java/org/locationtech/jts/io/oracle/OraReader.java)
 * [OraWriter.java](https://github.com/locationtech/jts/blob/master/modules/io/ora/src/main/java/org/locationtech/jts/io/oracle/OraWriter.java)
 * [OraReaderCreateTest.java](https://github.com/locationtech/jts/blob/master/modules/io/ora/src/test/java/org/locationtech/jts/io/oracle/OraReaderCreateTest.java)
 * [OraWriterCreateTest.java](https://github.com/locationtech/jts/blob/master/modules/io/ora/src/test/java/org/locationtech/jts/io/oracle/OraWriterCreateTest.java)
