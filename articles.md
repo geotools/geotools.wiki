@@ -1,16 +1,4 @@
-This page is for miscellaneous GIS and spatial topics.
-
-Annual reports as a member of the Open Source Geospatial Foundation:
-
--   [Annual Report 2017](GeoTools-Annual-Report-2017)
--   [Annual Report 2012](geotools-report-2012) - [blog](http://geotoolsnews.blogspot.ca/2013/04/geotools-report-2012.html)
--   [Annual Report 2011](Annual-Report-2011)
--   [Annual Report 2010](Annual-Report-2010)
--   [Annual Report 2009](Annual-Report-2009)
--   [Annual Report 2008](Annual-Report-2008)
--   [Annual Report 2007](Annual-Report-2007) - [blog](http://geotoolsnews.blogspot.ca/2007/10/geotools-was-really-well-represented-at.html)
-
-Additional articles are preserved at <old.geotools.org>:
+This page is for miscellaneous GIS and spatial topics (some articles are preserved at <old.geotools.org>):
 
 -   [An ISO 19107 Cube Contest](http://old.geotools.org/An-ISO-19107-Cube-Contest_47712.html)
 -   [ArcInfo ASCII Grid format](http://old.geotools.org/ArcInfo-ASCII-Grid-format_5250.html)
