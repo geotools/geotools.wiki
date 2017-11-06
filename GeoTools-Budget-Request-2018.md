@@ -10,9 +10,8 @@ As per Paul's keynote address GeoTools is one of the invisible infrastructure co
 | ------:| -----------:|:--------------|
 |      0 | risk        | Java 9 compatibility, being tracked as a risk, no budget request at present. |
 |   1500 | travel      | Attend Bonn code sprint to focus on [[Replace JAI]] interfaces |
-|   5000 | code sprint | Following code sprint guidelines port GeoTools to new [[Replace JAI]] interfaces |
-
-We do not for see the need for assistance attending the 2018 AGM. One of our leadership will either be present at the event, or we will appoint a delegate to present on our behalf.
+|   4000 | code sprint | Following code sprint guidelines port GeoTools to new [[Replace JAI]] interfaces |
+|      0 | travel      | AGM attendance, no budget request at present |
 
 ## Java 9 Compatibility
 
@@ -36,3 +35,7 @@ GeoTools makes use of the non open source component Java Advanced Imaging, while
 3. Create a clean room implementation, starting from the JAI-EXT codebase
 
 In support of this cross project initiative we would like to plan for code-sprint-funding request to help developer travel and accommodation. We understand the code sprint guidelines and this request would only be made if we can attract sufficient sponsorship for the activity. As an infrastructure component we expect attracting sponsorship to be challenging, preferring in-kind contributions of time over financial assistance.
+
+## AGM Attendance
+
+We do not for see the need for assistance attending the 2018 AGM. One of our leadership will either be present at the event, or we will appoint a delegate to present on our behalf.
