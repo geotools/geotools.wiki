@@ -37,7 +37,7 @@ Community health and happiness:
 
 ### Requests and Communication
 
-* [x] [Project Management Committee](http://docs.geotools.org/latest/developer/roles/committee.html) - board asked for information on how we function as a committee, this was established during our incubation process and is part of our developer guide
-* [ ] [geotools.org](http://geotools.org) - marketing committee has asked us to use the new branding
-* [ ] [Budget Request for 2018](GeoTools-Budget-Request-2018) - board request for 2018 planning
-* [x] GeoTools leadership has written two letters, [[JTS Shapefile Contribution]]and [[JTS ORA Contribution]], in support of JTS Topology Suite leadership
+* [x] The OSGeo board asked for information on how we function as a committee, this was established during our incubation process and is part of our developer guide [here](http://docs.geotools.org/latest/developer/roles/committee.html)
+* [ ] Marketing committee has asked us to use the new branding, [geotools.org](http://geotools.org)
+* [ ] The OSGeo board asked for budget requests for for 2018 planning, [Budget Request for 2018](GeoTools-Budget-Request-2018)
+* [x] JTS Topology Suite leadership requested assistance, resulting in two letters, [[JTS Shapefile Contribution]]and [[JTS ORA Contribution]] donating code to the JTS project
