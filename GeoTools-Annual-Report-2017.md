@@ -20,7 +20,7 @@ Community health and happiness:
 
 ### Areas for Improvement  
 
-- Project planning on [Replace JAI](Replace JAI) has stalled pending resources
+- Project planning on [[Replace JAI]] has stalled pending resources
 - Improve testing with upstream projects, such as JTS, who's API changes affect our community
 - Improved coordination with downstream projects is always a goal
 
