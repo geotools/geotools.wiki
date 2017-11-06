@@ -6,12 +6,17 @@ As per Paul's keynote address GeoTools is one of the invisible infrastructure co
 
 # Budget Request
 
+GeoTools budget request:
+
 | Budget | Category    | Priority      |
 | ------:| -----------:|:--------------|
 |      0 | risk        | Java 9 compatibility, being tracked as a risk, no budget request at present. |
 |   1500 | travel      | Attend Bonn code sprint to focus on [[Replace JAI]] interfaces |
-|   4000 | code sprint | Following code sprint guidelines port GeoTools to new [[Replace JAI]] interfaces |
 |      0 | travel      | AGM attendance, no budget request at present |
+
+GeoTools guidance for code-sprint budget:
+
+|   4000 | code sprint | Following code sprint guidelines port GeoTools to new [[Replace JAI]] interfaces |
 
 ## Java 9 Compatibility
 
