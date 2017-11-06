@@ -26,7 +26,7 @@ Community health and happiness:
 
 ### Opportunities to Help 
 
-- We will be tackling Java 9 compatibility, work is well underway with a [key technical challenge met](FactoryRegistry Refactoring for Java 9 Compatibility), but assistance is still appreciated 
+- We will be tackling Java 9 compatibility, work is well underway with a [key technical challenge met](FactoryRegistry-Refactoring-for-Java-9-Compatibility), but assistance is still appreciated 
 - Help plan GeoTools participation in OSGeo Bonn 2018 code sprint
 - As per Paul's keynote address GeoTools is one of the invisible infrastructure components of OSGeo that is a challenge to fund appropriately.
 
