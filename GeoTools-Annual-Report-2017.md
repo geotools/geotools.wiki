@@ -1,5 +1,13 @@
 Contact officer: **Jody Garnett**
 
+### Information Requests
+
+We have the following requests:
+
+* [x] [Project Management Committee](http://docs.geotools.org/latest/developer/roles/committee.html) - board asked for information on how we function as a committee, this was established during our incubation process and is part of our developer guide
+* [ ] [geotools.org](http://geotools.org) - marketing committee has asked us to use the new branding
+* [ ] [Budget Request for 2018](GeoTools-Budget-Request-2018) - board request for 2018 planning
+
 ### Key Accomplishments 
 
 Releases: Maintaining two concurrent releases (stable and maintenance)
