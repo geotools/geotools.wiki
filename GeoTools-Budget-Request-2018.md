@@ -1,5 +1,3 @@
-GeoTools 2018 Budget request.
-
 In keeping with challenges identified in our [[GeoTools Annual Report 2017]] we have the following budget requests on this page.
 
 As per Paul's keynote address GeoTools is one of the invisible infrastructure components of OSGeo that is a challenge to fund appropriately.
