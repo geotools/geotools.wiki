@@ -2,15 +2,28 @@ GeoTools 2018 Budget request.
 
 In keeping with challenges identified in our [[GeoTools Annual Report 2017]] we have the following budget requests on this page.
 
+| Budget | Category    | Priority      |
+| ------:| -----------:|:--------------|
+|      0 | risk        | Java 9 compatibility, being tracked as a risk, no budget request at present |
+|   1500 | travel      | Attend Bonn code sprint to focus on [[Replace JAI]] interfaces |
+|   5000 | code sprint | Following code sprint guidelines, port geotools to new interfaces |
 
 We do not for see the need for assistance attending the 2018 AGM. One of our leadership will either be present at the event, or we will appoint a delegate to present on our behalf.
 
 ## Java 9 Compatibility
 
+We will be tackling Java 9 compatibility in 2018, work is well underway with a key technical challenge met. While we do not foresee a budget request at this time we wish to track it as a risk.
 
-> We will be tackling Java 9 compatibility, work is well underway with a key technical challenge met, but assistance is still appreciated
-  
-## Replace JAI ($5000)
+Reference:
+
+* https://github.com/geotools/geotools/wiki/FactoryRegistry-Refactoring-for-Java-9-Compatibility
+* https://medium.com/codefx-weekly/geotools-on-java-9-e8717e347a1f
+
+## GeoTools Participation in OSGeo Bonn Code Sprint
+
+We would like to plan GeoTools participation in the Bonn code sprint, to focus 
+
+## Replace JAI Code Sprint 
 
 As per Paul's keynote address GeoTools is one of the invisible infrastructure components of OSGeo that is a challenge to fund appropriately.
   
@@ -22,8 +35,4 @@ GeoTools makes use of the non open source component Java Advanced Imaging, while
 
 In support of this cross project initiative we would like to plan for code-sprint-funding to help developer travel and accommodation. We understand the code sprint guidelines and this request would only be made if we can attract sufficient sponsorship for the activity.
   
-  This is an infrastructure component, the request will be made in accordance with OSGeo code sprint guidelines, and only if we can attract sufficient investment.
-
-## GeoTools Participation in OSGeo Bonn Code Sprint
-
-We would like to plan our participation in a code sprint 
+This is an infrastructure component, the request will be made in accordance with OSGeo code sprint guidelines, and only if we can attract sufficient investment.
