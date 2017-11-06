@@ -39,7 +39,7 @@ GeoTools makes use of the non open source component Java Advanced Imaging, while
 2. Define a wrapper around JAI implementing the raster processing engine API
 3. Create a clean room implementation, starting from the JAI-EXT codebase
 
-In support of this cross project initiative we would like to plan for code-sprint-funding request to help developer travel and accommodation. We understand the code sprint guidelines and this request would only be made if we can attract sufficient sponsorship for the activity. As an infrastructure component we expect attracting sponsorship to be challenging, preferring in-kind contributions of time over financial assistance.
+In support of this cross project initiative we would like to plan for code-sprint-funding request to help developer travel and accommodation. We understand the [code sprint guidelines](https://wiki.osgeo.org/wiki/Code_Sprint_Guidelines) and this request would only be made if we can attract sufficient sponsorship for the activity. As an infrastructure component we expect attracting sponsorship to be challenging, preferring in-kind contributions of time over financial assistance.
 
 ## AGM Attendance
 
