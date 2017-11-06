@@ -25,7 +25,7 @@ We will be tackling Java 9 compatibility in 2018, work is well underway with a k
 Reference:
 
 * [[FactoryRegistry-Refactoring-for-Java-9-Compatibility]]
-* [geotools on java 9](https://medium.com/codefx-weekly/geotools-on-java-9-e8717e347a1f) - example 
+* [geotools on java 9](https://medium.com/codefx-weekly/geotools-on-java-9-e8717e347a1f) - example of confusion
 
 ## GeoTools Participation in OSGeo Bonn Code Sprint
 
