@@ -16,7 +16,7 @@ Budget requests:
 
 Review produced during the OSGeo Incubation process:
 
--   [geotools provenance review]
+-   [[geotools provenance review]]
 
 ## Letters
 
