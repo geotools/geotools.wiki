@@ -33,7 +33,7 @@ To give users a transition period, it is possible to provide deprecated overload
 
 Voting:
 
-* Andrea Aime
+* Andrea Aime +1
 * Ben Caradoc-Davies +1
 * Christian Mueller
 * Ian Turton +1
