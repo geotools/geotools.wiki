@@ -30,8 +30,8 @@ References:
 # Status
 
 * [x] Under Discussion
-* [ ] In Progress
-* [ ] Completed
+* [x] In Progress
+* [x] Completed
 * [ ] Rejected
 * [ ] Deferred
 
@@ -53,7 +53,7 @@ Voting:
 * [x] return `Stream` instead of `Iterator`
 * [x] provide backwards-compatible overloads
 * [x] update GeoTools-internal calls to `FactoryRegistry`
-* [ ] document new API with JavaDoc
+* [x] document new API with JavaDoc
 * [ ] update GeoTools documentation to inform users of changes
 
 # API Changes
