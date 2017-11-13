@@ -1,5 +1,5 @@
-* Contact: [jodygarnett](https://github.com/jodygarnett
-* Tracker: <https://osgeo-org.atlassian.net/browse/GEOT-1234>
+* Contact: 
+* Tracker: https://osgeo-org.atlassian.net/browse/GEOT-1234
 * TLDR: Build with Java 9
 * Branch: n/a
 
