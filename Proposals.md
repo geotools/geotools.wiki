@@ -28,12 +28,12 @@ Proposals that have been approved and completed are listed under the release in 
 -   [Updates to Copyright Header Policy](Updates-to-Copyright-Header-Policy)
 -   [Refactor ImageMosaic Index management for improved extensibility](Refactor-ImageMosaic-Index-and-Catalog-management-for-improved-extensibility)
 
-## [15.x](15.x) (Stable)
+## [15.x](15.x)
 -   [Add capability to report files composing a store reader](Add-capability-to-report-files-composing-a-store-reader)
 -   [Implement a pure java Dbase indexing](Implement-a-pure-java-Dbase-indexing-to-optimize-shapefile-access)
 -   [Refactor vector mask external footprint generation](Refactor-vector-mask-external-footprint-generation)
 
-## [14.x](14.x) (Maintenance)
+## [14.x](14.x)
 
 -   [Change from vecmath to EJML](Change-from-vecmath-to-EJML)
     
@@ -46,8 +46,8 @@ Proposals that have been approved and completed are listed under the release in 
 -   [Add delete support on
     StructuredGridCoverage2DReader](Add-delete-support-on-StructuredGridCoverage2DReader)
 -   [Views Management removal](Views-Management-removal)
--   [Text Symbolizer Multi-font support](Text Symbolizer Multi-font support)
--   [Extend Contrast Enhancement method handling in SLD and CSS](Extend Contrast Enhancement method handling in SLD and CSS)
+-   [Text Symbolizer Multi-font support](Text-Symbolizer-Multi-font-support)
+-   [Extend Contrast Enhancement method handling in SLD and CSS](Extend-Contrast-Enhancement-method-handling-in-SLD-and-CSS)
 
 
 ## [13.x](13.x)
