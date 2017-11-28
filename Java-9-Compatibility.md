@@ -15,7 +15,7 @@ The following issues are known:
 * [ ] cross module javadoc
 * [ ] SLDTransformTest differences in XML generation and CDATA
 
-The first release of Java 9 made available on October 17th, Oracle has changed the Java roadmap aiming for a shorter release cycle with a release every six months.
+The first release of Java 9 made available on September 22nd, Oracle has changed the Java roadmap aiming for a shorter release cycle with a release every six months.
 
 References:
 
