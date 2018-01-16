@@ -13,8 +13,8 @@ The following issues are known:
 * [ ] imageio-ext use of JAXB
 * [ ] imageio repackage
 * [ ] cross module javadoc
-* [ ] SLDTransformTest differences in XML generation and CDATA
-* [ ] CRS/Envelope precision issue: https://osgeo-org.atlassian.net/browse/GEOT-5899
+* [x] SLDTransformTest differences in XML generation and CDATA: https://github.com/geotools/geotools/pull/1790
+* [x] CRS/Envelope precision issue: https://osgeo-org.atlassian.net/browse/GEOT-5899
 
 The first release of Java 9 made available on September 22nd, Oracle has changed the Java roadmap aiming for a shorter release cycle with a release every six months.
 
