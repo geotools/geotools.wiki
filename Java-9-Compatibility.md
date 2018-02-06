@@ -1,9 +1,9 @@
-* Contact: [Torben Barsballe](https://github.com/tbarsballe
+* Contact: [Torben Barsballe](https://github.com/tbarsballe)
 * Tracker: TBD
 * TLDR: Make changes to GeoTools, with the ultimate goal of supporting the Java 11 / 18.9 LTS being released September 2018
-* Branch(es): 
-** https://github.com/tbarsballe/geotools/tree/java9-compat-1.0
-** Future branches TBD
+* Branch(es):
+  * https://github.com/tbarsballe/geotools/tree/java9-compat-1.0
+  * Future branches TBD
 
 # Description
 
