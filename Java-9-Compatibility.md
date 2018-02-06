@@ -21,7 +21,7 @@ The following issues are known:
 
 * [ ] **Java 9 Module System support**:
 
-    One of the major changes introduced by java 9 was the Module system (for a primer on the module system, read [The State of the Module System](http://openjdk.java.net/projects/jigsaw/spec/sotms).
+    One of the major changes introduced by java 9 was the Module system (for a primer on the module system, read [The State of the Module System](http://openjdk.java.net/projects/jigsaw/spec/sotms)).
 
 * [ ]  **GeoTools use of JAXB and Activation**:
 
