@@ -47,7 +47,7 @@ The following issues are known:
 
     https://osgeo-org.atlassian.net/browse/GEOT-5899
 
-References:
+## References:
 
 * [Update javax.media artifacts for Java 9 compatibility](https://github.com/geosolutions-it/jai-ext/issues/161)
 * http://www.oracle.com/technetwork/java/eol-135779.html
