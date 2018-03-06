@@ -12,6 +12,7 @@ often work that was undone or incomplete.
 -   [SQL Encoding for LikeFilter](SQL-Encoding-for-LikeFilter)
 -   [Upgrade Style to SLD 1.1](Upgrade-Style-to-SLD-1.1)
 -   [WFS to WFS-NG upgrade](WFS-to-WFS-NG-upgrade)
+-   [Java 9 Compatibility](Java-9-Compatibility)
 
 For all of these the developers involve feel pretty bad; chances are they were out of time (or were
 on a branch with little feedback). So be kind and concentrate on the fixing.
