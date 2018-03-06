@@ -3,6 +3,10 @@ Change proposals are added to this page. To create a new proposal see [[Home]] f
 The following are proposals considered by the GeoTools community, following our [change proposal procedure](http://docs.geotools.org/latest/developer/procedures/proposal.html). The pages are the proposal in their final form, if you wish to explore the discussion associated with each proposal please review the Jira issue and email links provided with each one.
 
 Recently modified proposals are first:
+
+- [Replace JSR-275 Units Library](Replace-JSR-275-Units-Library)
+- [Upgrade to JTS-1.15](Upgrade-to-JTS-1.15.0)
+- [SourceForge exit strategy](SourceForge-exit-strategy)
 - [Java 9 Compatibility](Java-9-Compatibility)
 - [Mapbox Style](Mapbox-Style)
 - [stroke dasharray as an expression](stroke-dasharray-as-an-expression) - stuck?
@@ -14,8 +18,7 @@ Proposals that have been approved and completed are listed under the release in 
 
 ## [20.x](20.x) (Master)
 
-- [Upgrade to JTS-1.15](Upgrade-to-JTS-1.15)
-- [SourceForge exit strategy](SourceForge-exit-strategy)
+- TBD
 
 ## [19.x](19.x) (Stable)
 
@@ -271,6 +274,5 @@ Withdrawn
 -   [Split up unsupported modules](Split-up-unsupported-modules) — split up unsupported
 -   [Dual License Request](Dual-License-Request)
 -   [Maven Central](Maven-Central) - requires volunteers, stuck on jai dependency
--   [Replace JSR-275 Units Library](Replace-JSR-275-Units-Library)
 -   [Resolve GeoAPI 3.0.0 Incompatibilities](Resolve-GeoAPI-3.0.0-Incompatibilities) - requires volunteers
 -   [FilterFactory cleanup](FilterFactory-cleanup)
