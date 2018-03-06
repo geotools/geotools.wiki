@@ -266,7 +266,7 @@ Withdrawn
 -   [Split up unsupported modules](Split-up-unsupported-modules) — split up unsupported
 -   [Dual License Request](Dual-License-Request)
 -   [Maven Central](Maven-Central) - requires volunteers, stuck on jai dependency
--   [Replace JSR-275 Units Library](Replace JSR-275 Units Library)
--   [Resolve GeoAPI 3.0.0 Incompatibilities](Resolve GeoAPI 3.0.0 Incompatibilities) - requires volunteers
+-   [Replace JSR-275 Units Library](Replace-JSR-275-Units-Library)
+-   [Resolve GeoAPI 3.0.0 Incompatibilities](Resolve-GeoAPI-3.0.0-Incompatibilities) - requires volunteers
 -   [SourceForge exit strategy](SourceForge-exit-strategy) - only if needed
 -   [FilterFactory cleanup](FilterFactory-cleanup)
