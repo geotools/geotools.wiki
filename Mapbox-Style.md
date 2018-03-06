@@ -78,9 +78,9 @@ For context downstream GeoServer Jackson and Jettison (not recommended - project
 
 Choose one of:
 
-* [x] Under Discussion
+* [ ] Under Discussion
 * [ ] In Progress
-* [ ] Completed
+* [x] Completed
 * [ ] Rejected,
 * [ ] Deferred
 
