@@ -268,5 +268,5 @@ Withdrawn
 -   [Maven Central](Maven-Central) - requires volunteers, stuck on jai dependency
 -   [Replace JSR-275 Units Library](Replace JSR-275 Units Library)
 -   [Resolve GeoAPI 3.0.0 Incompatibilities](Resolve GeoAPI 3.0.0 Incompatibilities) - requires volunteers
--   [SourceForge exit strategy](SourceForge exit strategy) - only if needed
+-   [SourceForge exit strategy](SourceForge-exit-strategy) - only if needed
 -   [FilterFactory cleanup](FilterFactory-cleanup)
