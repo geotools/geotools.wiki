@@ -8,7 +8,6 @@ Recently modified proposals are first:
 - [Upgrade to JTS-1.15.0](Upgrade-to-JTS-1.15.0)
 - [SourceForge exit strategy](SourceForge-exit-strategy)
 - [Java 9 Compatibility](Java-9-Compatibility)
-- [Mapbox Style](Mapbox-Style)
 - [stroke dasharray as an expression](stroke-dasharray-as-an-expression) - stuck?
 
 Completed
@@ -31,6 +30,7 @@ Proposals that have been approved and completed are listed under the release in 
 ## [17.x](17.x)
 
 -   [JDBC Callbacks](JDBC-Callbacks)
+-   [Mapbox Style (community module)](Mapbox-Style)
 
 ## [16.x](16.x)
 
