@@ -12,15 +12,20 @@ Completed
 
 Proposals that have been approved and completed are listed under the release in which they first make a public appearance.
 
-## [19.x](19.x) (Master)
+## [20.x](20.x) (Master)
+
+- [Upgrade to JTS-1.15](Upgrade-to-JTS-1.15)
+- [SourceForge exit strategy](SourceForge-exit-strategy)
+
+## [19.x](19.x) (Stable)
 
 - [FactoryRegistry Refactoring for Java 9 Compatibility](FactoryRegistry-Refactoring-for-Java-9-Compatibility)
 
-## [18.x](18.x) (Stable)
+## [18.x](18.x) (Maintenance)
 
 - No key proposals made, ongoing RnD with community modules
 
-## [17.x](17.x) (Maintenance)
+## [17.x](17.x)
 
 -   [JDBC Callbacks](JDBC-Callbacks)
 
@@ -268,5 +273,4 @@ Withdrawn
 -   [Maven Central](Maven-Central) - requires volunteers, stuck on jai dependency
 -   [Replace JSR-275 Units Library](Replace-JSR-275-Units-Library)
 -   [Resolve GeoAPI 3.0.0 Incompatibilities](Resolve-GeoAPI-3.0.0-Incompatibilities) - requires volunteers
--   [SourceForge exit strategy](SourceForge-exit-strategy) - only if needed
 -   [FilterFactory cleanup](FilterFactory-cleanup)
