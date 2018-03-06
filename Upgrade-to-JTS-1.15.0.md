@@ -1,0 +1,74 @@
+* Contact: [jodygarnett](https://github.com/jodygarnett
+* Tracker: <https://osgeo-org.atlassian.net/browse/GEOT-5954>
+* TLDR: Coordinate upgrade to JTS 1.15 which changes package and license
+
+# Description
+
+JTS 1.15 has migrated to LocationTech:
+
+- the package has changed to org.locationtech.jts
+- the license has changed to our choice of BSD or EPL, this proposal recommends we go with BSD
+
+The project now has official releases at maven central (we are not sure who uploaded prior releases):
+
+* org.locationtech.jts.jts-core-1.15.0.jar
+* org.locationtech.jts.jts-io-common-1.15.0.jar
+
+References:
+
+* [JTS Topology Suite](https://projects.eclipse.org/projects/locationtech.jts) (LocationTech)
+* [JTS 1.15.0](https://github.com/locationtech/jts/releases/tag/jts-1.15.0) (GitHub)
+* [JTS Migration Guide](https://github.com/locationtech/jts/blob/master/MIGRATION.md) (GitHub)
+
+# Status
+
+Choose one of:
+
+* [x] Under Discussion
+* [ ] In Progress
+* [ ] Completed
+* [ ] Rejected,
+* [ ] Deferred
+
+Voting:
+
+* Andrea Aime
+* Ben Caradoc-Davies
+* Christian Mueller
+* Ian Turton
+* Justin Deoliveira
+* Jody Garnett
+* Simone Giannecchini
+
+# Tasks
+
+_This section is used to make sure your proposal is complete (did you remember documentation?) and has enough paid or volunteer time lined up to be a success. Use initials to indicate volunteer, or :warning: where volunteer is neededs. Proposals that lack resources to be successful are unlikely to be approved._
+
+1. Follow the migration guide to bulk search and replace pom.xml and java references
+
+```
+git grep -l com.vividsolutions | grep pom.xml | xargs sed -i "s/com.vividsolutions/org.locationtech.jts/g"
+git grep -l com.vividsolutions | xargs sed -i "s/com.vividsolutions/org.locationtech/g"
+```
+
+2. Update User Guide examples
+
+# API Change
+
+## Maven Dedependency
+
+    <dependency>
+      <groupId>org.locationtech.jts</groupId>
+      <artifactId>jts-core</artifactId>
+      <version>${jts.version}</version>
+    </dependency>
+
+## Library Use
+
+Before:
+
+    import com.vividsolutions.jts.*;
+
+After:
+
+    import org.locationtech.jts.*;
