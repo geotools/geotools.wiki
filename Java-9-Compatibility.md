@@ -21,6 +21,8 @@ The following issues are known:
 
     A key regression for Java 9 was a change to ServiceRegistry which was used as GeoTools plugin system. This has been addressed by [FactoryRegistry Refactoring for Java 9 Compatibility](FactoryRegistry-Refactoring-for-Java-9-Compatibility).
 
+* [x]  **Java 9 GeoTools use of JAXB and Activation**: We have documented the runtime parameters needed to activate this dormant JRE modules
+
 * [ ] **Java Jigsaw Module System dependency audit**:
   
   Each dependency does one of the following:
@@ -53,8 +55,6 @@ The following issues are known:
   * Add module-info.java definitions to our library
 
   At this point GeoTools can be used with jigsaw out of the box, the module-info.java files activate JRE components preventing the need for workarounds in client applications.
-
-* [x]  **Java 9 GeoTools use of JAXB and Activation**: We have documented the runtime parameters needed to activate this dormant JRE modules
 
 * [ ]  **Java 18.9 GeoTools use of JAXB and Activation**:
 
