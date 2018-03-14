@@ -21,6 +21,16 @@ The following issues are known:
 
     A key regression for Java 9 was a change to ServiceRegistry which was used as GeoTools plugin system. This has been addressed by [FactoryRegistry Refactoring for Java 9 Compatibility](FactoryRegistry-Refactoring-for-Java-9-Compatibility).
 
+* [ ] **Java Jigsaw Module System dependency audit**:
+  
+  Each dependency does one of the following:
+    
+  - Dependency includes module-info.java definition describing public packages
+  - MANIFEST.INF property defining the name to be used by automatic module system, "org.apache.commons.lang3"
+  - If nothing is provided the automatic module system will use the jar name, "apache-commons-lang-3.2.1"
+  
+  It is our hope that to use "automatic module" for unmaintained dependencies that still work in Java 9.
+
 * [ ] **Java Jigsaw Module System repackage**: The first step to using jigsaw is to repackage our library so no two modules export the same package. This should involve refectory our jars, and will require a proposal for any API drift.
 
     - Add MANIFEST.INF property defining name to be used by automatic module system
@@ -34,18 +44,15 @@ The following issues are known:
     - gt-main: org.geotools.main - focuses on implementations and base classes from main, data, xml
     - gt-data: org.geotools.data - data, jdbc
     - gt-render: org.geotools.render
+    - gt-cql can move to extension
+       
+    At this point GeoTools could be used with jigsaw, but still require command line parameters to activate JRE components.
 
-    gt-cql can move to extension
+* [ ] **Java Jigsaw Module System** 
+  
+  * Add module-info.java definitions to our library
 
-* [ ] **Java Jigsaw Module System dependency audit**:
-  
-  Each dependency does one of the following:
-    
-  - Dependency includes module-info.java definition describing public packages
-  - MANIFEST.INF property defining the name to be used by automatic module system, "org.apache.commons.lang3"
-  - If nothing is provided the automatic module system will use the jar name, "apache-commons-lang-3.2.1"
-  
-  It is our hope that to use "automatic module" for unmaintained dependencies that still work in Java 9.
+  At this point GeoTools can be used with jigsaw out of the box, the module-info.java files activate JRE components preventing the need for workarounds in client applications.
 
 * [x]  **Java 9 GeoTools use of JAXB and Activation**: We have documented the runtime parameters needed to activate this dormant JRE modules
 
