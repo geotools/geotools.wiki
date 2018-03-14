@@ -1,5 +1,4 @@
 * Contact: [Torben Barsballe](https://github.com/tbarsballe)
-* Tracker: TBD
 * TLDR: Make changes to GeoTools, with the ultimate goal of supporting the Java 11 / 18.9 LTS being released September 2018
 * Branch(es):
   * https://github.com/tbarsballe/geotools/tree/java9-compat-1.0
@@ -94,31 +93,3 @@ The following issues are known:
 * https://wiki.openjdk.java.net/display/quality/Quality+Outreach
 * https://github.com/jai-imageio/jai-imageio-core/issues/24
 * [The State of the Module System](http://openjdk.java.net/projects/jigsaw/spec/sotms)
-
-# Status
-
-Choose one of:
-
-* [x] Under Discussion
-* [ ] In Progress
-* [ ] Completed
-* [ ] Rejected,
-* [ ] Deferred
-
-Voting:
-
-* Andrea Aime
-* Ben Caradoc-Davies
-* Christian Mueller
-* Ian Turton
-* Justin Deoliveira
-* Jody Garnett
-* Simone Giannecchini
-
-# Tasks
-
-1. TBD
-
-# API Change
-
-None planned
