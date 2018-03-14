@@ -13,6 +13,8 @@ The next Java LTS release is Java 11 / 18.9, in Sep 2018.
 
 GeoTools should be updated so that it is in a place where supporting Java 9, 10, and eventually 11 is viable. This will be a multi-step process, some of which has already been completed. This proposal is intended to track the support process as a whole; in some cases secondary proposals may be required for individual steps.
 
+One of the major changes introduced by java 9 was the jigsaw module system (for a primer on the module system, read [The State of the Module System](http://openjdk.java.net/projects/jigsaw/spec/sotms)).
+
 The following issues are known:
 
 * [x] **Java 9 ServiceRegistry restrictions**
@@ -20,10 +22,20 @@ The following issues are known:
     A key regression for Java 9 was a change to ServiceRegistry which was used as GeoTools plugin system. This has been addressed by [FactoryRegistry Refactoring for Java 9 Compatibility](FactoryRegistry-Refactoring-for-Java-9-Compatibility).
 
 * [ ] **Java Jigsaw Module System repackage**: The first step to using jigsaw is to repackage our library so no two modules export the same package. This should involve refectory our jars, and will require a proposal for any API drift.
-    
-    - Add MANIFEST.INF property defining name to be used by automatic module system, "org.geotools.
 
-    One of the major changes introduced by java 9 was the jigsaw module system (for a primer on the module system, read [The State of the Module System](http://openjdk.java.net/projects/jigsaw/spec/sotms)).
+    - Add MANIFEST.INF property defining name to be used by automatic module system
+    
+    This breakdown of modules, will require shuffling into new jars:
+    
+    - gt-util: org.geotools.util - for 1/2 of referencing jar
+    - gt-opengis: org.geotools.opengis - 
+    - gt-api: org.geotools.api - referring api, metadata, opengis, api
+    - gt-coverage: org.geotools.coverage
+    - gt-main: org.geotools.main - focuses on implementations and base classes from main, data, xml
+    - gt-data: org.geotools.data - data, jdbc
+    - gt-render: org.geotools.render
+
+    gt-cql can move to extension
 
 * [ ] **Java Jigsaw Module System dependency audit**:
   
