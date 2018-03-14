@@ -4,6 +4,7 @@ The following are proposals considered by the GeoTools community, following our 
 
 Recently modified proposals are first:
 
+- [GeoTools Codebase Reformat](GeoTools-Codebase-Reformat)
 - [Replace JSR-275 Units Library](Replace-JSR-275-Units-Library)
 - [Upgrade to JTS-1.15.0](Upgrade-to-JTS-1.15.0)
 - [SourceForge exit strategy](SourceForge-exit-strategy)
