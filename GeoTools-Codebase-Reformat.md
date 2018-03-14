@@ -65,20 +65,49 @@ Voting:
    * API change make a note [upgrading page](http://docs.geotools.org/latest/userguide/welcome/upgrade.html).
    * Update the user guide with code example
 
+# Build Change
+
+```
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-checkstyle-plugin</artifactId>
+                <version>3.0.0</version>
+                <dependencies>
+                   <dependency>
+                         <groupId>org.geotools.maven</groupId>
+                         <artifactId>checkstyle</artifactId>
+                         <version>${project.version}</version>
+                   </dependency>
+                 </dependencies>
+                <executions>
+                  <execution>
+                    <id>validate</id>
+                    <phase>validate</phase>
+                    <configuration>
+                      <configLocation>gt_checks.xml</configLocation>
+                      <encoding>UTF-8</encoding>
+                      <consoleOutput>true</consoleOutput>
+                      <failsOnError>true</failsOnError>
+                      <linkXRef>false</linkXRef>
+                    </configuration>
+                    <goals>
+                      <goal>check</goal>
+                    </goals>
+                  </execution>
+                </executions>
+             </plugin>
+```
+
 # API Change
 
-Before:
+Before (tabs):
 
-    import org.geotools.filter.Filter;
-    public void exampleMethod( DataStore store, Filter filter){
-        FeatureCollection collection = store.getFeatures( filter )
-         ...   
-    }
+```
+		Set<Artifact> dependencies = project.getDependencyArtifacts();
+```
 
-After:
+After (spaces):
 
-    import org.opengis.filter.Filter;
-    public void exampleMethod( Source source, Filter filter){
-        Collection collection = source.content( filter )
-        ...   
-    }
+```
+         Set<Artifact> dependencies = project.getDependencyArtifacts();
+```
