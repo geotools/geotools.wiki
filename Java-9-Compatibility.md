@@ -23,6 +23,19 @@ The following issues are known:
 
 * [x]  **Java 9 GeoTools use of JAXB and Activation**: We have documented the runtime parameters needed to activate this dormant JRE modules
 
+* [x] **SLDTransformTest differences in XML generation and CDATA**:
+
+    Java 9 introduces some changes to XML pretty-printing. The new output is technically more accurate, but introduces a number of test failures in GeoTools.
+
+    https://github.com/geotools/geotools/pull/1790
+    https://github.com/geotools/geotools/pull/1798
+
+* [x] **CRS/Envelope precision issue**:
+
+    Java 9 increased the precision of certain mathematical operations. This causes some tests that to exact comparisons of double values to fail due to rounding errors which are no longer present.
+
+    https://osgeo-org.atlassian.net/browse/GEOT-5899
+
 * [ ] **Java Jigsaw Module System dependency audit**:
   
   Each dependency does one of the following:
@@ -66,19 +79,13 @@ The following issues are known:
     https://github.com/geosolutions-it/jai-ext/issues/161
 
 * [ ] **imageio repackage**
+  
+  More information needed.
+
 * [ ] **cross module javadoc**
-* [x] **SLDTransformTest differences in XML generation and CDATA**:
 
-    Java 9 introduces some changes to XML pretty-printing. The new output is technically more accurate, but introduces a number of test failures in GeoTools.
+  This is no longer required as multiple jars will not be publishing into the same package.
 
-    https://github.com/geotools/geotools/pull/1790
-    https://github.com/geotools/geotools/pull/1798
-
-* [x] **CRS/Envelope precision issue**:
-
-    Java 9 increased the precision of certain mathematical operations. This causes some tests that to exact comparisons of double values to fail due to rounding errors which are no longer present.
-
-    https://osgeo-org.atlassian.net/browse/GEOT-5899
 
 ## References:
 
