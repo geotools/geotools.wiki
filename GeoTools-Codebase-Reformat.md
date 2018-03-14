@@ -1,7 +1,5 @@
-* Contact: [whoami](https://github.com/whoami
-* Tracker: <https://osgeo-org.atlassian.net/browse/GEOT-1234>
 * TLDR: Perform reformat on all active branches
-* Branch: <https://github.com/geotools/geotools/tree/matrix>
+* Branch: https://github.com/aaime/geotools/tree/intellij_format
 
 # Description
 
@@ -58,12 +56,10 @@ Voting:
 
 # Tasks
 
-1. Update implementation
-2. Verify with test case
-3. Remove deprecated code
-4. Documentation changes
-   * API change make a note [upgrading page](http://docs.geotools.org/latest/userguide/welcome/upgrade.html).
-   * Update the user guide with code example
+1. Manually reformat master, add check style to build
+2. Manually reformat stable branch
+2. Manually reformat maintenance branch
+4. No documentation changes are required (build will now fail if style conventions not followed)
 
 # Build Change
 
