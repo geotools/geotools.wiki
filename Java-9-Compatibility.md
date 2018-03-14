@@ -19,11 +19,25 @@ The following issues are known:
 
     A key regression for Java 9 was a change to ServiceRegistry which was used as GeoTools plugin system. This has been addressed by [FactoryRegistry Refactoring for Java 9 Compatibility](FactoryRegistry-Refactoring-for-Java-9-Compatibility).
 
-* [ ] **Java 9 Module System support**:
+* [ ] **Java Jigsaw Module System repackage**: The first step to using jigsaw is to repackage our library so no two modules export the same package. This should involve refectory our jars, and will require a proposal for any API drift.
+    
+    - Add MANIFEST.INF property defining name to be used by automatic module system, "org.geotools.
 
-    One of the major changes introduced by java 9 was the Module system (for a primer on the module system, read [The State of the Module System](http://openjdk.java.net/projects/jigsaw/spec/sotms)).
+    One of the major changes introduced by java 9 was the jigsaw module system (for a primer on the module system, read [The State of the Module System](http://openjdk.java.net/projects/jigsaw/spec/sotms)).
 
-* [ ]  **GeoTools use of JAXB and Activation**:
+* [ ] **Java Jigsaw Module System dependency audit**:
+  
+  Each dependency does one of the following:
+    
+  - Dependency includes module-info.java definition describing public packages
+  - MANIFEST.INF property defining the name to be used by automatic module system, "org.apache.commons.lang3"
+  - If nothing is provided the automatic module system will use the jar name, "apache-commons-lang-3.2.1"
+  
+  It is our hope that to use "automatic module" for unmaintained dependencies that still work in Java 9.
+
+* [x]  **Java 9 GeoTools use of JAXB and Activation**: We have documented the runtime parameters needed to activate this dormant JRE modules
+
+* [ ]  **Java 18.9 GeoTools use of JAXB and Activation**:
 
     JAXB and Activation are Java EE modules, and as of Java 9 are not exported by default. They are required by GeoTools (mostly for imageio).
     All Java EE will eventually be dropped from Java and be managed by the Eclipse Foundation. When this occurs, we will need to include them as standalone dependencies.
