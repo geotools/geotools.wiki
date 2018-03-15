@@ -4,15 +4,19 @@
   * https://github.com/tbarsballe/geotools/tree/java9-compat-1.0
   * Future branches TBD
 
-# Description
+Roadmap planning:
 
-Java 9 was released Sep 2017, and contains substantial changes to the inner workings of Java. EOL  for Java 9is Mar 2018. As of yet, GeoTools does not build or run on Java 9
+* Java 9 was released Sep 2017, and contains substantial changes to the inner workings of Java. EOL for Java 9 is Mar 2018.
+* Java 18.3 releases in March 2018, EOL Sep 2018
+* Java 18.9 is the next Java LTS, in Sep 2018.
 
-The next Java LTS release is Java 11 / 18.9, in Sep 2018.
+GeoTools should be updated so that it is in a place where supporting Java 9, 18.3, and eventually 18.9 is viable. This will be a multi-step process, some of which has already been completed. This page tracks the how we are doing; linking to proposals as required for individual steps.
 
-GeoTools should be updated so that it is in a place where supporting Java 9, 10, and eventually 11 is viable. This will be a multi-step process, some of which has already been completed. This proposal is intended to track the support process as a whole; in some cases secondary proposals may be required for individual steps.
+Risks:
 
-One of the major changes introduced by java 9 was the jigsaw module system (for a primer on the module system, read [The State of the Module System](http://openjdk.java.net/projects/jigsaw/spec/sotms)).
+* One of the major changes introduced by java 9 was the jigsaw module system (for a primer on the module system, read [The State of the Module System](http://openjdk.java.net/projects/jigsaw/spec/sotms)).
+
+* JSR-363 Unit of Measure system is being integrated into Java 10.3, conflicting with our old JSR-275 JScience implementation.
 
 The following issues are known:
 
@@ -35,6 +39,10 @@ The following issues are known:
 
     https://osgeo-org.atlassian.net/browse/GEOT-5899
 
+* [ ] [Replace JSR 275 with JSR-363](Replace-JSR-275-Units-Library)
+  
+  Required for compatibility with Java 18.3.
+ 
 * [ ] **Java Jigsaw Module System dependency audit**:
   
   Each dependency does one of the following:
