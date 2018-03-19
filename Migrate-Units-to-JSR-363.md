@@ -1,7 +1,7 @@
-* Contact: [jodygarnett](https://github.com/jodygarnett
+* Contact: [César Martínez Izquierdo](https://github.com/dispiste) [jodygarnett](https://github.com/jodygarnett)
 * Tracker: <https://osgeo-org.atlassian.net/browse/GEOT-1234>
 * TLDR: Migrate to JSR-363 imports for Java 10.3 compatibility
-* Branch: <https://github.com/geotools/geotools/tree/matrix>
+* Branch: https://github.com/dispiste/geotools/test_units_jsr363
 
 # Description
 
@@ -25,7 +25,6 @@ References:
 * [Java-9-Compatibility](Java-9-Compatibility)
 * https://jcp.org/en/jsr/detail?id=363 Final Release September 13th, 2016
 * https://jcp.org/en/jsr/detail?id=385 Final Release March 18th, 2018
-* 
 
 # Status
 

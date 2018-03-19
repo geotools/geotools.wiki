@@ -17,6 +17,8 @@ Risks:
 * One of the major changes introduced by java 9 was the jigsaw module system (for a primer on the module system, read [The State of the Module System](http://openjdk.java.net/projects/jigsaw/spec/sotms)).
 
 * JSR-363 Unit of Measure system is being integrated into Java 10.3, conflicting with our old JSR-275 JScience implementation.
+  
+  [Migrate Units to JSR-363](Migrate-Units-to-JSR-363)
 
 The following issues are known:
 
