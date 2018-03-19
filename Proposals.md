@@ -5,7 +5,7 @@ The following are proposals considered by the GeoTools community, following our 
 Recently modified proposals are first:
 
 - [GeoTools Codebase Reformat](GeoTools-Codebase-Reformat)
-- [Replace JSR-275 Units Library](Replace-JSR-275-Units-Library)
+- [Migrate Units to JSR-363](Migrate-Units-to-JSR-363)
 - [Upgrade to JTS-1.15.0](Upgrade-to-JTS-1.15.0)
 - [SourceForge exit strategy](SourceForge-exit-strategy)
 - [stroke dasharray as an expression](stroke-dasharray-as-an-expression) - stuck?
@@ -252,6 +252,7 @@ Proposals that have been approved and completed are listed under the release in 
 Withdrawn
 =========
 
+-   [Replace JSR-275 Units Library](Replace-JSR-275-Units-Library)
 -   [Datastore Capabilities API](Datastore-Capabilities-API)
 -   [Improve support of RGB coverages](Improve-support-of-RGB-coverages)
 -   [Upgrading styles with GeoAPI Interfaces](Upgrading-styles-with-GeoAPI-Interfaces)
