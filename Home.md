@@ -13,7 +13,7 @@ Content:
 * [[Development]]
 * [[Linking to SVN]]
 
-[[home/osgeo-project.png]]
+![osgeo-project.png](home/osgeo-project.png)  <!-- .element height="50%" width="50%" -->
 
 ## Wiki Tips and Instructions
 
