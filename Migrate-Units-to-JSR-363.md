@@ -1,11 +1,9 @@
-* Contact: [César Martínez Izquierdo](https://github.com/dispiste) [jodygarnett](https://github.com/jodygarnett)
-* Tracker: <https://osgeo-org.atlassian.net/browse/GEOT-1234>
+* Contact: [César Martínez Izquierdo](https://github.com/dispiste), [jodygarnett](https://github.com/jodygarnett)
+* Tracker: https://osgeo-org.atlassian.net/browse/GEOT-5867
 * TLDR: Migrate to JSR-363 imports for Java 10.3 compatibility
 * Branch: https://github.com/dispiste/geotools/test_units_jsr363
 
 # Description
-
-_Take a couple paragraphs to describe the change, motivations and link out to any design documents. It is especially important to highlight any customer requirements or deadlines._
 
 Previous proposal [Replace JSR-275 Units Library](Replace-JSR-275-Units-Library) looked at alternatives, one of which was to wait for JSR-363 to be approved! That day is now - the proposal was accepted and Units will be included in Java 10.3.
 
@@ -23,8 +21,8 @@ References:
 
 * [Replace JSR-275 Units Library](Replace-JSR-275-Units-Library) 
 * [Java-9-Compatibility](Java-9-Compatibility)
-* https://jcp.org/en/jsr/detail?id=363 Final Release September 13th, 2016
-* https://jcp.org/en/jsr/detail?id=385 Final Release March 18th, 2018
+* [JSR-363](https://jcp.org/en/jsr/detail?id=363) - Final Release September 13th, 2016
+* [JSR-385](https://jcp.org/en/jsr/detail?id=385)
 
 # Status
 
@@ -48,10 +46,10 @@ Voting:
 
 # Tasks
 
-1. Update maven dependency to JSR-363 artifacts
-2. Bulk change imports from javax.units.unit to javax.
-3. Review an compile errors
-4. Add to upgrade instructios for downstream projects [upgrading page](http://docs.geotools.org/latest/userguide/welcome/upgrade.html).
+1. CMI: Update maven dependency to JSR-363 artifacts
+2. CMI: Change API references
+3. CMI: Bulk fix imports and erros based on API change
+4. JG: Add to upgrade instructions for downstream projects [upgrading page](http://docs.geotools.org/latest/userguide/welcome/upgrade.html).
 
 # API Change
 
