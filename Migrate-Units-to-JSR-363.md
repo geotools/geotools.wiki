@@ -91,9 +91,21 @@ After:
 
 This is a *checked* exception, the former ConversionException extended IllegalArgumentException. In areas of our code where this is found we will wrapper with an IllegalArgumentException to prevent GeoTools API change.
 
-* UnitConverter.IDENTITY
+* converter == UnitConverter.IDENTITY
   
-  replace: 
+  replace: converter.isIdentity
+
+* import javax.measure.unit.NonSI;
+  
+  replace: import si.uom.NonSI;
+
+* import javax.measure.unit.SI;
+  
+  replace: import si.uom.SI;
+
+* SI.METER
+  
+  replace: SI.METRE
 
 ## API Upgrade
 
@@ -103,11 +115,14 @@ Before:
      import javax.measure.unit.SI;
      ...
      public static final Unit<Angle> SEXAGESIMAL_DMS = NonSI.DEGREE_ANGLE.transform(...);
+     public static final Unit<Distance> M = SI.METER;
      
 After:
 
-     import javax.measure.Unit;
+     import si.uom.NonSI;
+     import si.uom.SI;
      ...
      public static final Unit<Angle> SEXAGESIMAL_DMS = Unit.DEGREE_ANGLE.transform(...);
+     public static final Unit<Distance> M = SI.METRE;
      
      
