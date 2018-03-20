@@ -28,6 +28,10 @@ References:
 * [JSR-385](https://jcp.org/en/jsr/detail?id=385)
 * [Java-9-Compatibility](Java-9-Compatibility) - GeoTools Wiki
 
+# Assigned to Release
+
+GeoTools 20
+
 # Status
 
 Choose one of:
