@@ -46,10 +46,11 @@ Voting:
 
 # Tasks
 
-1. CMI: Update maven dependency to JSR-363 artifacts
-2. CMI: Change API references
-3. CMI: Bulk fix imports and erros based on API change
-4. JG: Add to upgrade instructions for downstream projects [upgrading page](http://docs.geotools.org/latest/userguide/welcome/upgrade.html).
+1. CMI: (done) Update maven dependency to JSR-363 artifacts
+2. JG: (done) Change imports
+3. CMI: Change API references
+4. CMI: Bulk fix imports and erros based on API change
+5. JG: Add to upgrade instructions for downstream projects [upgrading page](http://docs.geotools.org/latest/userguide/welcome/upgrade.html).
 
 # API Change
 
@@ -73,6 +74,20 @@ After:
       <groupId>si.uom</groupId>
       <artifactId>si-units-java8</artifactId>
     </dependency>
+
+## Search and Replace
+
+* import javax.measure.unit.Unit;
+
+  replace: import javax.measure.Unit;
+
+* ConversionException 
+  
+  replace: IncommensurableException
+
+* UnitConverter.IDENTITY
+  
+  replace: 
 
 ## API Upgrade
 
