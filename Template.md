@@ -20,6 +20,10 @@ References:
 * [geotools-devel email discussion](http://osgeo-org.1560.x6.nabble.com/Replacing-Vecmath-td5185578.html)
 * [GeoTools change proposal](http://docs.geotools.org/latest/developer/procedures/proposal.html)
 
+# Assigned to Release
+
+_The version of GeoTools that will include this change._
+
 # Status
 
 Choose one of:
