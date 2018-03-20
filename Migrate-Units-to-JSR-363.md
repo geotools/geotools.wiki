@@ -107,6 +107,9 @@ This is a *checked* exception, the former ConversionException extended IllegalAr
   
   replace: SI.METRE
 
+* import javax.measure.converter.UnitConverter;
+  
+  replace: import javax.measure.UnitConverter; 
 ## API Upgrade
 
 Before:
