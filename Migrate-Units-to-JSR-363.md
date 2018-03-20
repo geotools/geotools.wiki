@@ -65,16 +65,14 @@ Before:
 
 After:
 
-      <dependency>
-        <groupId>javax.measure.unit-api</groupId>
-        <artifactId>unit-api</artifactId>
-        <version>1.0</version>
-      </dependency>
-      <dependency>
-        <groupId>tec.uom</groupId>
-        <artifactId>uom-se</artifactId>
-        <version>1.0.9</version>
-      </dependency>
+    <dependency>
+      <groupId>javax.measure</groupId>
+      <artifactId>unit-api</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>si.uom</groupId>
+      <artifactId>si-units-java8</artifactId>
+    </dependency>
 
 ## API Upgrade
 
