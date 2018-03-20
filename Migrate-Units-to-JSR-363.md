@@ -21,7 +21,9 @@ References:
 
 * [Replace JSR-275 Units Library](Replace-JSR-275-Units-Library) 
 * [JSR-363](https://jcp.org/en/jsr/detail?id=363) - Final Release September 13th, 2016
-** [JSR363Specification_Final_Eval.pdf](http://download.oracle.com/otn-pub/jcp/units-1_0-final-eval-spec/JSR363Specification_Final_Eval.pdf?AuthParam=1521544247_88af5ea82f6271b52f103b1b8069cc0e)  –  August 16, 2016  
+
+  * [JSR363Specification_Final_Eval.pdf](http://download.oracle.com/otn-pub/jcp/units-1_0-final-eval-spec/JSR363Specification_Final_Eval.pdf?AuthParam=1521544247_88af5ea82f6271b52f103b1b8069cc0e)  –  August 16, 2016  
+
 * [JSR 363 RI User Guide](https://unitsofmeasurement.gitbooks.io/unit-ri-userguide/content/)
 * [JSR-385](https://jcp.org/en/jsr/detail?id=385)
 * [Java-9-Compatibility](Java-9-Compatibility) - GeoTools Wiki
@@ -86,6 +88,8 @@ After:
 * ConversionException 
   
   replace: IncommensurableException
+
+This is a *checked* exception, the former ConversionException extended IllegalArgumentException. In areas of our code where this is found we will wrapper with an IllegalArgumentException to prevent GeoTools API change.
 
 * UnitConverter.IDENTITY
   
