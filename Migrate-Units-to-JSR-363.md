@@ -132,6 +132,7 @@ Before:
      ...
      public static final Unit<Angle> SEXAGESIMAL_DMS = NonSI.DEGREE_ANGLE.transform(...);
      public static final Unit<Distance> M = SI.METER;
+     public static Unit<Time> MILLISECOND = SI.M(SI.SECOND);
      
 After:
 
@@ -140,5 +141,6 @@ After:
      ...
      public static final Unit<Angle> SEXAGESIMAL_DMS = Unit.DEGREE_ANGLE.transform(...);
      public static final Unit<Distance> M = SI.METRE;
+     private static final Unit<Time> MILLISECOND = MetricPrefix.MILLI(SI.SECOND);
      
      
