@@ -20,9 +20,11 @@ This units library is being refined over time, JSR-385 is being prepared with so
 References:
 
 * [Replace JSR-275 Units Library](Replace-JSR-275-Units-Library) 
-* [Java-9-Compatibility](Java-9-Compatibility)
 * [JSR-363](https://jcp.org/en/jsr/detail?id=363) - Final Release September 13th, 2016
+** [JSR363Specification_Final_Eval.pdf](http://download.oracle.com/otn-pub/jcp/units-1_0-final-eval-spec/JSR363Specification_Final_Eval.pdf?AuthParam=1521544247_88af5ea82f6271b52f103b1b8069cc0e)  –  August 16, 2016  
+* [JSR 363 RI User Guide](https://unitsofmeasurement.gitbooks.io/unit-ri-userguide/content/)
 * [JSR-385](https://jcp.org/en/jsr/detail?id=385)
+* [Java-9-Compatibility](Java-9-Compatibility) - GeoTools Wiki
 
 # Status
 
