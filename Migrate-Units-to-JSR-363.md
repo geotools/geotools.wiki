@@ -115,6 +115,14 @@ This is a *checked* exception, the former ConversionException extended IllegalAr
   
   replace: import javax.measure.format.UnitFormat; 
 
+* Unit.ONE
+  
+  replace: AbstractUnit.ONE
+
+* Unit<Duration>
+  
+  Replace: Unit<Time> 
+
 ## API Upgrade
 
 Before:
