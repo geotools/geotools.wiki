@@ -110,6 +110,11 @@ This is a *checked* exception, the former ConversionException extended IllegalAr
 * import javax.measure.converter.UnitConverter;
   
   replace: import javax.measure.UnitConverter; 
+
+* import javax.measure.unit.UnitFormat;
+  
+  replace: import javax.measure.format.UnitFormat; 
+
 ## API Upgrade
 
 Before:
