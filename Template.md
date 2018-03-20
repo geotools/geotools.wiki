@@ -32,13 +32,13 @@ Choose one of:
 
 Voting:
 
-* Andrea Aime
-* Ben Caradoc-Davies
-* Christian Mueller
-* Ian Turton
-* Justin Deoliveira
-* Jody Garnett
-* Simone Giannecchini
+* Andrea Aime: 
+* Ben Caradoc-Davies: 
+* Christian Mueller: 
+* Ian Turton: 
+* Justin Deoliveira: 
+* Jody Garnett: 
+* Simone Giannecchini: 
 
 # Tasks
 
