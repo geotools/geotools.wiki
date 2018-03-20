@@ -42,10 +42,10 @@ Voting:
 
 * Andrea Aime: +1
 * Ben Caradoc-Davies: +1
-* Christian Mueller
+* Christian Mueller: 
 * Ian Turton: +1
-* Justin Deoliveira
-* Jody Garnett
+* Justin Deoliveira: 
+* Jody Garnett: 
 * Simone Giannecchini: +0
 
 # Tasks
