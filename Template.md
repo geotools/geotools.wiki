@@ -24,6 +24,8 @@ References:
 
 _The version of GeoTools that will include this change._
 
+GeoTools _XX_
+
 # Status
 
 Choose one of:
