@@ -131,6 +131,10 @@ This is a *checked* exception, the former ConversionException extended IllegalAr
   
   Replace: Unit<Time> 
 
+*  unit = Unit.valueOf(unitString);
+  
+  Replace: SimpleUnitFormat.getInstance().valueOf(unitString) 
+
 ## API Upgrade
 
 Before:
