@@ -123,6 +123,10 @@ This is a *checked* exception, the former ConversionException extended IllegalAr
   
   replace: AbstractUnit.ONE
 
+* Dimensionless.UNIT
+  
+  replace: AbstractUnit.ONE
+
 * Unit<Duration>
   
   Replace: Unit<Time> 
