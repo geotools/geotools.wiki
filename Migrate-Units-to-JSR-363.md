@@ -133,7 +133,7 @@ This is a *checked* exception, the former ConversionException extended IllegalAr
 
 *  unit = Unit.valueOf(unitString);
   
-  Replace: SimpleUnitFormat.getInstance().valueOf(unitString) 
+  Replace: SimpleUnitFormat.getInstance().parse(unitString) 
 
 ## API Upgrade
 
