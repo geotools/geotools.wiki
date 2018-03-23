@@ -57,9 +57,20 @@ _This section is used to make sure your proposal is complete (did you remember d
 
 # API Change
 
-Proposed
+Proposed:
 
     public interface ResourceInfo2 extends ResourceInfo {
        StyleLayerDescriptor getDefaultStyle();
        Map<String,StyleLayerDescriptor> getStyles();
+    }
+
+Alternate:
+
+    public interface ResourceInfo {
+       default StyleLayerDescriptor getDefaultStyle(){
+          return null;
+       }
+       default Map<String,StyleLayerDescriptor> getStyles(){
+          return Collections.emptyMap();
+       }
     }
