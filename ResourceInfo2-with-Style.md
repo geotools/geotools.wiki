@@ -10,7 +10,11 @@ GeoPackage, PostGIS and Shapefile sidecar files can all be used to associate a S
 
 This proposal introduces ResoureInfo2 with an addition getStyles() method to access these native styles. This is an optional subclass of ResourceInfo that can be implemented by any DataStores with a concept of native styles.
 
-An open ended question is if the native styles should be StyleLayerDescriptor, or just FeatureTypeStyle as they are defined per-layer.
+Open design questions:
+
+- Should the native styles should be StyleLayerDescriptor, or just FeatureTypeStyle as they are defined per-layer.
+
+- The GeoPackage layer_styles table has a column for styleqml and stylesld, this is probably a mistake for a general purpose specification as it does not allow different versions of the SLD specification to be used and is product specific (the styleqml) file. Recommend switching to schema (name, format, style), where format could be "sld-1.0", "se-1.1", "sld-1.1", "qml-2","mbstyle-8" etc...
 
 Context:
 
