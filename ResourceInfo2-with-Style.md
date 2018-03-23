@@ -10,6 +10,8 @@ GeoPackage, PostGIS and Shapefile sidecar files can all be used to associate a S
 
 This proposal introduces ResoureInfo2 with an addition getStyles() method to access these native styles. This is an optional subclass of ResourceInfo that can be implemented by any DataStores with a concept of native styles.
 
+An open ended question is if the native styles should be StyleLayerDescriptor, or just FeatureTypeStyle as they are defined per-layer.
+
 Context:
 
 * The uDig application already uses SLD sidecar files and serves as a prototype for this work.
