@@ -1,4 +1,4 @@
-* Contact: [jgrocha](https://github.com/jgrocha)
+* Contact: [Jorge Gustavo Rocha](https://github.com/jgrocha)
 * Tracker: <https://osgeo-org.atlassian.net/browse/GEOT-1234>
 * TLDR: Access styles through ResourceInfo
 
