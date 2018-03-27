@@ -7,7 +7,7 @@
 
 Previous proposal [Replace JSR-275 Units Library](Replace-JSR-275-Units-Library) looked at alternatives, one of which was to wait for JSR-363 to be approved! That day is now - the proposal was accepted and Units will be included in Java 10.3.
 
-To work with Java 10.3 we will need to migrate to this Units API.
+It appears that to work with Java 10.3 we will need to migrate to this Units API.
 
 JSR-363 provides the following dependencies:
 
@@ -16,6 +16,8 @@ JSR-363 provides the following dependencies:
 - tec.uom - intended for server and desktop use
 
 This units library is being refined over time, JSR-385 is being prepared with some non-breaking changes (Focused on the SI System redefinition, modularity and support for Java SE 8/9 and above.)
+
+One aspect of JSR-275 we used that does not have a direct parallel is the interface ``Measurable<Q extends Quantity>`` and its subclasses DecimalMeasure, VectorMeasure as used by the gt-coverage-api. Current idea is to reimplement these ideas for our Units utility class.
 
 References:
 
@@ -155,4 +157,27 @@ After:
      public static final Unit<Distance> M = SI.METRE;
      private static final Unit<Time> MILLISECOND = MetricPrefix.MILLI(SI.SECOND);
      
-     
+## Measure and VectorMeasure replacement
+
+This collection of classes mostly seems to be about ironing out the differences between numeric quantities and comparable. They are all of the form:
+    
+    Measurable<Mass> weight = Measure.valueOf(180.0, POUND);
+
+Before:
+   
+   // aspect of thing, Comparable, Measurable<Q extends Quantity<Q>>
+   import javax.measure.Measurable; 
+   
+   // result of measurement
+   import javax.measure.Measure; //Serializable, Comparable, Number
+   
+   // BigDecimal numeric measurement
+   import javax.measure.DecimalMeasure;
+   
+   // measurement in two or more dimensions
+   import javax.measure.VectorMeasure;
+
+It is unclear why this is different from Quantity (itself a number + unit tuple).
+
+
+   
