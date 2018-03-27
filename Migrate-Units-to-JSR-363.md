@@ -157,27 +157,48 @@ After:
      public static final Unit<Distance> M = SI.METRE;
      private static final Unit<Time> MILLISECOND = MetricPrefix.MILLI(SI.SECOND);
      
-## Measure and VectorMeasure replacement
+## Remove gt-coverage-io references to Measure
 
-This collection of classes mostly seems to be about ironing out the differences between numeric quantities and comparable. They are all of the form:
+The following unused classes had references to javax.measure.Measure and Measurable.
+
+* org.geotools.coverage.io.range.Axis
+* org.geotools.coverage.io.range.impl.BandIndexMeasure
+* org.geotools.coverage.io.range.impl.CodeMeasure
+* org.geotools.coverage.io.range.impl.DefaultAxis
+* org.geotools.coverage.io.range.impl.DimensionlessAxis
+* org.geotools.coverage.io.range.impl.EnumMeasure
+
+While I was able to produce a * org.geotools.coverage.io.range.Measure abstract class to get this api to compile, there is not point since it is not in use.
+
+{code}
+public abstract class Measure<V extends Number, Q extends Quantity<Q>> implements Comparable<Measure<V, Q>> {
+    abstract V getValue();
+    abstract Unit<Q> getUnit();
     
-    Measurable<Mass> weight = Measure.valueOf(180.0, POUND);
-
-Before:
-   
-   // aspect of thing, Comparable, Measurable<Q extends Quantity<Q>>
-   import javax.measure.Measurable; 
-   
-   // result of measurement
-   import javax.measure.Measure; //Serializable, Comparable, Number
-   
-   // BigDecimal numeric measurement
-   import javax.measure.DecimalMeasure;
-   
-   // measurement in two or more dimensions
-   import javax.measure.VectorMeasure;
-
-It is unclear why this is different from Quantity (itself a number + unit tuple).
-
-
-   
+    abstract Measure<V,Q> to(Unit<Q> unit);
+    public Number numericValue(Unit<Q> unit ) {
+        if( getUnit() == unit || getUnit().equals(unit)){
+            return getValue();
+        }
+        else {
+            UnitConverter converter = getUnit().getConverterTo(unit);
+            return converter.convert(getValue());
+        }
+    }
+    public double doubleValue(Unit<Q> unit) {
+        Number number = numericValue(unit);
+        return number.doubleValue();
+    }
+    public long longValue(Unit<Q> unit) {
+        Number number = numericValue(unit);
+        return number.longValue();
+    }
+    @Override
+    public int compareTo(Measure<V, Q> obj) {
+        return Double.compare(
+                doubleValue(getUnit()),
+                obj.doubleValue(getUnit())
+                );
+    }
+}
+{code}
