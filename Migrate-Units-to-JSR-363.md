@@ -170,7 +170,7 @@ The following unused classes had references to javax.measure.Measure and Measura
 
 While I was able to produce a * org.geotools.coverage.io.range.Measure abstract class to get this api to compile, there is not point since it is not in use.
 
-{code}
+``` Java
 public abstract class Measure<V extends Number, Q extends Quantity<Q>> implements Comparable<Measure<V, Q>> {
     abstract V getValue();
     abstract Unit<Q> getUnit();
@@ -201,4 +201,4 @@ public abstract class Measure<V extends Number, Q extends Quantity<Q>> implement
                 );
     }
 }
-{code}
+```
