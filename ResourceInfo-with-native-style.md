@@ -61,17 +61,22 @@ _This section is used to make sure your proposal is complete (did you remember d
 Proposed:
 
     public interface ResourceInfo {
-
        StyledLayerDescriptor getDefaultStyle() {
           return null;
        }
-       Map<String,StyledLayerDescriptor> getNativeStyles(){
+       List<String> getNativeStyles(){
           return Collections.emptyMap();
        }
        StyledLayerDescriptor getNativeStyle(String name) {
           return null;
        }
     }
+
+## Usage example 
+
+Simple screen cast, working on the geotools tutorial to show how the new API works.
+
+[![IMAGE ALT TEXT HERE](https://img.youtube.com/vi/ubTVKZ66FxQ/0.jpg)](https://www.youtube.com/watch?v=ubTVKZ66FxQ)
 
 ## Code example
 
