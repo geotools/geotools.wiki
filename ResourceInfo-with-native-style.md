@@ -74,7 +74,7 @@ Proposed:
 
 # PR
 
-PR#123
+https://github.com/geotools/geotools/pull/1851
 
 ## Usage example 
 
