@@ -76,7 +76,7 @@ Proposed:
 
 Simple screen cast, working on the geotools tutorial to show how the new API works.
 
-[![IMAGE ALT TEXT HERE](https://img.youtube.com/vi/ubTVKZ66FxQ/0.jpg)](https://www.youtube.com/watch?v=ubTVKZ66FxQ)
+[Screen cast](https://www.dropbox.com/s/6u41jjx2gsqix76/Screencast%202018-04-03%2019%3A24%3A02.mp4?dl=0)
 
 ## Code example
 
