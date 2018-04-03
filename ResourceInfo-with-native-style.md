@@ -65,12 +65,16 @@ Proposed:
           return null;
        }
        List<String> getNativeStyles(){
-          return Collections.emptyMap();
+          return Collections.emptyList();
        }
        StyledLayerDescriptor getNativeStyle(String name) {
           return null;
        }
     }
+
+# PR
+
+PR#123
 
 ## Usage example 
 
