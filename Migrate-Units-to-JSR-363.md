@@ -1,7 +1,7 @@
 * Contact: [César Martínez Izquierdo](https://github.com/dispiste), [jodygarnett](https://github.com/jodygarnett)
 * Tracker: https://osgeo-org.atlassian.net/browse/GEOT-5867
 * TLDR: Migrate to JSR-363 imports for Java 10.3 compatibility
-* Branch: https://github.com/dispiste/geotools/test_units_jsr363
+* Branch: https://github.com/dispiste/geotools/tree/test_units_jsr363
 
 # Description
 
