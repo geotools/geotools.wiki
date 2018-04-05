@@ -66,7 +66,7 @@ Voting:
 
 ## Dependency Change
 
-Before:
+Before (single dependency for API and implementation):
 
       <dependency>
         <groupId>net.java.dev.jsr-275</groupId>
@@ -74,15 +74,12 @@ Before:
         <version>1.0-beta-2</version>
       </dependency>
 
-After:
+After (using transitive dependencies to pull in api and implementation):
 
     <dependency>
-      <groupId>javax.measure</groupId>
-      <artifactId>unit-api</artifactId>
-    </dependency>
-    <dependency>
-      <groupId>si.uom</groupId>
-      <artifactId>si-units-java8</artifactId>
+       <groupId>systems.uom</groupId>
+       <artifactId>systems-common-java8</artifactId>
+       <version>0.7.2</version>
     </dependency>
 
 ## Search and Replace
@@ -147,6 +144,13 @@ Before:
      public static final Unit<Angle> SEXAGESIMAL_DMS = NonSI.DEGREE_ANGLE.transform(...);
      public static final Unit<Distance> M = SI.METER;
      public static Unit<Time> MILLISECOND = SI.M(SI.SECOND);
+     ...
+     try {
+       return Unit.valueOf(unitString);
+     }
+     catch( IllegalArgumentException illegal){
+       return null;
+     }
      
 After:
 
@@ -156,6 +160,13 @@ After:
      public static final Unit<Angle> SEXAGESIMAL_DMS = Unit.DEGREE_ANGLE.transform(...);
      public static final Unit<Distance> M = SI.METRE;
      private static final Unit<Time> MILLISECOND = MetricPrefix.MILLI(SI.SECOND);
+     ...
+     try {
+       return SimpleFormat.getInstance().parse( unitString );
+     }
+     catch( javax.measure.format.ParserException illegal){
+       return null;
+     }
      
 ## Remove gt-coverage-io references to Measure
 
@@ -202,3 +213,23 @@ public abstract class Measure<V extends Number, Q extends Quantity<Q>> implement
     }
 }
 ```
+
+## Units
+
+The Units utility class gains the following constants:
+
+```
+DEGREE_MINUTE_SECOND : Unit<Angle>
+MONTH : Unit<Time>
+PIXEL : Unit<Length>
+PPM : Unit<Dimensionless>
+SEXAGESIMAL_DMS : Unit<Angle>
+```
+
+And the following methods:
+
+* autoCorrect(Unit<Q>): checks if multiplication factor is close-enough to use a built-in unit instead
+* isDegreeAngle(Unit<?>): checks if unit is close-enough to NonSI.DEGREE_ANGLE
+* isUSSurveyFoot(Unit<?>): checks if unit is close-enough to USCustomary.FOOT_SURVEY
+* registerCustomUnits(SimpleUnitFormat): sets up names (for constants above like pixel) and alias for common units (like Kelvin)
+* toName(Unit<?>): single method replacement for unit.getName(), uses SimpleFormat.getInstance() to generate name (allowing use of alias like "pixel", rather than "in/72")
