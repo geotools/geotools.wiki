@@ -4,7 +4,7 @@ The following are proposals considered by the GeoTools community, following our 
 
 Recently modified proposals are first:
 
-- [GeoTools, GeoWebCache and GeoServer Codebase Reformat](Codebase Reformat)
+- [GeoTools, GeoWebCache and GeoServer Codebase Reformat](Codebase-Reformat)
 - [ResourceInfo with Style](ResourceInfo-with-native-style)
 - [Migrate Units to JSR-363](Migrate-Units-to-JSR-363)
 - [Upgrade to JTS-1.15.0](Upgrade-to-JTS-1.15.0)
