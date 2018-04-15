@@ -16,9 +16,9 @@ The approach used is to adopt the Google styling convention, in particular the A
 
 These are reference branches already reformatted with the tool:
 
-* (GeoTools AOSP style)[https://github.com/aaime/geotools/tree/aosp_format]
-* (GeoServer AOSP style)[https://github.com/aaime/geoserver/tree/aosp_format]
-* (GeoWebCache AOSP style)[https://github.com/aaime/geowebcache/tree/aosp_format]
+* [GeoTools AOSP style](https://github.com/aaime/geotools/tree/aosp_format)
+* [GeoServer AOSP style](https://github.com/aaime/geoserver/tree/aosp_format)
+* [GeoWebCache AOSP style](https://github.com/aaime/geowebcache/tree/aosp_format)
 
 The following approaches were also considered:
 
