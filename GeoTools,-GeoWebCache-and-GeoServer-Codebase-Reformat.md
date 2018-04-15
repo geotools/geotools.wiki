@@ -11,7 +11,7 @@ The approach used is to adopt the Google styling convention, in particular the A
 * [Google Java style](https://google.github.io/styleguide/javaguide.html) (but remember we adopt the AOSP spacing, so, 4 spaces indent, 8 spaces for continuation)
 * [Maven formatting tool](https://github.com/coveo/fmt-maven-plugin)
 
-These are reference branches already reformatted with the tool:
+These are sample branches already reformatted with the tool (the process will be performed anew on the current  codebases once the proposal is accepted). Please check them to verify how files will be modified (evident changes are tabs vs spaces, column widths, continuations for long statements)
 
 * [GeoTools AOSP style](https://github.com/aaime/geotools/tree/aosp_format)
 * [GeoServer AOSP style](https://github.com/aaime/geoserver/tree/aosp_format)
