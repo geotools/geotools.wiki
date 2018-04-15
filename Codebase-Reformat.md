@@ -1,3 +1,5 @@
+# GeoTools, GeoWebCache and GeoServer Codebase Reformat
+
 # Description
 
 Perform mass reformats of all active branches to address:
