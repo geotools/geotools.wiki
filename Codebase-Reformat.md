@@ -44,13 +44,21 @@ Choose one of:
 
 Voting:
 
-* Andrea Aime: 
+* Andrea Aime: +1
 * Ben Caradoc-Davies: +1
 * Christian Mueller: 
-* Ian Turton: 
+* Ian Turton: +1
 * Justin Deoliveira: 
 * Jody Garnett: 
 * Simone Giannecchini: 
+
+And from the GeoServer PSC we have also:
+
+* Alessio Fabiani
+* Brad Hards
+* Jukka Rahkonen
+* Kevin Smith
+
 
 # Tasks
 
