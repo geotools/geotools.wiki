@@ -1,6 +1,3 @@
-* TLDR: Perform reformat on all active branches
-* Branch: https://github.com/aaime/geotools/tree/intellij_format
-
 # Description
 
 Perform mass reformats of all active branches to address:
@@ -63,46 +60,21 @@ Voting:
 # Build Change
 
 ```
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-checkstyle-plugin</artifactId>
-                <version>3.0.0</version>
-                <dependencies>
-                   <dependency>
-                         <groupId>org.geotools.maven</groupId>
-                         <artifactId>checkstyle</artifactId>
-                         <version>${project.version}</version>
-                   </dependency>
-                 </dependencies>
-                <executions>
-                  <execution>
-                    <id>validate</id>
-                    <phase>validate</phase>
-                    <configuration>
-                      <configLocation>gt_checks.xml</configLocation>
-                      <encoding>UTF-8</encoding>
-                      <consoleOutput>true</consoleOutput>
-                      <failsOnError>true</failsOnError>
-                      <linkXRef>false</linkXRef>
-                    </configuration>
-                    <goals>
-                      <goal>check</goal>
-                    </goals>
-                  </execution>
-                </executions>
-             </plugin>
-```
-
-# API Change
-
-Before (tabs):
-
-```
-		Set<Artifact> dependencies = project.getDependencyArtifacts();
-```
-
-After (spaces):
-
-```
-         Set<Artifact> dependencies = project.getDependencyArtifacts();
+<plugin>
+<groupId>com.coveo</groupId>
+    <artifactId>fmt-maven-plugin</artifactId>
+    <configuration>
+        <verbose>false</verbose>
+        <filesNamePattern>.*\.java</filesNamePattern>
+        <skip>false</skip>
+        <style>aosp</style>
+    </configuration>
+    <executions>
+        <execution>
+            <goals>
+                <goal>check</goal>
+            </goals>
+        </execution>
+    </executions>
+</plugin>
 ```
