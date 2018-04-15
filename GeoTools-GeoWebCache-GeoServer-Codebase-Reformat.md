@@ -6,25 +6,24 @@
 Perform mass reformats of all active branches to address:
 
 * Inconsistent formatting across the project
-* Number of files utterly unreadable and hard to edit (mostly mixing tabs and space)
+* Number of files unreadable and hard to edit (mostly mixing tabs and space)
 * Friction on pull requests about current rule of “fix what you edit but don’t touch the rest”
 
-The approach used is to enforce our coding style (sun conventions with 100 columns rather than 80) using IDE formatter, which is [available for command line](https://www.jetbrains.com/help/idea/command-line-formatter.html) use:
+The approach used is to adopt the Google styling convention, in particular the AOSP variant, and use the available maven integration for one time reformat and continuous build checks:
 
-```
-format.sh  -r . -m "*.java,pom.xml" -s $gt_source/build/eclipse/intellij_formatter.xml
-```
+* [Google Java style](https://google.github.io/styleguide/javaguide.html) (but remember we adopt the AOSP spacing, so, 4 spaces indent, 8 spaces for continuation)
+* [Maven formatting tool](https://github.com/coveo/fmt-maven-plugin)
 
-And then use check style as part of the build to prevent regressions.
+These are reference branches already reformatted with the tool:
 
-Andrea has provided a reference branch:
-
-* https://github.com/aaime/geotools/tree/intellij_format
+* (GeoTools AOSP style)[https://github.com/aaime/geotools/tree/aosp_format]
+* (GeoServer AOSP style)[https://github.com/aaime/geoserver/tree/aosp_format]
+* (GeoWebCache AOSP style)[https://github.com/aaime/geowebcache/tree/aosp_format]
 
 The following approaches were also considered:
 
-* maven and formatter-maven-plugin
-* maven with fmt-maven-plugin
+* Maven and formatter-maven-plugin
+* One time IntelliJ reformat and checkstyle (thousands of manual fixes still needed after reformat to make the build pass under checkstyle)
 
 
 References:
