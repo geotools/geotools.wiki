@@ -57,7 +57,7 @@ And from the GeoServer PSC we have also:
 * Alessio Fabiani:
 * Brad Hards: +1
 * Jukka Rahkonen:
-* Kevin Smith: 
+* Kevin Smith: +1
 
 
 # Tasks
