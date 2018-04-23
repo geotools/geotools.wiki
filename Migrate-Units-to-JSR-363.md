@@ -2,6 +2,7 @@
 * Tracker: https://osgeo-org.atlassian.net/browse/GEOT-5867
 * TLDR: Migrate to JSR-363 imports for Java 10.3 compatibility
 * Branch: https://github.com/dispiste/geotools/tree/test_units_jsr363
+* Pull Request: https://github.com/geotools/geotools/pull/1834
 
 # Description
 
@@ -17,8 +18,6 @@ JSR-363 provides the following dependencies:
 
 This units library is being refined over time, JSR-385 is being prepared with some non-breaking changes (Focused on the SI System redefinition, modularity and support for Java SE 8/9 and above.)
 
-One aspect of JSR-275 we used that does not have a direct parallel is the interface ``Measurable<Q extends Quantity>`` and its subclasses DecimalMeasure, VectorMeasure as used by the gt-coverage-api. Current idea is to reimplement these ideas for our Units utility class.
-
 References:
 
 * [Replace JSR-275 Units Library](Replace-JSR-275-Units-Library) 
@@ -30,6 +29,38 @@ References:
 * [JSR-385](https://jcp.org/en/jsr/detail?id=385)
 * [Java-9-Compatibility](Java-9-Compatibility) - GeoTools Wiki
 
+## Measurable
+
+One aspect of JSR-275 we used that does not have a direct parallel is the interface ``Measurable<Q extends Quantity>`` and its subclasses DecimalMeasure, VectorMeasure as used by the gt-coverage-api. Current idea is to reimplement these ideas for our Units utility class.
+
+Update: This functionality was dropped after discussion on geotools-devel
+
+## Unit Equality
+
+One common regression found during implementation was a difference in how Unit equality was handled, JSR-275 used floats to compare any conversion factors, allowing a wider range of values degree definitions to be recognized (2*PI/360, 0.0174532925199433, etc...). We experimented with hard coding these factors and using a epsilon check.
+
+We eventually matched JSR275 functionality by comparing both units definitions to the base unit.
+
+* Converting the value 1.0 from unit "a" to the base unit
+* Then converting the result from the base unit to unit "b"
+* Confirming the result was equal to 1.0f
+
+Using this technique we were able to automatically "match" unit definitions and pass the same unit tests as JSR275.
+
+To help code making the transition additional utility methods have beed added to the GeoTools Units class.
+
+## Unit Formatting
+
+Formatting and naming of units is fairly complicated, units have:
+
+* A symbol, example "m"
+* A name, example "metre"
+* One or more alias, example "meter"
+
+We found that the unit.toString() implementation relied on SimpleUnitFormat.getInstance().format() - which contains the correct logic choose between symbol, alias and name.
+
+To help code making the transition additional utility methods have beed added to the GeoTools Units class.
+
 # Assigned to Release
 
 GeoTools 20
@@ -39,8 +70,8 @@ GeoTools 20
 Choose one of:
 
 * [x] Under Discussion
-* [ ] In Progress
-* [ ] Completed
+* [x] In Progress
+* [x] Completed
 * [ ] Rejected,
 * [ ] Deferred
 
@@ -51,16 +82,18 @@ Voting:
 * Christian Mueller: +1
 * Ian Turton: +1
 * Justin Deoliveira: 
-* Jody Garnett: 
+* Jody Garnett: +1
 * Simone Giannecchini: +0
 
 # Tasks
 
 1. CMI: (done) Update maven dependency to JSR-363 artifacts
 2. JG: (done) Change imports
-3. CMI: Change API references
-4. CMI: Bulk fix imports and erros based on API change
-5. JG: Add to upgrade instructions for downstream projects [upgrading page](http://docs.geotools.org/latest/userguide/welcome/upgrade.html).
+3. CMI: (done) Change API references
+4. CMI: (done) Bulk fix imports and erros based on API change
+5. JG: (done) Add to upgrade instructions for downstream projects [upgrading page](http://docs.geotools.org/latest/userguide/welcome/upgrade.html).
+6. JG: (done) Test GWC downstream
+7. CMI: (done) Test/Fix GeoServer downstream
 
 # API Change
 
@@ -92,7 +125,7 @@ After (using transitive dependencies to pull in api and implementation):
   
   replace: IncommensurableException
 
-This is a *checked* exception, the former ConversionException extended IllegalArgumentException. In areas of our code where this is found we will wrapper with an IllegalArgumentException to prevent GeoTools API change.
+  This is a *checked* exception, the former ConversionException extended IllegalArgumentException. In areas of our code where this is found we will wrapper with an IllegalArgumentException to prevent GeoTools API change.
 
 * converter == UnitConverter.IDENTITY
   
