@@ -261,8 +261,10 @@ SEXAGESIMAL_DMS : Unit<Angle>
 
 And the following methods:
 
-* autoCorrect(Unit<Q>): checks if multiplication factor is close-enough to use a built-in unit instead
-* isDegreeAngle(Unit<?>): checks if unit is close-enough to NonSI.DEGREE_ANGLE
-* isUSSurveyFoot(Unit<?>): checks if unit is close-enough to USCustomary.FOOT_SURVEY
-* registerCustomUnits(SimpleUnitFormat): sets up names (for constants above like pixel) and alias for common units (like Kelvin)
-* toName(Unit<?>): single method replacement for unit.getName(), uses SimpleFormat.getInstance() to generate name (allowing use of alias like "pixel", rather than "in/72")
+* Units.autoCorrect(Unit<Q>): returns an equivalent unit instance based on the provided unit if appropriate
+* Units.equals(unit1, unit2): checks if the two units are equivalent
+* Units.getConverterToAny(foment,toUnit): drop in replacement, throws IllegalArgumentException rather than checked exceptions
+* Units.getDefaultFormat(): access to system-wide format, configured with common names and alias for use with GeoTools
+* Units.parseUnit(name)
+* Units.toName(unit): unit name, willing to look up label if required (allowing use of alias like "pixel", rather than "in/72")
+* Units.toSymbol(unit): unit symbol, willing to look up label if required
