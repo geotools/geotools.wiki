@@ -6,7 +6,6 @@ Recently modified proposals are first:
 
 - [GeoTools, GeoWebCache and GeoServer Codebase Reformat](Codebase-Reformat)
 - [ResourceInfo with Style](ResourceInfo-with-native-style)
-- [Migrate Units to JSR-363](Migrate-Units-to-JSR-363)
 - [Upgrade to JTS-1.15.0](Upgrade-to-JTS-1.15.0)
 - [SourceForge exit strategy](SourceForge-exit-strategy)
 - [stroke dasharray as an expression](stroke-dasharray-as-an-expression) - stuck?
@@ -18,7 +17,7 @@ Proposals that have been approved and completed are listed under the release in 
 
 ## [20.x](20.x) (Master)
 
-- TBD
+- [Migrate Units to JSR-363](Migrate-Units-to-JSR-363)
 
 ## [19.x](19.x) (Stable)
 
