@@ -57,11 +57,21 @@ git grep -l com.vividsolutions | xargs sed -i "s/com.vividsolutions/org.location
 
 ## Maven Dedependency
 
+Before: 
+    <dependency>
+      <groupId>com.vividsolutions</groupId>
+      <artifactId>jts-core</artifactId>
+      <version>1.14.0</version>
+    </dependency> 
+
+After: 
     <dependency>
       <groupId>org.locationtech.jts</groupId>
       <artifactId>jts-core</artifactId>
       <version>${jts.version}</version>
     </dependency>
+
+(With ${jts.version} >= 1.15.0.)
 
 ## Library Use
 
