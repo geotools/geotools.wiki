@@ -43,6 +43,8 @@ GeoTools does not exist in isolation, as part of the FOSS4GNA code sprint Jim sh
 
 6. https://github.com/jeo/jeo
 
+   * Issue requesting update https://github.com/jeo/jeo/issues/99
+
 7. http://hatbox.sourceforge.net 
 
    * Issue requesting update: https://sourceforge.net/p/hatbox/bugs/5/
