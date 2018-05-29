@@ -20,6 +20,31 @@ References:
 * [JTS 1.15.0](https://github.com/locationtech/jts/releases/tag/jts-1.15.0) (GitHub)
 * [JTS Migration Guide](https://github.com/locationtech/jts/blob/master/MIGRATION.md) (GitHub)
 
+## Coordinated upgrade
+
+GeoTools does not exist in isolation, as part of the FOSS4GNA code sprint Jim short listed a number of community projects which need to update in a coordinated fashion:
+
+
+1. https://github.com/geotools/geotools
+
+   * https://osgeo-org.atlassian.net/browse/GEOT-5954
+
+2. https://github.com/geoserver/geoserver
+
+   * https://github.com/GeoWebCache/geowebcache
+
+3. https://github.com/geosolutions-it/jai-ext
+
+4. https://github.com/mbedward/jaitools
+
+   * functionality moving to JAI-EXT above
+
+5. https://github.com/jeo/jeo
+
+6. http://hatbox.sourceforge.net 
+
+   * Issue requesting update: https://sourceforge.net/p/hatbox/bugs/5/
+
 # Status
 
 Choose one of:
