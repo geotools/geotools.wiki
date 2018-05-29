@@ -36,6 +36,8 @@ GeoTools does not exist in isolation, as part of the FOSS4GNA code sprint Jim sh
    * https://github.com/GeoWebCache/geowebcache/issues/652
 
 4. https://github.com/geosolutions-it/jai-ext
+   
+   * https://github.com/geosolutions-it/jai-ext/issues/182
 
 5. https://github.com/mbedward/jaitools
 
