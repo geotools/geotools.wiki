@@ -31,17 +31,19 @@ GeoTools does not exist in isolation, as part of the FOSS4GNA code sprint Jim sh
 
 2. https://github.com/geoserver/geoserver
 
-   * https://github.com/GeoWebCache/geowebcache
+3. https://github.com/GeoWebCache/geowebcache
+   
+   * https://github.com/GeoWebCache/geowebcache/issues/652
 
-3. https://github.com/geosolutions-it/jai-ext
+4. https://github.com/geosolutions-it/jai-ext
 
-4. https://github.com/mbedward/jaitools
+5. https://github.com/mbedward/jaitools
 
    * functionality moving to JAI-EXT above
 
-5. https://github.com/jeo/jeo
+6. https://github.com/jeo/jeo
 
-6. http://hatbox.sourceforge.net 
+7. http://hatbox.sourceforge.net 
 
    * Issue requesting update: https://sourceforge.net/p/hatbox/bugs/5/
 
