@@ -30,6 +30,8 @@ GeoTools does not exist in isolation, as part of the FOSS4GNA code sprint Jim sh
    * https://osgeo-org.atlassian.net/browse/GEOT-5954
 
 2. https://github.com/geoserver/geoserver
+   
+   * https://osgeo-org.atlassian.net/browse/GEOS-8761
 
 3. https://github.com/GeoWebCache/geowebcache
    
