@@ -103,19 +103,17 @@ Voting:
 Before:
 
 ````Java
-import org.geotools.filter.Filter;
-public void exampleMethod( DataStore store, Filter filter){
-    FeatureCollection collection = store.getFeatures( filter )
-     ...   
-}
+public interface SelectedChannelType {
+    ...
+    public String getChannelName();
+    ...
 ````
 
 After:
 
 ````Java
-import org.opengis.filter.Filter;
-public void exampleMethod( Source source, Filter filter){
-    Collection collection = source.content( filter )
-    ...   
-}
+public interface SelectedChannelType {
+    ...
+    public Expression getChannelName();
+    ...
 ````
