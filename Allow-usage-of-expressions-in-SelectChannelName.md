@@ -1,4 +1,4 @@
-* Contact: [Andrea Aime](https://github.com/aaime
+* Contact: [Andrea Aime](https://github.com/aaime)
 * Tracker: <https://osgeo-org.atlassian.net/browse/GEOT-6035>
 * TLDR: When you have 13 bands, you don't prepare 286 different RGB styles in advance
 * Branch: <https://github.com/geotools/geotools/tree/matrix>
