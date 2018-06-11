@@ -26,7 +26,7 @@ This stage adds `AutoCloseable` and deprecates `dispose`, maintaining backwards 
 
 # Stage Two: GeoTools 21 (or later)
 
-This stage removes the deprecated `dispose` and completed the migration to `AutoCloseable`.
+This stage removes the deprecated `dispose` and completes the migration to `AutoCloseable`.
 
 * Replace use of `Disposable` with `AutoClosable`
 * Remove `Disposable`
