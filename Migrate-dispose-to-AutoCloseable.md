@@ -5,19 +5,21 @@
 
 # Description
 
-Many interfaces and classes in GeoTools use the Dispose pattern with a `dispose` method but do not implement `AutoCloseable`, preventing their use in a try-with-resources statement. Some interfaces such as `FeatureReader` already implement `Closeable` and thus `AutoCloseable`, but many including `DataAccess` do not.
+Many interfaces and classes in GeoTools use the Dispose pattern with a `dispose` method but do not implement [`AutoCloseable`](https://docs.oracle.com/javase/8/docs/api/java/lang/AutoCloseable.html), preventing their use in a [try-with-resources statement](https://docs.oracle.com/javase/tutorial/essential/exceptions/tryResourceClose.html). Some interfaces such as `FeatureReader` already implement `Closeable` and thus `AutoCloseable`, but many including `DataAccess` do not. try-with-resources improves code quality because it simplifies code by automating common boilerplate.
 
-try-with-resources improves code quality because it simplifies code by automating common boilerplate:
-https://docs.oracle.com/javase/tutorial/essential/exceptions/tryResourceClose.html
-https://docs.oracle.com/javase/8/docs/api/java/lang/AutoCloseable.html
+This change migrates GeoTools from `dispose` to `AutoCloseable` in two stages.
 
 # Stage One: GeoTools 20
 
+This stage adds `AutoCloseable` and deprecates `dispose`, maintaining backwards compatibility. 
+
 * Introduce a `Disposable` interface that extends `AutoCloseable`:
-    default void close() throws Exception {
+```
+default void close() throws Exception {
         dispose();
-    }
-    void dispose() throws Exception;
+}
+void dispose() throws Exception;
+````
 * Update every interface with a `dispose` method to `extends Disposable`
 * Update every class with a `dispose` method to `implements Disposable` (unless already inherited)
 
