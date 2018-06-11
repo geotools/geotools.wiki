@@ -1,7 +1,7 @@
 * Contact: [Ben Caradoc-Davies](https://github.com/bencaradocdavies)
-* Tracker: <https://osgeo-org.atlassian.net/browse/GEOT-coming-soon>
+* Tracker:
 * TLDR: Migrate all dispose methods to AutoCloseable to support try-with-resources
-* Branch: <https://github.com/geotools/geotools/tree/master>
+* Pull request:
 
 # Description
 
