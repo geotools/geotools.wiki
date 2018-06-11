@@ -21,6 +21,7 @@ This stage adds `AutoCloseable` and deprecates `dispose`, maintaining backwards 
     void dispose() throws Exception;
 ```
 * Update every interface with a `dispose` method to `extends Disposable`
+    * Interfaces override `close` so that its exception specification matches dispose
 * Update every class with a `dispose` method to `implements Disposable` (unless already inherited)
 
 # Stage Two: GeoTools 21 (or later)
