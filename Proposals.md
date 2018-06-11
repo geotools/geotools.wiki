@@ -4,6 +4,7 @@ The following are proposals considered by the GeoTools community, following our 
 
 Recently modified proposals are first:
 
+- [Migrate dispose to AutoCloseable](Migrate-dispose-to-AutoCloseable)
 - [Allow usage of expressions in SelectChannelName](Allow-usage-of-expressions-in-SelectChannelName)
 - [GeoTools, GeoWebCache and GeoServer Codebase Reformat](Codebase-Reformat)
 - [ResourceInfo with Style](ResourceInfo-with-native-style)
