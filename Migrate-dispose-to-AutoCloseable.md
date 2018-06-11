@@ -14,12 +14,12 @@ This change migrates GeoTools from `dispose` to `AutoCloseable` in two stages.
 This stage adds `AutoCloseable` and deprecates `dispose`, maintaining backwards compatibility. 
 
 * Introduce a `Disposable` interface that extends `AutoCloseable`:
-
+```
     default void close() throws Exception {
             dispose();
     }
     void dispose() throws Exception;
-
+```
 * Update every interface with a `dispose` method to `extends Disposable`
 * Update every class with a `dispose` method to `implements Disposable` (unless already inherited)
 
