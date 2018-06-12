@@ -81,7 +81,7 @@ Choose one of:
 Voting:
 
 * Andrea Aime: 
-* Ben Caradoc-Davies: 
+* Ben Caradoc-Davies: +1
 * Christian Mueller: 
 * Ian Turton: +1
 * Justin Deoliveira: 
