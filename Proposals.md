@@ -45,7 +45,7 @@ Proposals that have been approved and completed are listed under the release in 
 
 ## [14.x](14.x)
 
--   [stroke dasharray as an expression](stroke-dasharray-as-an-expression)
+-   [Stroke dasharray as an expression](stroke-dasharray-as-an-expression)
 -   [Change from vecmath to EJML](Change-from-vecmath-to-EJML)
     
     -   [Replace Vecmath](Replace-Vecmath)
