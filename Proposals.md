@@ -10,7 +10,6 @@ Recently modified proposals are first:
 - [ResourceInfo with Style](ResourceInfo-with-native-style)
 - [Upgrade to JTS-1.15.0](Upgrade-to-JTS-1.15.0)
 - [SourceForge exit strategy](SourceForge-exit-strategy)
-- [stroke dasharray as an expression](stroke-dasharray-as-an-expression) - stuck?
 
 Completed
 =========
@@ -46,6 +45,7 @@ Proposals that have been approved and completed are listed under the release in 
 
 ## [14.x](14.x)
 
+-   [stroke dasharray as an expression](stroke-dasharray-as-an-expression)
 -   [Change from vecmath to EJML](Change-from-vecmath-to-EJML)
     
     -   [Replace Vecmath](Replace-Vecmath)
