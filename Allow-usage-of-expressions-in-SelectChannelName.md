@@ -84,7 +84,7 @@ Voting:
 * Ben Caradoc-Davies: +1
 * Ian Turton: +1
 * Jody Garnett: 
-* Simone Giannecchini: 
+* Simone Giannecchini: +1
 
 # Tasks
 
