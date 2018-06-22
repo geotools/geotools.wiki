@@ -8,7 +8,7 @@ Recently modified proposals are first:
 - [Allow usage of expressions in SelectChannelName](Allow-usage-of-expressions-in-SelectChannelName)
 - [GeoTools, GeoWebCache and GeoServer Codebase Reformat](Codebase-Reformat)
 - [ResourceInfo with Style](ResourceInfo-with-native-style)
-- [Upgrade to JTS-1.15.0](Upgrade-to-JTS-1.15.0)
+- [Upgrade to JTS-1.15](Upgrade-to-JTS-1.15)
 - [SourceForge exit strategy](SourceForge-exit-strategy)
 
 Completed
