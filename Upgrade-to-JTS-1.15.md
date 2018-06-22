@@ -115,3 +115,11 @@ Before:
 After:
 
     import org.locationtech.jts.*;
+
+## gt-jdbc-h2
+
+Depends on:
+
+      +- org.opengeo:geodb:jar:0.7-RC2:compile
+         \- net.sourceforge.hatbox:hatbox:jar:1.0.b7:compile
+
