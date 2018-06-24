@@ -26,33 +26,46 @@ References:
 GeoTools does not exist in isolation, as part of the FOSS4GNA code sprint Jim short listed a number of community projects which need to update in a coordinated fashion:
 
 
-1. https://github.com/geotools/geotools
+1. [geotools](https://github.com/geotools/geotools)
 
    * https://osgeo-org.atlassian.net/browse/GEOT-5954
+   * PR works on Mac, windows build fails on gt-svg DrawTest
+   * PR [#1944](https://github.com/geotools/geotools/pull/1944)
 
-2. https://github.com/geoserver/geoserver
+2. [geoserver](https://github.com/geoserver/geoserver)
    
    * https://osgeo-org.atlassian.net/browse/GEOS-8761
 
-3. https://github.com/GeoWebCache/geowebcache
+3. [geowebcache](https://github.com/GeoWebCache/geowebcache)
    
    * https://github.com/GeoWebCache/geowebcache/issues/652
+   * PR works on mac, windows build fails on arcgis server tile cache support
+   * PR [#663](https://github.com/GeoWebCache/geowebcache/pull/663)
 
-4. https://github.com/geosolutions-it/jai-ext
+4. [jai-ext](https://github.com/geosolutions-it/jai-ext)
    
    * https://github.com/geosolutions-it/jai-ext/issues/182
+   * upgraded to JTS 1.15.0
+   * removed use of ExtendedCoordinate as unnecessary 
+   * PR [#19ht](https://github.com/geosolutions-it/jai-ext/pull/196)
 
-5. https://github.com/mbedward/jaitools
+5. [jaitools](https://github.com/mbedward/jaitools)
 
-   * functionality moving to JAI-EXT above
+   * long term functionality is moving to JAI-EXT above
+   * .. but for now we have a PR
+   * PR [#234](https://github.com/mbedward/jaitools/pull/234)
 
-6. https://github.com/jeo/jeo
+6. [geodb](https://github.com/jdeolive/geodb/)
 
-   * Issue requesting update https://github.com/jeo/jeo/issues/99
+   * PR [#28](https://github.com/jdeolive/geodb/pull/28)
 
-7. http://hatbox.sourceforge.net 
+7. [hatbox](http://hatbox.sourceforge.net)
 
    * Issue requesting update: https://sourceforge.net/p/hatbox/bugs/5/
+   * Diff attached to issue 5 above
+   * Deployed net.sourceforge.hatbox-1.0-b10 to repo.boundlessgeo.com while we wait
+
+8. Provide update instructions in geotools user guide
 
 # Status
 
@@ -71,7 +84,7 @@ Voting:
 * Christian Mueller
 * Ian Turton
 * Justin Deoliveira
-* Jody Garnett
+* Jody Garnett +1
 * Simone Giannecchini
 
 # Tasks
@@ -116,11 +129,3 @@ Before:
 After:
 
     import org.locationtech.jts.*;
-
-## gt-jdbc-h2
-
-Depends on:
-
-      +- org.opengeo:geodb:jar:0.7-RC2:compile
-         \- net.sourceforge.hatbox:hatbox:jar:1.0.b7:compile
-
