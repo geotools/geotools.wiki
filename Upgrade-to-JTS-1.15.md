@@ -37,9 +37,9 @@ GeoTools does not exist in isolation, as part of the FOSS4GNA code sprint Jim sh
    * https://osgeo-org.atlassian.net/browse/GEOS-8761
    * initial failure
      
-     ''''
-     Failed tests:   testGetFeatureContent(org.geoserver.test.Gsml32BoreholeIntervalWfsTest): expected:<[#borehole.shape.GA.17322]> but was:<[]>
-     ''''
+
+         Failed tests:   testGetFeatureContent(org.geoserver.test.Gsml32BoreholeIntervalWfsTest): expected:<[#borehole.shape.GA.17322]> but was:<[]>
+
 
 3. [geowebcache](https://github.com/GeoWebCache/geowebcache)
    
