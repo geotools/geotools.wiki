@@ -105,7 +105,11 @@ git grep -l com.vividsolutions | grep pom.xml | xargs sed -i "s/com.vividsolutio
 git grep -l com.vividsolutions | xargs sed -i "s/com.vividsolutions/org.locationtech/g"
 ```
 
-2. Update User Guide examples
+2. Run code formatter to fix order of imports
+
+3. Update User Guide examples? They should be captured by the sed command above ...
+
+4. Make a note in the geotools [upgrade.rst](https://github.com/geotools/geotools/blob/master/docs/user/welcome/upgrade.rst) instructions
 
 # API Change
 
