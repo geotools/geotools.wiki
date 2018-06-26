@@ -5,6 +5,8 @@
 
 # Description
 
+We would like to upgrade to the current version of JTS!
+
 JTS 1.15 has migrated to LocationTech:
 
 - the package has changed to org.locationtech.jts
