@@ -1,4 +1,4 @@
-* Contact: [jodygarnett](https://github.com/jodygarnett
+* Contact: [jodygarnett](https://github.com/jodygarnett)
 * Tracker: <https://osgeo-org.atlassian.net/browse/GEOT-5954>
 * TLDR: Coordinate upgrade to JTS 1.15 which changes package and license
 * Link to in progress details [Google Doc](https://docs.google.com/document/d/1hJQgkKkUDRo5Mr-aKF7QoiqK0n72vDjNLPyKCSQKm2c/edit?usp=sharing).
@@ -90,12 +90,11 @@ Choose one of:
 
 Voting:
 
-* Andrea Aime
-* Ben Caradoc-Davies
-* Christian Mueller
-* Ian Turton
-* Jody Garnett +1
-* Simone Giannecchini
+* Andrea Aime: 
+* Ben Caradoc-Davies: +1
+* Ian Turton: 
+* Jody Garnett: +1
+* Simone Giannecchini: 
 
 # Tasks
 
