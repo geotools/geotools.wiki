@@ -72,7 +72,11 @@ GeoTools does not exist in isolation, as part of the FOSS4GNA code sprint Jim sh
    * Diff attached to issue 5 above
    * Deployed net.sourceforge.hatbox-1.0-b10 to repo.boundlessgeo.com while we wait
 
-8. Provide update instructions in geotools user guide
+8. [java-vector-tile](https://github.com/ElectronicChartCentre/java-vector-tile)
+
+   * PR [#23](https://github.com/ElectronicChartCentre/java-vector-tile/pull/23)
+
+9. Provide update instructions in GeoTools user guide
 
 # Status
 
