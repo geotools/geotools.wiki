@@ -73,8 +73,9 @@ GeoTools does not exist in isolation, as part of the FOSS4GNA code sprint Jim sh
    * Deployed net.sourceforge.hatbox-1.0-b10 to repo.boundlessgeo.com while we wait
 
 8. [java-vector-tile](https://github.com/ElectronicChartCentre/java-vector-tile)
-
-   * PR [#23](https://github.com/ElectronicChartCentre/java-vector-tile/pull/23)
+   * PR to update to JTS 1.15.0 has been merged.
+   * Version 1.3.0 is being released.
+   * TODO: Publish version 1.3.0 on the Boundless repo.
 
 9. Provide update instructions in GeoTools user guide
 
