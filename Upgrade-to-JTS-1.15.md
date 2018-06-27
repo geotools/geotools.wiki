@@ -91,11 +91,11 @@ Choose one of:
 
 Voting:
 
-* Andrea Aime: 
+* Andrea Aime: +1
 * Ben Caradoc-Davies: +1
 * Ian Turton: 
 * Jody Garnett: +1
-* Simone Giannecchini: 
+* Simone Giannecchini: +0
 
 # Tasks
 
