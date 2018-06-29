@@ -65,17 +65,21 @@ GeoTools does not exist in isolation, as part of the FOSS4GNA code sprint Jim sh
 6. [geodb](https://github.com/jdeolive/geodb/)
 
    * PR [#28](https://github.com/jdeolive/geodb/pull/28)
+   * 🛑 This is stuck waiting on PR to be merged
+   * Waiting to publish geodb-0.9
 
 7. [hatbox](http://hatbox.sourceforge.net)
 
    * Issue requesting update: https://sourceforge.net/p/hatbox/bugs/5/
-   * Diff attached to issue 5 above
+   * Diff attached to issue 5 above, available here https://github.com/jodygarnett/hatbox
    * Deployed net.sourceforge.hatbox-1.0-b10 to repo.boundlessgeo.com while we wait
+   * ✅ read, although we would like to see the diff applied to svn above
 
 8. [java-vector-tile](https://github.com/ElectronicChartCentre/java-vector-tile)
    * PR to update to JTS 1.15.0 has been merged.
-   * Version 1.3.0 is being released.
-   * TODO: Publish version 1.3.0 on the Boundless repo.
+   * Version 1.3.1 is being released [here|https://github.com/ElectronicChartCentre/ecc-mvn-repo/tree/master/releases/no/ecc/vectortile/java-vector-tile/1.3.1]
+   * Published to Boundless Repo (done)
+   * ✅ ready
 
 9. Provide update instructions in GeoTools user guide
 
@@ -84,7 +88,7 @@ GeoTools does not exist in isolation, as part of the FOSS4GNA code sprint Jim sh
 Choose one of:
 
 * [x] Under Discussion
-* [ ] In Progress
+* [x] In Progress
 * [ ] Completed
 * [ ] Rejected,
 * [ ] Deferred
@@ -93,7 +97,7 @@ Voting:
 
 * Andrea Aime: +1
 * Ben Caradoc-Davies: +1
-* Ian Turton: 
+* Ian Turton: +1
 * Jody Garnett: +1
 * Simone Giannecchini: +0
 
