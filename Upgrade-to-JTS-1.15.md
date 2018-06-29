@@ -37,11 +37,12 @@ GeoTools does not exist in isolation, as part of the FOSS4GNA code sprint Jim sh
 2. [geoserver](https://github.com/geoserver/geoserver)
    
    * https://osgeo-org.atlassian.net/browse/GEOS-8761
+   * PR [#2945](https://github.com/geoserver/geoserver/pull/2945)
    * initial failure
-     
 
          Failed tests:   testGetFeatureContent(org.geoserver.test.Gsml32BoreholeIntervalWfsTest): expected:<[#borehole.shape.GA.17322]> but was:<[]>
-
+   
+  * Failure was a regression in clone method, resolved with release of jts-1.15.1   
 
 3. [geowebcache](https://github.com/GeoWebCache/geowebcache)
    
