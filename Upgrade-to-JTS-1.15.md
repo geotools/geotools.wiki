@@ -65,16 +65,17 @@ GeoTools does not exist in isolation, as part of the FOSS4GNA code sprint Jim sh
 
 6. [geodb](https://github.com/jdeolive/geodb/)
 
-   * PR [#28](https://github.com/jdeolive/geodb/pull/28)
-   * 🛑 This is stuck waiting on PR to be merged
-   * Waiting to publish geodb-0.9
+   * PR [#28](https://github.com/jdeolive/geodb/pull/28) upgrading to jts - merged!
+   * 🛑 PR [#29](https://github.com/jdeolive/geodb/pull/29] to use as a 0.9 tag
+   * Deployed to repo.boundlessgeo.com while we wait for the above
+   * ✅ ready, although it would be nice to see 0.9 tag created above
 
 7. [hatbox](http://hatbox.sourceforge.net)
 
    * Issue requesting update: https://sourceforge.net/p/hatbox/bugs/5/
    * Diff attached to issue 5 above, available here https://github.com/jodygarnett/hatbox
    * Deployed net.sourceforge.hatbox-1.0-b10 to repo.boundlessgeo.com while we wait
-   * ✅ read, although we would like to see the diff applied to svn above
+   * ✅ ready, although we would like to see the diff applied to svn above
 
 8. [java-vector-tile](https://github.com/ElectronicChartCentre/java-vector-tile)
    * PR to update to JTS 1.15.0 has been merged.
