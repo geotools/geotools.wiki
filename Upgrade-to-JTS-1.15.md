@@ -62,6 +62,7 @@ GeoTools does not exist in isolation, as part of the FOSS4GNA code sprint Jim sh
    * long term functionality is moving to JAI-EXT above
    * .. but for now we have a PR
    * PR [#234](https://github.com/mbedward/jaitools/pull/234)
+   * ✅ jody merged, James is deploying to maven central
 
 6. [geodb](https://github.com/jdeolive/geodb/)
 
