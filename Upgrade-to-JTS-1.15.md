@@ -14,8 +14,8 @@ JTS 1.15 has migrated to LocationTech:
 
 The project now has official releases at maven central (we are not sure who uploaded prior releases):
 
-* org.locationtech.jts.jts-core-1.15.0.jar
-* org.locationtech.jts.jts-io-common-1.15.0.jar
+* org.locationtech.jts.jts-core-1.15.1.jar
+* org.locationtech.jts.jts-io-common-1.15.1.jar
 
 References:
 
@@ -33,16 +33,17 @@ GeoTools does not exist in isolation, as part of the FOSS4GNA code sprint Jim sh
    * https://osgeo-org.atlassian.net/browse/GEOT-5954
    * PR works on Mac, windows build fails on gt-svg DrawTest
    * PR [#1944](https://github.com/geotools/geotools/pull/1944)
+   * ✅ done!
 
 2. [geoserver](https://github.com/geoserver/geoserver)
    
    * https://osgeo-org.atlassian.net/browse/GEOS-8761
-   * PR [#2945](https://github.com/geoserver/geoserver/pull/2945)
    * initial failure
 
          Failed tests:   testGetFeatureContent(org.geoserver.test.Gsml32BoreholeIntervalWfsTest): expected:<[#borehole.shape.GA.17322]> but was:<[]>
    
-  * Failure was a regression in clone method, resolved with release of jts-1.15.1   
+   * Failure was a regression in clone method, resolved with release of jts-1.15.1   
+   * ✅ PR [#2945](https://github.com/geoserver/geoserver/pull/2945)
 
 3. [geowebcache](https://github.com/GeoWebCache/geowebcache)
    
@@ -55,30 +56,31 @@ GeoTools does not exist in isolation, as part of the FOSS4GNA code sprint Jim sh
    * https://github.com/geosolutions-it/jai-ext/issues/182
    * upgraded to JTS 1.15.0
    * removed use of ExtendedCoordinate as unnecessary 
-   * PR [#19ht](https://github.com/geosolutions-it/jai-ext/pull/196)
+   * ✅ PR [#19ht](https://github.com/geosolutions-it/jai-ext/pull/196)
 
 5. [jaitools](https://github.com/mbedward/jaitools)
 
    * long term functionality is moving to JAI-EXT above
-   * .. but for now we have a PR
    * PR [#234](https://github.com/mbedward/jaitools/pull/234)
    * ✅ jody merged, James is deploying to maven central
 
 6. [geodb](https://github.com/jdeolive/geodb/)
 
    * PR [#28](https://github.com/jdeolive/geodb/pull/28) upgrading to jts - merged!
-   * 🛑 PR [#29](https://github.com/jdeolive/geodb/pull/29] to use as a 0.9 tag
+   * PR [#29](https://github.com/jdeolive/geodb/pull/29] to use as a 0.9 tag
    * Deployed to repo.boundlessgeo.com while we wait for the above
-   * ✅ ready, although it would be nice to see 0.9 tag created above
+   * ✅ ready!
 
 7. [hatbox](http://hatbox.sourceforge.net)
 
    * Issue requesting update: https://sourceforge.net/p/hatbox/bugs/5/
    * Diff attached to issue 5 above, available here https://github.com/jodygarnett/hatbox
    * Deployed net.sourceforge.hatbox-1.0-b10 to repo.boundlessgeo.com while we wait
-   * ✅ ready, although we would like to see the diff applied to svn above
+   * ✅ ready
+   * ⚠️ although we would like to see the diff applied to svn above
 
 8. [java-vector-tile](https://github.com/ElectronicChartCentre/java-vector-tile)
+
    * PR to update to JTS 1.15.0 has been merged.
    * Version 1.3.1 is being released [here|https://github.com/ElectronicChartCentre/ecc-mvn-repo/tree/master/releases/no/ecc/vectortile/java-vector-tile/1.3.1]
    * Published to Boundless Repo (done)
