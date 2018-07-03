@@ -8,7 +8,6 @@ Recently modified proposals are first:
 - [Allow usage of expressions in SelectChannelName](Allow-usage-of-expressions-in-SelectChannelName)
 - [GeoTools, GeoWebCache and GeoServer Codebase Reformat](Codebase-Reformat)
 - [ResourceInfo with Style](ResourceInfo-with-native-style)
-- [Upgrade to JTS-1.15](Upgrade-to-JTS-1.15)
 - [SourceForge exit strategy](SourceForge-exit-strategy)
 
 Completed
@@ -19,6 +18,7 @@ Proposals that have been approved and completed are listed under the release in 
 ## [20.x](20.x) (Master)
 
 - [Migrate Units to JSR-363](Migrate-Units-to-JSR-363)
+- [Upgrade to JTS-1.15](Upgrade-to-JTS-1.15)
 
 ## [19.x](19.x) (Stable)
 
