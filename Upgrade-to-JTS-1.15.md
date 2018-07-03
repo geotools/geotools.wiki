@@ -87,6 +87,8 @@ GeoTools does not exist in isolation, as part of the FOSS4GNA code sprint Jim sh
    * ✅ ready
 
 9. Provide update instructions in GeoTools user guide
+   
+   * [PR#1959](https://github.com/geotools/geotools/pull/1959)
 
 # Status
 
