@@ -94,7 +94,7 @@ Choose one of:
 
 * [x] Under Discussion
 * [x] In Progress
-* [ ] Completed
+* [x] Completed
 * [ ] Rejected,
 * [ ] Deferred
 
@@ -108,7 +108,6 @@ Voting:
 
 # Tasks
 
-_This section is used to make sure your proposal is complete (did you remember documentation?) and has enough paid or volunteer time lined up to be a success. Use initials to indicate volunteer, or :warning: where volunteer is neededs. Proposals that lack resources to be successful are unlikely to be approved._
 
 1. Follow the migration guide to bulk search and replace pom.xml and java references
 
