@@ -5,7 +5,6 @@ The following are proposals considered by the GeoTools community, following our 
 Recently modified proposals are first:
 
 - [Migrate dispose to AutoCloseable](Migrate-dispose-to-AutoCloseable)
-- [Allow usage of expressions in SelectChannelName](Allow-usage-of-expressions-in-SelectChannelName)
 - [GeoTools, GeoWebCache and GeoServer Codebase Reformat](Codebase-Reformat)
 - [ResourceInfo with Style](ResourceInfo-with-native-style)
 - [SourceForge exit strategy](SourceForge-exit-strategy)
@@ -19,6 +18,7 @@ Proposals that have been approved and completed are listed under the release in 
 
 - [Migrate Units to JSR-363](Migrate-Units-to-JSR-363)
 - [Upgrade to JTS-1.15](Upgrade-to-JTS-1.15)
+- [Allow usage of expressions in SelectChannelName](Allow-usage-of-expressions-in-SelectChannelName)
 
 ## [19.x](19.x) (Stable)
 
