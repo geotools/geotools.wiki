@@ -98,8 +98,8 @@ The following issues are known:
 
 ## References:
 
+* [The State of the Module System](http://openjdk.java.net/projects/jigsaw/spec/sotms) (Recommended)
 * [Update javax.media artifacts for Java 9 compatibility](https://github.com/geosolutions-it/jai-ext/issues/161)
 * http://www.oracle.com/technetwork/java/eol-135779.html
 * https://wiki.openjdk.java.net/display/quality/Quality+Outreach
 * https://github.com/jai-imageio/jai-imageio-core/issues/24
-* [The State of the Module System](http://openjdk.java.net/projects/jigsaw/spec/sotms)
