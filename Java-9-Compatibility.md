@@ -20,7 +20,15 @@ Risks:
   
   [Migrate Units to JSR-363](Migrate-Units-to-JSR-363)
 
-The following issues are known:
+## Known Issues
+
+### Broken Functionality
+
+* [ ] **cross module javadoc**
+
+  This is no longer required as multiple jars will not be publishing into the same package.
+
+### Required for Java 9
 
 * [x] **Java 9 ServiceRegistry restrictions**
 
@@ -41,10 +49,12 @@ The following issues are known:
 
     https://osgeo-org.atlassian.net/browse/GEOT-5899
 
-* [ ] [Replace JSR 275 with JSR-363](Replace-JSR-275-Units-Library)
+* [x] [Replace JSR 275 with JSR-363](Replace-JSR-275-Units-Library)
   
   Required for compatibility with Java 18.3.
- 
+
+## Jigsaw Compatibility
+
 * [ ] **Java Jigsaw Module System dependency audit**:
   
   Each dependency does one of the following:
@@ -72,16 +82,20 @@ The following issues are known:
        
     At this point GeoTools could be used with jigsaw, but still require command line parameters to activate JRE components.
 
+### Java 11 Only
+
 * [ ] **Java Jigsaw Module System** 
   
-  * Add module-info.java definitions to our library
+  * Add module-info.java definitions to our library and compile with Java 11
 
   At this point GeoTools can be used with jigsaw out of the box, the module-info.java files activate JRE components preventing the need for workarounds in client applications.
 
-* [ ]  **Java 18.9 GeoTools use of JAXB and Activation**:
+* [ ]  **Java 11 GeoTools use of JAXB and Activation**:
 
     JAXB and Activation are Java EE modules, and as of Java 9 are not exported by default. They are required by GeoTools (mostly for imageio).
     All Java EE will eventually be dropped from Java and be managed by the Eclipse Foundation. When this occurs, we will need to include them as standalone dependencies.
+
+### ImageIO
 
 * [ ] **imageio-ext use of JAXB**
 
@@ -90,11 +104,6 @@ The following issues are known:
 * [ ] **imageio repackage**
   
   More information needed.
-
-* [ ] **cross module javadoc**
-
-  This is no longer required as multiple jars will not be publishing into the same package.
-
 
 ## References:
 
