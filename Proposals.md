@@ -4,7 +4,7 @@ The following are proposals considered by the GeoTools community, following our 
 
 Recently modified proposals are first:
 
-- [Repackage GeoTools as Jigsaw modules](Repackage-GeoTools-as-Jigsaw-modules)
+- [Restructure GeoTools into Jigsaw modules](Restructure-GeoTools-into-Jigsaw-modules)
 - [Migrate dispose to AutoCloseable](Migrate-dispose-to-AutoCloseable)
 - [ResourceInfo with Style](ResourceInfo-with-native-style)
 - [SourceForge exit strategy](SourceForge-exit-strategy)
