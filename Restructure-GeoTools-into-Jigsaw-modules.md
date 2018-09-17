@@ -17,7 +17,7 @@ The new module system is a three lane road:
 * MODULE PATH Automatic Modules: This is the middle lane, jars are handled as modules with a couple of assumptions (a name is assigned, and all their public packages are published). Since they are in the middle lane they can merge left or right - accessing anything on the CLASSPATH ... and anything on the MODULEPATH!
 * MODULE PATH Normal Modules: This is the restricted world where jars have a module-info.java file documenting exactly what they publish, what reflection they allow, and importantly what other modules they require. These modules can depend on Automatic modules in the middle lane, but cannot access the CLASSPATH
 
-
+There is a catch-22 for use of the module system known as the [module hell problem](http://blog.joda.org/2017/05/java-se-9-jpms-automatic-modules.html) - although steps have been taken to make the transition easier it is important that java libraries such as GeoTools make a release as early as possible that includes an automatic module name (even if they still build with Java 8).
 
 Given this landscape projects have three approaches to be used on the MODULEPATH:
 
@@ -57,13 +57,14 @@ This is the approach we intend to use for the restructure. It is also the approa
 
 This approach allows some packages to remain unpublished (only accessible internally or via an SPI factory).
 
-
 References:
 
 * [Java 9 Compatibility](Java-9-Compatibility) (Technical Debt)
 * [What Comes After JDK 8](https://www.azul.com/what-comes-after-jdk-8/)
 * [It's time! Migrating to Java 11](https://medium.com/criciumadev/its-time-migrating-to-java-11-5eb3868354f9)
 * [The State of the Module System](http://openjdk.java.net/projects/jigsaw/spec/sotms)
+* [jpms module naming](http://blog.joda.org/2017/04/java-se-9-jpms-module-naming.html)
+* [jpms automatic modules](http://blog.joda.org/2017/05/java-se-9-jpms-automatic-modules.html) - explanation of module hell problem
 
 # Assigned to Release
 
@@ -97,10 +98,30 @@ Voting:
  
 # API Change
 
-## Module names
+## MANIFEST.MF Automatic module names and sealed packages
 
+Changes to pom.xml:
+
+```
+    <build>
+         <plugins>
+             <plugin>
+                 <artifactId>maven-jar-plugin</artifactId>
+                 <configuration>
+                   <archive>
+                     <manifestEntries>
+                       <Automatic-Module-Name>org.geotools.geotools.api</Automatic-Module-Name>
+                     </manifestEntries>
+                   </archive>
+                 </configuration>
+             </plugin>
+         </plugins>
+     </build>
+```
 
 ## Factory isAvailable and getAvaialbleStatus
+
+To better act as a bridge with the CLASSPATH the following change is proposed to the GeoTools factory interface.
 
 Factory interface extended with default methods for isAvailable() and getAvailableStatus() methods:
 
@@ -129,6 +150,16 @@ import org.geotools.api.filter.Filter;
 
 This is an alternative to [Resolve-GeoAPI-3.0.0-Incompatibilities] which has not attracted a contributor.
 
+It is tempting to flatten our package hierarchy somewhat:
+
+```
+org.geotools.api.feature
+org.geotools.api.feature.simple ----> * org.geotools.api.feature
+org.geotools.api.feature.type
+```
+
+
+
 ## Preserve Interface and Abstract Class package locations
 
 Unchanged:
@@ -153,4 +184,3 @@ After:
 ````Java
 import org.geotools.filter.impl.LikeFilterImpl;
 ````
-
