@@ -31,7 +31,7 @@ The new module system is a three lane road:
 * MODULE PATH Automatic Modules: This is the middle lane, jars are handled as modules with a couple of assumptions (a name is assigned, and all their public packages are published). Since they are in the middle lane they can merge left or right - accessing anything on the CLASSPATH ... and anything on the MODULEPATH!
 * MODULE PATH Normal Modules: This is the restricted world where jars have a module-info.java file documenting exactly what they publish, what reflection they allow, and importantly what other modules they require. These modules can depend on Automatic modules in the middle lane, but cannot access the CLASSPATH
 
-*Using automatic modules as a bridge to the CLASSPATH*, the long-term vision for the GeoTools library is to use this three-lane system out our advantage. A normal module like **gt-renderer** defines a SPI interface ExternalGraphicFactory. It makes use of SPI to locate implementations that have been shared using ServiceLocator. The **gt-svg** automatic-module provides an implementation of ExternalGraphicFactory making use of the apache batik library. As an automatic module **gt-svg** can access anything on the CLASSPATH and the Factory isAvalable() method will check if batik can be found, with the specifics reported by getAvaialbleStatus(). It can also see all public MODULEPATH packages giving it a chance to implement ExternalGraphicFactory.
+*Using automatic modules as a bridge to the CLASSPATH*, the long-term vision for the GeoTools library is to use this three-lane system out our advantage. A normal module like **gt-renderer** defines a SPI interface ExternalGraphicFactory. It makes use of SPI to locate implementations that have been shared using ServiceLocator. The **gt-svg** automatic-module provides an implementation of ExternalGraphicFactory making use of the apache batik library. As an automatic module **gt-svg** can access anything on the CLASSPATH and the Factory isAvalable() method will check if batik can be found, with the specifics reported by getAvailableStatus(). It can also see all public MODULEPATH packages giving it a chance to implement ExternalGraphicFactory.
 
 ![GeoTools Jars](modules/module-path.png)
 
@@ -41,7 +41,7 @@ Propose the following methods for GeoTools Factory:
 interface Factory {
    Map<RenderingHints.Key,?> getImplementationHints();
    default boolean isAvailable() { return true; }
-   default String getAvaialbleStatus() { return null; }
+   default String getAvailableStatus() { return null; }
 }   
 ````
 
