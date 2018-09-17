@@ -7,9 +7,23 @@
 
 One of the most difficult tasks identified for [Java 9 Compatibility](Java-9-Compatibility) is refactoring the GeoTools library to be compatible with the Jigsaw module system.
 
+This proposal covers:
+
+1. Providing an automatic module name for each jar
+
+2. Refactoring the codebase to avoid package conflicts
 
 
-The key restriction is no two jars can "publish" the same public package. As an example gt-api and gt-main have a conflict, both make use of the org.geotools.filter package - so one or the other of them would not load!
+References:
+
+* [Java 9 Compatibility](Java-9-Compatibility) (Technical Debt)
+* [What Comes After JDK 8](https://www.azul.com/what-comes-after-jdk-8/)
+* [It's time! Migrating to Java 11](https://medium.com/criciumadev/its-time-migrating-to-java-11-5eb3868354f9)
+* [The State of the Module System](http://openjdk.java.net/projects/jigsaw/spec/sotms)
+* [jpms module naming](http://blog.joda.org/2017/04/java-se-9-jpms-module-naming.html)
+* [jpms automatic modules](http://blog.joda.org/2017/05/java-se-9-jpms-automatic-modules.html) - explanation of module hell problem
+
+## Automatic Module bridge to CLASSPATH
 
 The new module system is a three lane road:
 
@@ -17,11 +31,31 @@ The new module system is a three lane road:
 * MODULE PATH Automatic Modules: This is the middle lane, jars are handled as modules with a couple of assumptions (a name is assigned, and all their public packages are published). Since they are in the middle lane they can merge left or right - accessing anything on the CLASSPATH ... and anything on the MODULEPATH!
 * MODULE PATH Normal Modules: This is the restricted world where jars have a module-info.java file documenting exactly what they publish, what reflection they allow, and importantly what other modules they require. These modules can depend on Automatic modules in the middle lane, but cannot access the CLASSPATH
 
-There is a catch-22 for use of the module system known as the [module hell problem](http://blog.joda.org/2017/05/java-se-9-jpms-automatic-modules.html) - although steps have been taken to make the transition easier it is important that java libraries such as GeoTools make a release as early as possible that includes an automatic module name (even if they still build with Java 8).
+*Using automatic modules as a bridge to the CLASSPATH*, the long-term vision for the GeoTools library is to use this three-lane system out our advantage. A normal module like **gt-renderer** defines a SPI interface ExternalGraphicFactory. It makes use of SPI to locate implementations that have been shared using ServiceLocator. The **gt-svg** automatic-module provides an implementation of ExternalGraphicFactory making use of the apache batik library. As an automatic module **gt-svg** can access anything on the CLASSPATH and the Factory isAvalable() method will check if batik can be found, with the specifics reported by getAvaialbleStatus(). It can also see all public MODULEPATH packages giving it a chance to implement ExternalGraphicFactory.
+
+![GeoTools Jars](modules/module-path.png)
+
+Propose the following methods for GeoTools Factory:
+
+````Java
+interface Factory {
+   Map<RenderingHints.Key,?> getImplementationHints();
+   default boolean isAvailable() { return true; }
+   default String getAvaialbleStatus() { return null; }
+}   
+````
+
+## Use of Java 8 MANIFEST.MF Automatic Module Name
+
+There is a catch-22 for use of the module system known as the [module hell problem](http://blog.joda.org/2017/05/java-se-9-jpms-automatic-modules.html) - although steps have been taken to make the transition easier it is important that java libraries such as GeoTools make a release as early as possible that includes an automatic module name (even if they still build with Java 8). This allows downstream projects to transition to Jigsaw and not be held up by the GeoTools project.
+
+*Worst case senario the java open source community is looking at a Python 2 vs Python 3 split where old projects are stuck on Java 8 unable to be used by modern code*
 
 Given this landscape projects have three approaches to be used on the MODULEPATH:
 
-1) Do nothing, this works for single jar projects. The jar can be added to the module path and used by depending on using a module name based on the jar filename. This is how untouched jars built in Java 8 appear when placed on the MODULEPATH.
+**Do nothing**, this works for single jar projects. The jar can be added to the module path and used by depending on using a module name based on the jar filename. This is how untouched jars built in Java 8 appear when placed on the MODULEPATH.
+
+To use GeoTools an example application module-info.java lists:
 
 ```
   module example.application {
@@ -33,7 +67,9 @@ Given this landscape projects have three approaches to be used on the MODULEPATH
 
 As shown above this approach ends up including the version number in the dependency. As module dependencies are transitive it makes subsequent updates very difficult to orachastrate. 
 
-2) Provide an automatic module name using a MANIFEST.MF entry, the provides stable module name for use in Java 11, while still being built in Java 8.
+**Provide an automatic module name using a MANIFEST.MF entry**, the provides stable module name for use in Java 11, while still being built in Java 8.
+
+To use GeoTools an example application module-info.java lists:
 
 ```
   module example.application {
@@ -45,7 +81,9 @@ As shown above this approach ends up including the version number in the depende
 
 This is the approach we intend to use for the restructure. It is also the approach we intend to use long term for plugins (since an automatic module can act as a bridge between the module system and JDBC Driver on the CLASSPATH).
 
-3) Make a selective build that builds a normal Java 8 jar as *gt-main-21.0-java8.jar*, and a Java 11 jar as *gt-main-21.jar* which includes a module-info.java file.
+**Make a selective build**, that builds a normal Java 8 jar as *gt-main-21.0-java8.jar*, and a Java 11 jar as *gt-main-21.jar* which includes a module-info.java file.
+
+To use GeoTools an example application module-info.java lists:
 
 ```
   module example.application {
@@ -55,16 +93,99 @@ This is the approach we intend to use for the restructure. It is also the approa
   }
 ```
 
-This approach allows some packages to remain unpublished (only accessible internally or via an SPI factory).
+The use of module-info.java would result in less disruption to the codebase, as it allows some packages to remain unpublished (only accessible internally or via an SPI factory). This is a tradeoff for consideration by the PSC.
 
-References:
+Propose the follwing changes to pom.xml files:
 
-* [Java 9 Compatibility](Java-9-Compatibility) (Technical Debt)
-* [What Comes After JDK 8](https://www.azul.com/what-comes-after-jdk-8/)
-* [It's time! Migrating to Java 11](https://medium.com/criciumadev/its-time-migrating-to-java-11-5eb3868354f9)
-* [The State of the Module System](http://openjdk.java.net/projects/jigsaw/spec/sotms)
-* [jpms module naming](http://blog.joda.org/2017/04/java-se-9-jpms-module-naming.html)
-* [jpms automatic modules](http://blog.joda.org/2017/05/java-se-9-jpms-automatic-modules.html) - explanation of module hell problem
+```
+    <build>
+         <plugins>
+             <plugin>
+                 <artifactId>maven-jar-plugin</artifactId>
+                 <configuration>
+                   <archive>
+                     <manifestEntries>
+                       <Automatic-Module-Name>org.geotools.geotools.api</Automatic-Module-Name>
+                     </manifestEntries>
+                   </archive>
+                 </configuration>
+             </plugin>
+         </plugins>
+     </build>
+```
+
+## Refactor Core GeoTools Library
+
+Our architecture diagram shows a split between the jars providing key public API and the implementing modules.
+
+![GeoTools Jars](modules/geotools_jars.png)
+
+This may be further shown as maven dependences:
+
+![GeoTools Dependencies](modules/geotools_dependencies.png)
+
+This approach will not work on the MODULEPATH, as no two jars can "publish" the same public package.
+
+The first layer of our architecture shows several conflicts between the API defining a package, and the implementation making use of the same package. As an example **gt-metadata** publishes org.geotools.metadata.iso.spatial, this prevents **gt-referencing** from loading.
+
+![GeoAPI Implementation Conflicts](modules/opengis_implementation.png)
+
+The second layer shows additional conflicts between **gt-api** publishing packages, and implementations trying to provide abstract classes to help implementors, and facade classes to assist with ease-of-use.  As an example **gt-api** publishes org.geotools.data, preventing **gt-main** from loading.
+
+![GeoTools Implementation Conflicts](modules/api_implementation.png)
+
+In the above diagrams noted conflicts are marked in bold.
+
+General approach outlined below is to remove the gt-opengis and gt-api jars and distribute the interfaces and abstract classes along side the implementations. Goal is to cause the least disruption, and not change classnames so that "organize imports" can fix any problems. Ideally we can record the refactor in an IDE, and replay it for each affected downstream codebases.
+
+Propose refactoring into:
+
+* gt-util: org.geotools.util
+
+  Java helper classes and integration utilities, including our Factory SPI support from gt-metadata. Can gather up non-important api like console, math, text, etc... Some of the JAI integration (org.geotools.image) may also move here.
+  
+* gt-referencing: org.geotools.referencing
+  
+  Gather up implementation details from gt-metadata and gt-referencing. This module will take on some of the interfaces from gt-opengis to avoid conflict.
+
+* gt-api: org.geotools.api
+  
+  Gather up interfaces and concepts from gt-opengis, gt-api and gt-main. We will not be able to bring over as many abstract classes as we would like.
+
+* gt-main: org.geotools
+  
+  Collect implementations from gt-metadata, the majority of utility and facade classes will live here. 
+  
+* gt-data: org.geotools.content, org.geotools.jdbc
+  
+  Collect datastore support classes for ContentDataStore and JDBCDataStore. Many of the other helper classes are forced to migrate to gt-main (indeed most are already there)
+
+* gt-coverage: org.geotools.coverage
+  
+  Many of the coverage interfaces may be able to move here.
+  
+* gt-renderer: org.geotools.renderer
+
+  May of the style interfaces and abstract classes may be able to move here.
+  
+* gt-cql: org.geotools.cql
+  
+  It may be worth folding this into gt-main as it helps with library ease of use.
+
+## Strictly repackage plugins
+
+Individual plugins may also run into package conflicts, most often when they provide their own utility class or filter. In each case the implementation the core-library gets priority and the plugin is repackaged appropriately.
+
+The vast majority of plugins do not require repackaging:
+
+* gt-shapefile: org.geotools.data.shapefile
+* gt-geotiff: org.geotools.gce.geotiff
+
+A few examples do exist:
+
+* gt-epsg-hsql: org.geotools.referencing.epsg (locked!)
+
+In these cases we may need to adjust the package visibility used to provide privileged access to these implementations. If we were using normal modules we could grant additional access, as it is we are using automatic modules and will need to make any required API public.
 
 # Assigned to Release
 
@@ -98,7 +219,7 @@ Voting:
  
 # API Change
 
-## MANIFEST.MF Automatic module names and sealed packages
+## MANIFEST.MF Automatic module name
 
 Changes to pom.xml:
 
