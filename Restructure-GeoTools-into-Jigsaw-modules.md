@@ -184,3 +184,5 @@ After:
 ````Java
 import org.geotools.filter.impl.LikeFilterImpl;
 ````
+
+When transition from Java 8 is complete the impl packages would not be included in the module-info.java list of published packages. Specific access can of course be granted for test cases.
