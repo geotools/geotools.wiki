@@ -27,7 +27,7 @@ References:
 
 The new module system is a three lane road:
 
-* CLASSPATH: This is the instructured free for all we know and love.
+* CLASSPATH: This is the unstructured free for all we know and love.
 * MODULE PATH Automatic Modules: This is the middle lane, jars are handled as modules with a couple of assumptions (a name is assigned, and all their public packages are published). Since they are in the middle lane they can merge left or right - accessing anything on the CLASSPATH ... and anything on the MODULEPATH!
 * MODULE PATH Normal Modules: This is the restricted world where jars have a module-info.java file documenting exactly what they publish, what reflection they allow, and importantly what other modules they require. These modules can depend on Automatic modules in the middle lane, but cannot access the CLASSPATH
 
