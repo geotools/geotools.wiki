@@ -136,7 +136,9 @@ The second layer shows additional conflicts between **gt-api** publishing packag
 
 In the above diagrams noted conflicts are marked in bold.
 
-General approach outlined below is to remove the gt-opengis and gt-api jars and distribute the interfaces and abstract classes along side the implementations. Goal is to cause the least disruption, and not change classnames so that "organize imports" can fix any problems. Ideally we can record the refactor in an IDE, and replay it for each affected downstream codebases.
+Proposal: Remove the gt-opengis and gt-api jars and distribute the interfaces and abstract classes along side the implementations. Goal is to cause the least disruption, and not change classnames so that "organize imports" can fix any problems. Ideally we can record the refactor in an IDE, and replay it for each affected downstream codebases.
+
+![GeoTools Refactored](modules/geotools_refactored.png)
 
 Propose refactoring into:
 
@@ -147,10 +149,6 @@ Propose refactoring into:
 * gt-referencing: org.geotools.referencing
   
   Gather up implementation details from gt-metadata and gt-referencing. This module will take on some of the interfaces from gt-opengis to avoid conflict.
-
-* gt-api: org.geotools.api
-  
-  Gather up interfaces and concepts from gt-opengis, gt-api and gt-main. We will not be able to bring over as many abstract classes as we would like.
 
 * gt-main: org.geotools
   
@@ -255,31 +253,28 @@ interface Factory {
 
 Allows modules to both check and report back if they found their required dependencies on the CLASSPATH.
 
-## Move GeoForAll OpenGIS packages to org.geotools.api
+## Distribue gt-opengis interfaces across library
 
 Before:
 
 ````Java
 import org.opengis.filter.Filter;
+import org.opengis.feature.Feature;
+import org.opengis.feature.simple.SimpleFeature;
+import org.opengis.feature.type.FeatureType;
 ````
 
 After:
 
 ````Java
 import org.geotools.api.filter.Filter;
+import org.geotools.api.feature.Feature;
+import org.geotools.api.feature.SimpleFeature;
+import org.geotools.api.feature.FeatureType;
+
 ````
 
-This is an alternative to [Resolve-GeoAPI-3.0.0-Incompatibilities] which has not attracted a contributor.
-
-It is tempting to flatten our package hierarchy somewhat:
-
-```
-org.geotools.api.feature
-org.geotools.api.feature.simple ----> * org.geotools.api.feature
-org.geotools.api.feature.type
-```
-
-
+As shown during this transition the package hierarchy will be flattened if appropriate. This change is an alternative to [Resolve-GeoAPI-3.0.0-Incompatibilities] which has not attracted a contributor, and is likely to cause considerably more conflict on the MODULEPATH.
 
 ## Preserve Interface and Abstract Class package locations
 
@@ -292,7 +287,7 @@ import org.geotools.filter.AbstractFilter;
 
 ## Move implementations into impl package
 
-Strictly speaking these are no required to be public, they are made available via SPI. Practically speaking these were made public and some client code may depend on some of the methods for mutability.
+Strictly speaking these are not required to be public, they are made available via SPI. Practically speaking these were made public and some client code may depend on some of the methods for mutability.
 
 Before:
 
