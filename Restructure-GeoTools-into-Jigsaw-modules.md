@@ -209,11 +209,16 @@ Voting:
 
 # Tasks
 
-1. Adjust definition of Factory.isAvailable()
-1. Restructure core library into the following modules:
-  
-2. Review each module ensuring:
-   
+1. Adjust definition of Factory isAvailable() and isAvailableStatus()
+2. gt-util
+3. gt-referencing
+4. gt-main
+5. gt-data
+6. gt-coverage
+7. gt-renderer
+8. plugins
+9. extensions
+10. Limited documentation restructure, moving pages to match the revised library structure. Goal is to maintain working code-examples showing library functionality (even if the text is out of date).
  
 # API Change
 
