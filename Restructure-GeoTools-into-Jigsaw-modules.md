@@ -218,7 +218,13 @@ Voting:
 7. gt-renderer
 8. plugins
 9. extensions
-10. Limited documentation restructure, moving pages to match the revised library structure. Goal is to maintain working code-examples showing library functionality (even if the text is out of date).
+10. Limited documentation restructure.
+
+    Moving pages to match the revised library structure. Goal is to maintain working code-examples showing library functionality (even if the text is out of date).
+
+11. Documentation update instructions.
+    
+    This refactor goes beyond search and replace, provide IDE specific update instructions to fix imports.
  
 # API Change
 
