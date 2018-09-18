@@ -67,7 +67,7 @@ Risks:
 
 * [ ] **Java Jigsaw Module System repackage**: The first step to using jigsaw is to repackage our library so no two modules export the same package. This should involve refectory our jars, and will require a proposal for any API drift.
     
-    - [[Restructure GeoTools into Jigsaw modules](Restructure-GeoTools-into-Jigsaw-modules)
+    - [Restructure GeoTools into Jigsaw modules](Restructure-GeoTools-into-Jigsaw-modules)
  
     This breakdown of modules, will require shuffling into new jars. Work includes adding MANIFEST.INF property defining name to be used by automatic module system.
        
