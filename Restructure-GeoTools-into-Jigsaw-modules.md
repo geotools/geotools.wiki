@@ -20,6 +20,7 @@ References:
 * [What Comes After JDK 8](https://www.azul.com/what-comes-after-jdk-8/)
 * [It's time! Migrating to Java 11](https://medium.com/criciumadev/its-time-migrating-to-java-11-5eb3868354f9)
 * [The State of the Module System](http://openjdk.java.net/projects/jigsaw/spec/sotms)
+* [Understanding Java 9 modules](https://www.oracle.com/corporate/features/understanding-java-9-modules.html)
 * [jpms module naming](http://blog.joda.org/2017/04/java-se-9-jpms-module-naming.html)
 * [jpms automatic modules](http://blog.joda.org/2017/05/java-se-9-jpms-automatic-modules.html) - explanation of module hell problem
 
