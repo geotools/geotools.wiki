@@ -66,19 +66,10 @@ Risks:
   It is our hope that to use "automatic module" for unmaintained dependencies that still work in Java 9.
 
 * [ ] **Java Jigsaw Module System repackage**: The first step to using jigsaw is to repackage our library so no two modules export the same package. This should involve refectory our jars, and will require a proposal for any API drift.
-
-    - Add MANIFEST.INF property defining name to be used by automatic module system
     
-    This breakdown of modules, will require shuffling into new jars:
-    
-    - gt-util: org.geotools.util - for 1/2 of referencing jar
-    - gt-opengis: org.geotools.opengis - 
-    - gt-api: org.geotools.api - referring api, metadata, opengis, api
-    - gt-coverage: org.geotools.coverage
-    - gt-main: org.geotools.main - focuses on implementations and base classes from main, data, xml
-    - gt-data: org.geotools.data - data, jdbc
-    - gt-render: org.geotools.render
-    - gt-cql can move to extension
+    - [[Restructure GeoTools into Jigsaw modules](Restructure-GeoTools-into-Jigsaw-modules)
+ 
+    This breakdown of modules, will require shuffling into new jars. Work includes adding MANIFEST.INF property defining name to be used by automatic module system.
        
     At this point GeoTools could be used with jigsaw, but still require command line parameters to activate JRE components.
 
