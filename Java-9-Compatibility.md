@@ -7,8 +7,8 @@
 Roadmap planning:
 
 * Java 9 was released Sep 2017, and contains substantial changes to the inner workings of Java. EOL for Java 9 is Mar 2018.
-* Java 18.3 releases in March 2018, EOL Sep 2018
-* Java 18.9 is the next Java LTS, in Sep 2018.
+* Java 10 releases in March 2018, EOL Sep 2018
+* Java 11 is the next Java LTS, in Sep 2018.
 
 GeoTools should be updated so that it is in a place where supporting Java 9, 18.3, and eventually 18.9 is viable. This will be a multi-step process, some of which has already been completed. This page tracks the how we are doing; linking to proposals as required for individual steps.
 
@@ -24,9 +24,10 @@ Risks:
 
 ### Broken Functionality
 
+* [ ] **docklets api change** [GEOT-6137|https://osgeo-org.atlassian.net/browse/GEOT-6137]
 * [ ] **cross module javadoc**
 
-  This is no longer required as multiple jars will not be publishing into the same package.
+  We may be able to avoid fixing this, as multiple jars will not be publishing into the same package?
 
 ### Required for Java 9
 
@@ -55,7 +56,7 @@ Risks:
 
 ## Jigsaw Compatibility
 
-* [ ] **Java Jigsaw Module System dependency audit**:
+* [ ] **Java Jigsaw Module System dependency audit**: 
   
   Each dependency does one of the following:
     
@@ -68,6 +69,7 @@ Risks:
 * [ ] **Java Jigsaw Module System repackage**: The first step to using jigsaw is to repackage our library so no two modules export the same package. This should involve refectory our jars, and will require a proposal for any API drift.
     
     - [Restructure GeoTools into Jigsaw modules](Restructure-GeoTools-into-Jigsaw-modules)
+    - [GEOT-6138|https://osgeo-org.atlassian.net/browse/GEOT-6138]
  
     This breakdown of modules, will require shuffling into new jars. Work includes adding MANIFEST.INF property defining name to be used by automatic module system.
        
@@ -81,10 +83,12 @@ Risks:
 
   At this point GeoTools can be used with jigsaw out of the box, the module-info.java files activate JRE components preventing the need for workarounds in client applications.
 
+  Update: Java 9 introduced "multi-release jars" that can support more then one java version.
+
 * [ ]  **Java 11 GeoTools use of JAXB and Activation**:
 
     JAXB and Activation are Java EE modules, and as of Java 9 are not exported by default. They are required by GeoTools (mostly for imageio).
-    All Java EE will eventually be dropped from Java and be managed by the Eclipse Foundation. When this occurs, we will need to include them as standalone dependencies.
+    All Java EE will eventually be dropped from Java and be managed by the Eclipse Foundation as the Jakarta project. When this occurs, we will need to include them as standalone dependencies.
 
 ### ImageIO
 
