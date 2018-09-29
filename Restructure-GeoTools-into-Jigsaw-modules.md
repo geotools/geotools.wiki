@@ -1,5 +1,5 @@
 * Contact: [jodygarnett](https://github.com/jodygarnett)
-* Tracker: <https://osgeo-org.atlassian.net/browse/GEOT-TBD>
+* Tracker: https://osgeo-org.atlassian.net/browse/GEOT-6138
 * TLDR: Repackage jars into modules, adjusting package names as required
 * Branch: TBD
 
