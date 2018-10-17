@@ -316,3 +316,12 @@ import org.geotools.filter.impl.LikeFilterImpl;
 ````
 
 When transition from Java 8 is complete the impl packages would not be included in the module-info.java list of published packages. Specific access can of course be granted for test cases.
+
+## Links:
+
+* Email Discussion
+  * [proposal: Restructure GeoTools into Jigsaw modules](https://sourceforge.net/p/geotools/mailman/geotools-devel/thread/CA%2BnxMTv0LHQ87fkgYy5kN_6LibQDXjZz2QAEPqLe11jnZae4RA%40mail.gmail.com)
+  * [Funny things trying to use GeoTools modules as automatic modules](https://sourceforge.net/p/geotools/mailman/message/36428591/)
+  * [JDK 11 upgrade: split packages in GeoTools](https://sourceforge.net/p/geotools/mailman/message/36428592/)
+* Pull Requests:
+  * Initial support for JDK11: https://github.com/geotools/geotools/pull/2100
