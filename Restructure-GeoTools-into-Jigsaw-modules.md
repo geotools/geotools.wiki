@@ -137,9 +137,37 @@ The second layer shows additional conflicts between **gt-api** publishing packag
 
 In the above diagrams noted conflicts are marked in bold.
 
-Proposal: Remove the gt-opengis and gt-api jars and distribute the interfaces and abstract classes along side the implementations. Goal is to cause the least disruption, and not change classnames so that "organize imports" can fix any problems. Ideally we can record the refactor in an IDE, and replay it for each affected downstream codebases.
+Considered: Removing the gt-opengis and gt-api jars and distribute the interfaces and abstract classes along side the implementations. Goal is to cause the least disruption, and not change classnames so that "organize imports" can fix any problems. Ideally we can record the refactor in an IDE, and replay it for each affected downstream codebases.
 
 ![GeoTools Refactored](modules/geotools_refactored.png)
+
+### Redistribute gt-api packages to avoid split-modules
+
+gt-main:
+- org.geotools.data
+- org.geotools.data.simple
+- org.geotools.factory
+- org.geotools.feature
+- org.geotools.filter
+- org.geotools.filter.expression
+- org.geotools.geometry.iso ``*`` 
+- org.geotools.geometry.jts
+- org.geotools.style ``*`` 
+
+gt-metadata:
+- org.geotools.util
+- org.geotools.util.decorate ``*`` 
+- org.geotools.util.convert ``*`` 
+
+Where ``*`` indicates packages where class changed package when moving from gt-api to its new home.
+
+### Repackage to avoid split-modules
+
+This is a hard limitation of the module system
+
+
+
+### Remodule 
 
 Propose refactoring into:
 
@@ -169,7 +197,6 @@ Propose refactoring into:
   
 * gt-cql: org.geotools.cql
   
-  It may be worth folding this into gt-main as it helps with library ease of use.
 
 ## Strictly repackage plugins
 
