@@ -148,18 +148,16 @@ gt-main:
 - org.geotools.data.simple
 - org.geotools.factory
 - org.geotools.feature
+- org.geotools.feature.collection --> org.geotools.feature (for deprecated RandomFeatureAccess)
 - org.geotools.filter
 - org.geotools.filter.expression
-- org.geotools.geometry.iso ``*`` 
+- org.geotools.geometry --> org.geotools.geometry.iso
 - org.geotools.geometry.jts
-- org.geotools.style ``*`` 
+- org.geotools.styling --> org.geotools.style 
 
 gt-metadata:
-- org.geotools.util
-- org.geotools.util.decorate ``*`` 
-- org.geotools.util.convert ``*`` 
-
-Where ``*`` indicates packages where class changed package when moving from gt-api to its new home.
+- org.geotools.util (for deprecated ProgressListener)
+- org.geotools.util --> org.geotools.util.convert (for geotools converters api)
 
 ### Restructure and repackage core library to avoid split-modules
 
