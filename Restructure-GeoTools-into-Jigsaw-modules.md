@@ -173,35 +173,52 @@ Refactor packages to avoid split-modules (just listing changes):
 
   Java helper classes and integration utilities, including our Factory SPI support from gt-metadata. Can gather up non-important api like console, math, text, etc... Some of the JAI integration (org.geotools.image) may also move here.
   
-  * org.geotools.util.factory
-  * org.geotools.util
+  * org.geotools.factory --> org.geotools.util.factory
+  * org.geotools.factory --> org.geotools.util
+  * org.geotools.resources --> org.geotools.util 
+  * org.geotools.util --> org.geotools.util  
 
- 
 * gt-referencing: org.geotools.referencing
   
-  Gather up implementation details from gt-metadata and gt-referencing. This module will take on some of the interfaces from gt-opengis to avoid conflict.
+  No major changes, utility classes moving to util folder.
+
+  * org.geotools.resources --> org.geotools.referencing.util
+  * org.geotools.resources.geometry --> org.geotools.geometry.util
 
 * gt-main: org.geotools
   
-  Collect implementations from gt-metadata, the majority of utility and facade classes will live here. 
+  * org.geotools.geometry.coordinatesequence --> org.geotools.geometry.jts.coordinatesequence
+  * org.geotools.geometry.text --> org.geotools.geometry.jts.text
+  * org.geotools.renderer --> org.geotools.data.util (can move to gt-data)
+  * org.geotools.renderer.crs --> org.geotools.renderer.crs (can move to gt-referencing)
   
-* gt-data: org.geotools.content, org.geotools.jdbc
+* gt-data: org.geotools.data
   
-  Collect datastore support classes for ContentDataStore and JDBCDataStore. Many of the other helper classes are forced to migrate to gt-main (indeed most are already there)
+  no change
+
+* gt-jdbc: org.geotools.jdbc
+  
+  org.geotools.sql --> org.geotools.jdbc.util
 
 * gt-coverage: org.geotools.coverage
   
-  Many of the coverage interfaces may be able to move here.
+  * org.geotools.resources.coverage --> org.geotools.coverage.util
+  * org.geotools.resources.image --> org.geotools.image.util
   
 * gt-renderer: org.geotools.renderer
-
-  May of the style interfaces and abstract classes may be able to move here.
-
+  
+  * org.geotools.renderer.i18n --> org.geotools.renderer.resources
+  * org.geotools.renderer.style.shape --> org.geotools.renderer.util
+  * org.geotools.referencing.piecewise -> org.geotools.renderer.lite.gridcoverage2d  
+  * org.geotools.legend --> org.geotools.map.legend
+  * org.geotools.map.direct --> org.geotools.map
+  * org.geotools.map.event --> org.geotools.map
   * org.geotools.renderer.windbarbs --> org.geotools.renderer.style.windbarbs
   * org.geotools.renderer.markwkt --> org.geotools.renderer.style.markwkt
   
 * gt-cql: org.geotools.cql
   
+  * org.geotools.filter.function --> (moves to gt-main)
 
 ## Strictly repackage plugins and extensions
 
