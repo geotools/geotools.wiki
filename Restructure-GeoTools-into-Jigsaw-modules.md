@@ -161,20 +161,22 @@ gt-metadata:
 
 Where ``*`` indicates packages where class changed package when moving from gt-api to its new home.
 
-### Repackage to avoid split-modules
+### Restructure and repackage core library to avoid split-modules
 
-This is a hard limitation of the module system
+restructure gt-metadata into:
+- gt-util - focused on java helper classes and integration work like Factory and LazySet
+- gt-metadata - implementing org.opengis.metadata interfaces
 
-
-
-### Remodule 
-
-Propose refactoring into:
+Refactor packages to avoid split-modules (just listing changes):
 
 * gt-util: org.geotools.util
 
   Java helper classes and integration utilities, including our Factory SPI support from gt-metadata. Can gather up non-important api like console, math, text, etc... Some of the JAI integration (org.geotools.image) may also move here.
   
+  * org.geotools.util.factory
+  * org.geotools.util
+
+ 
 * gt-referencing: org.geotools.referencing
   
   Gather up implementation details from gt-metadata and gt-referencing. This module will take on some of the interfaces from gt-opengis to avoid conflict.
@@ -194,13 +196,16 @@ Propose refactoring into:
 * gt-renderer: org.geotools.renderer
 
   May of the style interfaces and abstract classes may be able to move here.
+
+  * org.geotools.renderer.windbarbs --> org.geotools.renderer.style.windbarbs
+  * org.geotools.renderer.markwkt --> org.geotools.renderer.style.markwkt
   
 * gt-cql: org.geotools.cql
   
 
-## Strictly repackage plugins
+## Strictly repackage plugins and extensions
 
-Individual plugins may also run into package conflicts, most often when they provide their own utility class or filter. In each case the implementation the core-library gets priority and the plugin is repackaged appropriately.
+Individual plugins may also run into split-package conflicts, most often when they provide their own utility class or filter. In each case the implementation the core-library gets priority and the plugin is repackaged appropriately.
 
 The vast majority of plugins do not require repackaging:
 
@@ -212,6 +217,30 @@ A few examples do exist:
 * gt-epsg-hsql: org.geotools.referencing.epsg (locked!)
 
 In these cases we may need to adjust the package visibility used to provide privileged access to these implementations. If we were using normal modules we could grant additional access, as it is we are using automatic modules and will need to make any required API public.
+
+### Restructure core library into smaller modules
+
+gt-util split into:
+- gt-util - java creature comforts like LazySet and null safe equals 
+- gt-logging - the logging redirection code
+- gt-factory - the service locator / service registry code representing the geotools "plugin" system
+
+gt-referencing split into:
+- gt-geometry-iso - may be possible to split these out (although geometry CoordinateReferenceSystem may tie them together)
+- gt-referencing - coordinate reference system care and feeding
+
+gt-main split into:
+- gt-main: common factory finder, depends on others (due to transitive dependencies downstream code unaffected by split)
+- gt-filter
+- gt-feature
+- gt-geometry-jts
+- gt-ows - open web service data model used by gt-wms, gt-wmts, etc...
+- gt-xml - some code moves to gt-xml
+- gt-util - some code moves to gt-util
+
+gt-coverage:
+- gt-image - all the org.geotools.image packages
+- gt-coverage - all the org.geotools.coverage packages
 
 # Assigned to Release
 
@@ -240,22 +269,24 @@ Voting:
 # Tasks
 
 1. Adjust definition of Factory isAvailable() and isAvailableStatus()
-2. gt-util
-3. gt-referencing
-4. gt-main
-5. gt-data
-6. gt-coverage
-7. gt-renderer
-8. plugins
-9. extensions
-10. Limited documentation restructure.
+2. redistribute gt-api classes to gt-metadata and gt-main
+3. restructure gt-metadata into gt-metadata and gt-util
+4. core library refactor packages to avoid split-modules
+5. plugins and extensions packages refactor to avoid split-modules
+6. restructure remaining library packages into smaller modules
+7. Limited documentation restructure.
 
-    Moving pages to match the revised library structure. Goal is to maintain working code-examples showing library functionality (even if the text is out of date).
+   Moving pages to match the revised library structure. Goal is to maintain working code-examples showing library functionality (even if the text is out of date).
 
 11. Documentation update instructions.
     
     This refactor goes beyond search and replace, provide IDE specific update instructions to fix imports.
- 
+
+
+Out of scope:
+
+* refactor gt-opengis into org.geotools packages and redistribute across library modules.
+
 # API Change
 
 ## MANIFEST.MF Automatic module name
@@ -294,7 +325,7 @@ interface Factory {
 
 Allows modules to both check and report back if they found their required dependencies on the CLASSPATH.
 
-## Distribue gt-opengis interfaces across library
+## Out of scope: Distribute gt-opengis interfaces across library in org.geotools packages
 
 Before:
 
@@ -308,41 +339,15 @@ import org.opengis.feature.type.FeatureType;
 After:
 
 ````Java
-import org.geotools.api.filter.Filter;
-import org.geotools.api.feature.Feature;
-import org.geotools.api.feature.SimpleFeature;
-import org.geotools.api.feature.FeatureType;
-
+import org.geotools.filter.api.Filter;
+import org.geotools.feature.api.Feature;
+import org.geotools.feature.api.SimpleFeature;
+import org.geotools.feature.api.FeatureType;
 ````
 
 As shown during this transition the package hierarchy will be flattened if appropriate. This change is an alternative to [Resolve-GeoAPI-3.0.0-Incompatibilities] which has not attracted a contributor, and is likely to cause considerably more conflict on the MODULEPATH.
 
-## Preserve Interface and Abstract Class package locations
-
-Unchanged:
-
-````Java
-import org.geotools.filter.Filter;
-import org.geotools.filter.AbstractFilter;
-````
-
-## Move implementations into impl package
-
-Strictly speaking these are not required to be public, they are made available via SPI. Practically speaking these were made public and some client code may depend on some of the methods for mutability.
-
-Before:
-
-````Java
-import org.geotools.filter.LikeFilterImpl;
-````
-
-After:
-
-````Java
-import org.geotools.filter.impl.LikeFilterImpl;
-````
-
-When transition from Java 8 is complete the impl packages would not be included in the module-info.java list of published packages. Specific access can of course be granted for test cases.
+Update: *This has been marked out of scope due to disruption to downstream projects, planning for this activity has been completed as it affects our ability to restructure the core library modules*
 
 ## Links:
 
