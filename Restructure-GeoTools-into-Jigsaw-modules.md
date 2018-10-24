@@ -171,7 +171,7 @@ Refactor packages to avoid split-modules (just listing changes):
 
 * gt-util: org.geotools.util
 
-  Java helper classes and integration utilities, including our Factory SPI support from gt-metadata. Can gather up non-important api like console, math, text, etc... Some of the JAI integration (org.geotools.image) may also move here.
+  Java helper classes and integration utilities, including our Factory SPI support from gt-metadata. Can gather up non-metadata api like console, math, etc... 
   
   * org.geotools.factory --> org.geotools.util.factory
   * org.geotools.factory --> org.geotools.util
@@ -233,7 +233,7 @@ A few examples do exist:
 
 * gt-epsg-hsql: org.geotools.referencing.epsg (locked!)
 
-In these cases we may need to adjust the package visibility used to provide privileged access to these implementations. If we were using normal modules we could grant additional access, as it is we are using automatic modules and will need to make any required API public.
+  In these cases we may need to adjust the package visibility used to provide privileged access to these implementations. If we were using normal modules we could grant additional access, as it is we are using automatic modules and will need to make any required API public.
 
 ### Restructure core library into smaller modules
 
