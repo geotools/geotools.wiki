@@ -5,7 +5,6 @@ The following are proposals considered by the GeoTools community, following our 
 Recently modified proposals are first:
 
 - [Restructure GeoTools into Jigsaw modules](Restructure-GeoTools-into-Jigsaw-modules)
-- [Migrate dispose to AutoCloseable](Migrate-dispose-to-AutoCloseable)
 - [ResourceInfo with Style](ResourceInfo-with-native-style)
 
 Completed
