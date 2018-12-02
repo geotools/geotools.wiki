@@ -18,3 +18,15 @@ GeoTools, GeoWebCache and GeoServer are using H2 for various reasons. A list (mi
 * GeoServer uses H2 in various places. In addition to the ones already cited above, it offers a store plugin for the geotools JDBC H2 module, the GeoFence plugin uses it as the default rule storage option for rules, while the KML module uses H2 databases to store the super-overlay hierarchy.  Among the community modules, the jdbcconfig datastore also uses H2 for tests and as possible storage implementation (unusual), monitor-hibernate uses H2 by default to store request history and details, while the WPS JDBC status store for asynch process status can use it as a simple status store (unusual).
 
 The above means that a typical usage of GeoTools, GeoWebCache and GeoServer might depend on a number of small H2 databases distributed in various places, making a manual upgrade a daunting task.
+
+Upgrading gt-jdbc-h2
+--------------------
+
+These are the findings obtained by simply changing the H2 version in GeoTools and running the tests:
+* 
+
+Switching to H2GIS
+------------------
+
+H2GIS is licence compatible now and an interesting option to have. However, it's not a seamless upgrade and we have databases distributed around that would have to be upgraded manually (conversion process to be determined).
+If someone is interested, the ideal would be to create a new store implementation in GeoTools that can be used "fresh". There is a possible starting point [here](https://github.com/orbisgis/h2gis-geotools), although by the looks of it the test coverage, is at the time of writing, rather low compared to the batter of tests available in GeoTools.
