@@ -23,10 +23,12 @@ Upgrading gt-jdbc-h2
 --------------------
 
 These are the findings obtained by simply changing the H2 version in GeoTools and running the tests:
-* 
+
+* Relative paths not starting with "." are no longer supported, e.g., "target/geotools" used to be supported, but now it has to be "./target/geotools"
+* The column type for Geometry, as reported by the driver, switched from BLOB to OTHER. In GeoTools this is an easy fix, but it also breaks all tests creating new tables and requires a change in the HatBOX library.
 
 Switching to H2GIS
 ------------------
 
 H2GIS is licence compatible now and an interesting option to have. However, it's not a seamless upgrade and we have databases distributed around that would have to be upgraded manually (conversion process to be determined).
-If someone is interested, the ideal would be to create a new store implementation in GeoTools that can be used "fresh". There is a possible starting point [here](https://github.com/orbisgis/h2gis-geotools), although by the looks of it the test coverage, is at the time of writing, rather low compared to the batter of tests available in GeoTools.
+If someone is interested, the ideal would be to create a new store implementation in GeoTools that can be used "fresh". There is a possible starting point [here](https://github.com/orbisgis/h2gis-geotools), although by the looks of it the test coverage, is at the time of writing, low compared to the battery of tests available in GeoTools.
