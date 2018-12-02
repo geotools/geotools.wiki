@@ -1,3 +1,7 @@
+WARNING: this is a work in progress, not yet meant to be a plan, not yet meant to be discussed in public. If you stumble into it and are interested in helping please send me a private message.
+***
+
+
 Upgrading H2
 ------------
 
