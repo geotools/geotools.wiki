@@ -1,0 +1,20 @@
+Upgrading H2
+------------
+
+GeoTools, GeoWebCache and GeoServer depend on a old version of H2, 1.1.119, while the current version, at the time of writing, is 1.4.197.
+The reason for such an old version is that H2 has changed storage format more than once, with newer version being unable to read an older version, but requiring a full dump to SQL and restore to upgrade the version.
+This can be also automated adding [an extra JAR](http://www.h2database.com/html/advanced.html#database_upgrade) in the classpath (basically coupling an older version of H2 with some utility to automate the dump and restore).
+
+The upgrade is becoming important as the version we are using is not compatible anymore with the java.sql expectations and is preventing, as an example, upgrade of the DBCP connection pool to a newer version (due to lack of JDBC methods that are expected, but not available, in the old H2 implementation).
+
+H2 usages
+---------
+
+GeoTools, GeoWebCache and GeoServer are using H2 for various reasons. A list (might not be complete, please double check):
+
+* As a small embedded spatial datastore, based on H2 and HatBox. This is pretty much the only database that has tests enabled all the time, providing the first line of defence against breaking changes in JDCDataStore. 
+* The above datastore is not used much as a vector data store, but sees significant usage in ImageMosaic and NetCDF, leaving a lot of small databases sprinkled. It's also used in GeoServer whenever we need to test database specific behavior, to avoid having to rely on an external database
+* GWC and GeoServer uses H2 as a common (and default) store implementation for the disk quota subsystem. This is direct usage, does not go through the above datastore
+* GeoServer uses H2 in various places. In addition to the ones already cited above, it offers a store plugin for the geotools JDBC H2 module, the GeoFence plugin uses it as the default rule storage option for rules, while the KML module uses H2 databases to store the super-overlay hierarchy.  Among the community modules, the jdbcconfig datastore also uses H2 for tests and as possible storage implementation (unusual), monitor-hibernate uses H2 by default to store request history and details, while the WPS JDBC status store for asynch process status can use it as a simple status store (unusual).
+
+The above means that a typical usage of GeoTools, GeoWebCache and GeoServer might depend on a number of small H2 databases distributed in various places, making a manual upgrade a daunting task.
