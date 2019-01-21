@@ -6,6 +6,7 @@ Recently modified proposals are first:
 
 - [Restructure GeoTools into Jigsaw modules](Restructure-GeoTools-into-Jigsaw-modules)
 - [ResourceInfo with Style](ResourceInfo-with-native-style)
+- [Enable JAI-EXT by default](Enable-JAI-EXT-by-default)
 
 Completed
 =========
