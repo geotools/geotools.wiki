@@ -27,7 +27,7 @@ Choose one of:
 Voting:
 
 * Andrea Aime: 
-* Ian Turton:
+* Ian Turton: +1
 * Jody Garnett: 
 * Nuno Oliveira:
 * Simone Giannecchini: 
