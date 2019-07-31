@@ -4,23 +4,26 @@ The following are proposals considered by the GeoTools community, following our 
 
 Recently modified proposals are first:
 
-- [Restructure GeoTools into Jigsaw modules](Restructure-GeoTools-into-Jigsaw-modules)
 - [ResourceInfo with Style](ResourceInfo-with-native-style)
-- [Enable JAI-EXT by default](Enable-JAI-EXT-by-default)
 
 Completed
 =========
 
 Proposals that have been approved and completed are listed under the release in which they first make a public appearance.
 
-## [20.x](20.x) (Master)
+## 21.x
+
+- [Restructure GeoTools into Jigsaw modules](Restructure-GeoTools-into-Jigsaw-modules)
+- [Enable JAI-EXT by default](Enable-JAI-EXT-by-default)
+
+## [20.x](20.x)
 
 - [Migrate Units to JSR-363](Migrate-Units-to-JSR-363)
 - [Upgrade to JTS-1.15](Upgrade-to-JTS-1.15)
 - [GeoTools, GeoWebCache and GeoServer Codebase Reformat](Codebase-Reformat)
 - [Allow usage of expressions in SelectChannelName](Allow-usage-of-expressions-in-SelectChannelName)
 
-## [19.x](19.x) (Stable)
+## [19.x](19.x)
 
 - [FactoryRegistry Refactoring for Java 9 Compatibility](FactoryRegistry-Refactoring-for-Java-9-Compatibility)
 
