@@ -27,7 +27,7 @@ Proposals that have been approved and completed are listed under the release in 
 
 - [FactoryRegistry Refactoring for Java 9 Compatibility](FactoryRegistry-Refactoring-for-Java-9-Compatibility)
 
-## [18.x](18.x) (Maintenance)
+## [18.x](18.x)
 
 - No key proposals made, ongoing RnD with community modules
 
