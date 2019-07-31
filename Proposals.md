@@ -16,32 +16,32 @@ Proposals that have been approved and completed are listed under the release in 
 - [Restructure GeoTools into Jigsaw modules](Restructure-GeoTools-into-Jigsaw-modules)
 - [Enable JAI-EXT by default](Enable-JAI-EXT-by-default)
 
-## [20.x](20.x)
+## 20.x
 
 - [Migrate Units to JSR-363](Migrate-Units-to-JSR-363)
 - [Upgrade to JTS-1.15](Upgrade-to-JTS-1.15)
 - [GeoTools, GeoWebCache and GeoServer Codebase Reformat](Codebase-Reformat)
 - [Allow usage of expressions in SelectChannelName](Allow-usage-of-expressions-in-SelectChannelName)
 
-## [19.x](19.x)
+## 19.x
 
 - [FactoryRegistry Refactoring for Java 9 Compatibility](FactoryRegistry-Refactoring-for-Java-9-Compatibility)
 
-## [18.x](18.x)
+## 18.x
 
 - No key proposals made, ongoing RnD with community modules
 
-## [17.x](17.x)
+## 17.x
 
 -   [JDBC Callbacks](JDBC-Callbacks)
 -   [Mapbox Style (community module)](Mapbox-Style)
 
-## [16.x](16.x)
+## 16.x
 
 -   [Updates to Copyright Header Policy](Updates-to-Copyright-Header-Policy)
 -   [Refactor ImageMosaic Index management for improved extensibility](Refactor-ImageMosaic-Index-and-Catalog-management-for-improved-extensibility)
 
-## [15.x](15.x)
+## 15.x
 -   [Add capability to report files composing a store reader](Add-capability-to-report-files-composing-a-store-reader)
 -   [Implement a pure java Dbase indexing](Implement-a-pure-java-Dbase-indexing-to-optimize-shapefile-access)
 -   [Refactor vector mask external footprint generation](Refactor-vector-mask-external-footprint-generation)
