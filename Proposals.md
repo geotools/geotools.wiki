@@ -257,7 +257,7 @@ Proposals that have been approved and completed are listed under the release in 
 Withdrawn
 =========
 
-- [ResourceInfo with Style](ResourceInfo-with-native-style)
+- [ResourceInfo with Style](ResourceInfo-with-native-style) - got stalled out, PR made 
 - [SourceForge exit strategy](SourceForge-exit-strategy)
 -   [Replace JSR-275 Units Library](Replace-JSR-275-Units-Library)
 -   [Datastore Capabilities API](Datastore-Capabilities-API)
