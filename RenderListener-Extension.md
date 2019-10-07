@@ -1,7 +1,5 @@
 * Contact: [taba90](https://github.com/taba90
-* Tracker: <https://osgeo-org.atlassian.net/browse/GEOT-1234>
-* TLDR: one line description
-* Branch: <https://github.com/geotools/geotools/tree/matrix>
+* TLDR: RenderListener Extension
 
 # Description
 
