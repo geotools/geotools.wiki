@@ -28,7 +28,6 @@ The interface will be extended using default methods to avoid breacking existing
 
 References:
 
-* [GeoTools change proposal](http://docs.geotools.org/latest/developer/procedures/proposal.html)
 
 # Assigned to Release
 
