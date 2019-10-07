@@ -31,8 +31,6 @@ References:
 
 # Assigned to Release
 
-_The version of GeoTools that will include this change._
-
 GeoTools 23.x; backport to 22.x and 21.x
 
 # Status
