@@ -46,7 +46,6 @@ Choose one of:
 Voting:
 
 * Andrea Aime: 
-* Ben Caradoc-Davies: 
 * Ian Turton:
 * Jody Garnett: 
 * Nuno Oliveira:
