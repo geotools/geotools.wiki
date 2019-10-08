@@ -25,7 +25,7 @@ The interface will be extended using default methods to avoid breacking existing
     }
 ```
 
-The modifications would then allow to have, for istance an implementation that tracks layers' and labels' rendering times: the layerStart event would be issued when the StreamingRenderer start processing a layer getting the start time, while layerEnd once all its features are done getting the end time; labelling start and end events would be triggered, instead, around label cache operations; finally the renderingComplete event would be issued at the end of rendering process.
+The modifications would allow to have, for instance, an implementation that tracks layers' and labels' rendering times: the layerStart event would be issued when the StreamingRenderer start processing a layer getting the start time, while layerEnd once all its features are done getting the end time; labelling start and end events would be triggered, instead, around label cache operations; finally the renderingComplete event would be issued at the end of rendering process.
 
 References:
 
