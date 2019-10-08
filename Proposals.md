@@ -10,6 +10,7 @@ Completed
 =========
 
 Proposals that have been approved and completed are listed under the release in which they first make a public appearance.
+## 23.x
 
 ## 21.x
 
