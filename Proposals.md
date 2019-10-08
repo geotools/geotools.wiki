@@ -11,6 +11,7 @@ Completed
 
 Proposals that have been approved and completed are listed under the release in which they first make a public appearance.
 ## 23.x
+- [RenderListener Extension] (RenderListener-Extension)
 
 ## 21.x
 
