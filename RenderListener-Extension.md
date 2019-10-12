@@ -29,7 +29,7 @@ The modifications would allow to have, for instance, an implementation that trac
 
 References:
 * [Ticket](https://osgeo-org.atlassian.net/browse/GEOT-6398)
-* [PR](https://github.com/geotools/geotools/pull/2600)
+* [PR](https://github.com/geotools/geotools/pull/2606)
 
 # Assigned to Release
 
