@@ -51,8 +51,8 @@ Voting:
 * Ian Turton: +1
 * Jody Garnett: 
 * Nuno Oliveira: +1
-* Simone Giannecchini: 
-* Torben Barsballe:
+* Simone Giannecchini: +0
+* Torben Barsballe: 
 
 # Tasks
 Adding new default methods to RenderListener Interface.
