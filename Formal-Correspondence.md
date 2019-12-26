@@ -2,6 +2,8 @@
 
 Annual reports as a project in the Open Source Geospatial Foundation:
 
+-   Annual Report 2019 - see AGM slides
+-   Annual Report 2018 - see AGM slides
 -   [Annual Report 2017](GeoTools-Annual-Report-2017)
 -   [Annual Report 2012](geotools-report-2012) - [blog](http://geotoolsnews.blogspot.ca/2013/04/geotools-report-2012.html)
 -   [Annual Report 2011](Annual-Report-2011)
@@ -13,6 +15,9 @@ Annual reports as a project in the Open Source Geospatial Foundation:
 Budget requests:
 
 - [GeoTools Budget Request 2018](GeoTools-Budget-Request-2018)
+- GeoTools Budget Request 2019 - default $2000 operational budget via email
+
+
 
 Review produced during the OSGeo Incubation process:
 
