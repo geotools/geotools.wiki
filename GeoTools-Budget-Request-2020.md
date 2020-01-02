@@ -17,4 +17,4 @@ We would like to plan GeoTools participation in the Athens code sprint, so far o
 
 ## AGM Attendance
 
-We do not for see the need for assistance attending the 2018 AGM. One of our leadership will either be present at the event, or we will appoint a delegate to present on our behalf.
+We do not for see the need for assistance attending the 2020 AGM. One of our leadership will either be present at the event, or we will appoint a delegate to present on our behalf.
