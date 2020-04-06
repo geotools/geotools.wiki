@@ -4,7 +4,7 @@ The following are proposals considered by the GeoTools community, following our 
 
 Recently modified proposals are first:
 
-* TBD
+* [Change to repo.osgeo.org](repo.osgeo.org)
 
 Completed
 =========
