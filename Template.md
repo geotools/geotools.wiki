@@ -38,12 +38,11 @@ Choose one of:
 
 Voting:
 
-* Andrea Aime: 
-* Ben Caradoc-Davies: 
+* Andrea Aime:
 * Ian Turton:
-* Jody Garnett: 
+* Jody Garnett:
 * Nuno Oliveira:
-* Simone Giannecchini: 
+* Simone Giannecchini:
 * Torben Barsballe:
 
 # Tasks
