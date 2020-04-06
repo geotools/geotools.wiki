@@ -1,5 +1,5 @@
-* Contact: [jodygarnett](https://github.com/jodygarnett
-* Tracker: <https://osgeo-org.atlassian.net/browse/GEOT-1234>
+* Contact: [jodygarnett](https://github.com/jodygarnett)
+* Tracker: https://osgeo-org.atlassian.net/browse/GEOT-2425
 * TLDR: Change from webdav to nexus repository
 * Branch: all
 
