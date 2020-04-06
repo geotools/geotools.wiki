@@ -1,5 +1,5 @@
 * Contact: [jodygarnett](https://github.com/jodygarnett)
-* Tracker: https://osgeo-org.atlassian.net/browse/GEOT-2425
+* Tracker: [GEOT-2425](https://osgeo-org.atlassian.net/browse/GEOT-2425)
 * TLDR: Change from webdav to nexus repository
 * Branch: all
 
@@ -19,6 +19,18 @@ Downstream applications can now use:
     </repository>
   </distributionManagement>
 ```
+
+The Nexus is setup for:
+
+* repo.osgeo.org/repository/release/ - release group containing
+
+  * repo.osgeo.org/repository/geotools-releases
+  * repo.osgeo.org/repository/Geoserver-releases
+
+* repo.osgeo.org/repository/snapshot/ - release group containing
+
+  * repo.osgeo.org/repository/geotools-snapshots
+  * repo.osgeo.org/repository/geoserver-snapshots
 
 References:
 
@@ -71,11 +83,13 @@ Voting:
 
 # API Change
 
-This changes build infrastructure only and does not result in an API change to the library.
+This changes build infrastructure only (and does not result in an API change to the library.)
+
+However downstream applications are asked to update their build as outlined below.
 
 ## Repositories
 
-We now have a single release repository for downstream applications.
+The GeoTools release repository has changed as outlined below:
 
 Before:
 
@@ -183,15 +197,15 @@ After:
   <distributionManagement>
     <repository>
       <uniqueVersion>false</uniqueVersion>
-      <id>osgeo-release</id>
+      <id>geotools-release</id>
       <name>Open Source Geospatial Foundation - GeoTools</name>
       <url>https://repo.osgeo.org/repository/geotools-releases/</url>
     </repository>
     <snapshotRepository>
-        <id>osgeo-snapshot</id>
+        <id>geotools-snapshot</id>
         <uniqueVersion>false</uniqueVersion>
         <name>Open Source Geospatial Foundation - GeoTools Build</name>
-        <url>https://repo.osgeo.org/repository/geotools-snapshots//</url>
+        <url>https://repo.osgeo.org/repository/geotools-snapshots/</url>
     </snapshotRepository>
   </distributionManagement>
 ````
