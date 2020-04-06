@@ -5,7 +5,7 @@
 
 # Description
 
-Retiring our webdav maven repository to make use of repo.osgeo.org. This also removes repo.boundlessgeo.com from as our snapshot build server.
+Retiring our webdav maven repository to make use of repo.osgeo.org. This also removes repo.boundlessgeo.com as our snapshot build server.
 
 Downstream applications can now use:
 
