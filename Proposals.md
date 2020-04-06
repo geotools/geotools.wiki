@@ -4,7 +4,7 @@ The following are proposals considered by the GeoTools community, following our 
 
 Recently modified proposals are first:
 
-* [Change to repo.osgeo.org](repo.osgeo.org)
+* [Change from webdav to nexus repository](Change-from-webdav-to-nexus-repository)
 
 Completed
 =========
