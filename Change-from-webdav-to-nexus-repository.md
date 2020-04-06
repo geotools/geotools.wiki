@@ -13,7 +13,7 @@ Downstream applications can now use:
   <distributionManagement>
     <repository>
       <uniqueVersion>false</uniqueVersion>
-      <id>osgeo</id>
+      <id>osgeo-release</id>
       <name>Open Source Geospatial Foundation Repository</name>
       <url>https://repo.osgeo.org/repository/release/</url>
     </repository>
@@ -136,7 +136,7 @@ After:
       <snapshots>
         <enabled>false</enabled>
       </snapshots>
-      <id>osgeo</id>
+      <id>osgeo-release</id>
       <name>Open Source Geospatial Foundation Repository</name>
       <url>https://repo.osgeo.org/repository/release/</url>
     </repository>
@@ -147,7 +147,7 @@ After:
       <snapshots>
         <enabled>true</enabled>
       </snapshots>
-      <id>osgeo-build</id>
+      <id>osgeo-snapshot</id>
       <name>Open Source Geospatial Foundation Build Repository</name>
       <url>https://repo.osgeo.org/repository/snapshot/</url>
     </repository>
@@ -183,12 +183,12 @@ After:
   <distributionManagement>
     <repository>
       <uniqueVersion>false</uniqueVersion>
-      <id>osgeo</id>
+      <id>osgeo-release</id>
       <name>Open Source Geospatial Foundation - GeoTools</name>
       <url>https://repo.osgeo.org/repository/geotools-releases/</url>
     </repository>
     <snapshotRepository>
-        <id>osgeo-build</id>
+        <id>osgeo-snapshot</id>
         <uniqueVersion>false</uniqueVersion>
         <name>Open Source Geospatial Foundation - GeoTools Build</name>
         <url>https://repo.osgeo.org/repository/geotools-snapshots//</url>
