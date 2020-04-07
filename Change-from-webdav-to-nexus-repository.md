@@ -73,7 +73,7 @@ Voting:
 1. Coordination Nexus setup is on [#2410 artifact manager to replace download.osgeo.org/webdav/geotools](https://trac.osgeo.org/osgeo/ticket/2410)
    
    * [x] transfer repo.boundlessgeo.com
-   * [ ] transfer webdav
+   * [x] transfer webdav
    * [x] setup https://repo.osgeo.org/repository/release/ group
    * [x] setup https://repo.osgeo.org/repository/snapshot/ group
 
