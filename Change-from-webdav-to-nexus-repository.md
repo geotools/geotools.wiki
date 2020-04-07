@@ -38,6 +38,7 @@ The Nexus is setup for:
 References:
 
 * [#2410 artifact manager to replace download.osgeo.org/webdav/geotools](https://trac.osgeo.org/osgeo/ticket/2410)
+* [#2863](https://github.com/geotools/geotools/pull/2863)
 
 # Assigned to Release
 
@@ -79,9 +80,7 @@ Voting:
 
 2. Update pom.xml configuration
    
-   * [x] See [#4165 ](https://github.com/geoserver/geoserver/pull/4165)
-   * [x] Upload missing gov.nasa:worldwind:jar:0.6, org.beanshell:bsh:jar:2.1b5 and jython:jython:jar:2.5.2 release jars 
-   * [x] Upload geoscript-py-1.5-SNAPSHOT snapshot jars
+   * [x] See [#2863](https://github.com/geotools/geotools/pull/2863)
    
 3. Documentation changes
 
@@ -177,7 +176,7 @@ After:
 
 ## Distribution Management 
 
-Distribution management outlines different repositories for releases and snapshots.
+Distribution management outlines different repositories for releases and snapshots (use of id `nexus` is used to provide build server a single target to manage settings.xml credentials).
 
 Before:
 
@@ -204,12 +203,12 @@ After:
   <distributionManagement>
     <repository>
       <uniqueVersion>false</uniqueVersion>
-      <id>geotools-release</id>
+      <id>nexus</id>
       <name>Open Source Geospatial Foundation - GeoTools</name>
       <url>https://repo.osgeo.org/repository/geotools-releases/</url>
     </repository>
     <snapshotRepository>
-        <id>geotools-snapshot</id>
+        <id>nexus</id>
         <uniqueVersion>false</uniqueVersion>
         <name>Open Source Geospatial Foundation - GeoTools Build</name>
         <url>https://repo.osgeo.org/repository/geotools-snapshots/</url>
