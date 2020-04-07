@@ -31,6 +31,9 @@ The Nexus is setup for:
 
   * repo.osgeo.org/repository/geotools-snapshots
   * repo.osgeo.org/repository/geoserver-snapshots
+  * repo.osgeo.org/repository/geosolutions-cache
+  * repo.osgeo.org/repository/ucar-cache
+  * (the repo maven.restlet.org is no longer republished)
 
 References:
 
