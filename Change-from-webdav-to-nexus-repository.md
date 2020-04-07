@@ -77,9 +77,13 @@ Voting:
    * [x] setup https://repo.osgeo.org/repository/release/ group
    * [x] setup https://repo.osgeo.org/repository/snapshot/ group
 
-2. Update pom.xml configuration for build
-3. Update pom.xml configuration for release
-4. Documentation changes
+2. Update pom.xml configuration
+   
+   * [x] See [#4165 ](https://github.com/geoserver/geoserver/pull/4165)
+   * [x] Upload missing gov.nasa:worldwind:jar:0.6, org.beanshell:bsh:jar:2.1b5 and jython:jython:jar:2.5.2 release jars 
+   * [x] Upload geoscript-py-1.5-SNAPSHOT snapshot jars
+   
+3. Documentation changes
 
    * Update [tutorials](https://docs.geotools.org/latest/userguide/tutorial/)
    * Update developers guide [websites list](https://docs.geotools.org/latest/developer/communication.html#websites)
