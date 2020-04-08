@@ -20,6 +20,19 @@ Downstream applications can now use:
   </distributionManagement>
 ```
 
+To allow old builds to work unmodified, use settings.xml to define a mirror:
+
+```XML
+  <mirrors>
+    <mirror>
+      <id>geoserver-releases</id>
+      <name>Boundless Repository</name>
+      <url>https://repo.osgeo.org/repository/Geoserver-releases/</url>
+      <mirrorOf>boundless</mirrorOf>
+    </mirror>
+  </mirrors>
+```
+
 The Nexus is setup for:
 
 * repo.osgeo.org/repository/release/ - release group containing
