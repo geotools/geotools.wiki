@@ -4,14 +4,16 @@ The following are proposals considered by the GeoTools community, following our 
 
 Recently modified proposals are first:
 
-* [Change from webdav to nexus repository](Change-from-webdav-to-nexus-repository)
+* Pending
 
 Completed
 =========
 
 Proposals that have been approved and completed are listed under the release in which they first make a public appearance.
+
 ## 23.x
 - [RenderListener Extension](https://github.com/geotools/geotools/wiki/RenderListener-Extension)
+* [Change from webdav to nexus repository](Change-from-webdav-to-nexus-repository)
 
 ## 21.x
 
