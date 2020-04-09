@@ -10,27 +10,41 @@ Retiring our webdav maven repository to make use of repo.osgeo.org. This also re
 Downstream applications can now use:
 
 ```XML
-  <distributionManagement>
-    <repository>
-      <uniqueVersion>false</uniqueVersion>
-      <id>osgeo-release</id>
-      <name>Open Source Geospatial Foundation Repository</name>
-      <url>https://repo.osgeo.org/repository/release/</url>
-    </repository>
-  </distributionManagement>
+<repositories>
+  <repository>
+    <id>osgeo</id>
+    <name>OSGeo Release Repository</name>
+    <url>https://repo.osgeo.org/repository/release/</url>
+    <snapshots><enabled>false</enabled></snapshots>
+    <releases><enabled>true</enabled></releases>
+  </repository>
+  <repository>
+    <id>osgeo-snapshot</id>
+    <name>OSGeo Snapshot Repository</name>
+    <url>https://repo.osgeo.org/repository/snapshot/</url>
+    <snapshots><enabled>true</enabled></snapshots>
+    <releases><enabled>false</enabled></releases>
+  </repository>
+</repositories>
 ```
 
 To allow old builds to work unmodified, use settings.xml to define a mirror:
 
 ```XML
-  <mirrors>
-    <mirror>
-      <id>geoserver-releases</id>
-      <name>Boundless Repository</name>
-      <url>https://repo.osgeo.org/repository/Geoserver-releases/</url>
-      <mirrorOf>boundless</mirrorOf>
-    </mirror>
-  </mirrors>
+<mirrors>
+  <mirror>
+    <id>osgeo-release</id>
+    <name>OSGeo Repository</name>
+    <url>https://repo.osgeo.org/repository/geotools-releases/</url>
+    <mirrorOf>osgeo</mirrorOf>     <!-- previously http://download.osgeo.org/webdav/geotools/ -->
+  </mirror>
+  <mirror>
+    <id>geoserver-releases</id>
+    <name>Boundless Repository</name>
+    <url>https://repo.osgeo.org/repository/Geoserver-releases/</url>
+    <mirrorOf>boundless</mirrorOf> <!-- previously http://repo.boundlessgeo.com/main/ -->
+  </mirror>
+</mirrors>
 ```
 
 The Nexus is setup for:
@@ -52,6 +66,7 @@ References:
 
 * [#2410 artifact manager to replace download.osgeo.org/webdav/geotools](https://trac.osgeo.org/osgeo/ticket/2410)
 * [#2863](https://github.com/geotools/geotools/pull/2863)
+* [Upgrade](https://docs.geotools.org/latest/userguide/welcome/upgrade.html) (User Guide)
 
 # Assigned to Release
 
@@ -79,7 +94,7 @@ Voting:
 * Jody Garnett +1
 * Nuno Oliveira
 * Simone Giannecchini
-* Torben Barsballe
+* Torben Barsballe +1
 
 # Tasks
 
@@ -97,8 +112,9 @@ Voting:
    
 3. Documentation changes
 
-   * Update [tutorials](https://docs.geotools.org/latest/userguide/tutorial/)
-   * Update developers guide [websites list](https://docs.geotools.org/latest/developer/communication.html#websites)
+   * [x] Update [tutorials](https://docs.geotools.org/latest/userguide/tutorial/)
+   * [x] Update developers guide [websites list](https://docs.geotools.org/latest/developer/communication.html#websites)
+   * [x] Update [Update](https://docs.geotools.org/latest/userguide/welcome/upgrade.html) page
 
 # API Change
 
