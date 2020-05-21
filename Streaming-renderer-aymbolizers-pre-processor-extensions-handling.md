@@ -1,5 +1,5 @@
 * Contact: [fernandor777](https://gist.github.com/fernandor777)
-* TLDR: StreamingRenderer Symbolizers pre-processor extensions handling
+* TLDR: Streaming renderer aymbolizers pre-processor extensions handling
 
 # Description
 
