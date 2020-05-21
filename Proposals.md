@@ -11,6 +11,9 @@ Completed
 
 Proposals that have been approved and completed are listed under the release in which they first make a public appearance.
 
+## 24.x
+- [Streaming renderer symbolizers pre-processor extensions handling](https://github.com/geotools/geotools/wiki/RenderListener-Extension)
+
 ## 23.x
 - [RenderListener Extension](https://github.com/geotools/geotools/wiki/RenderListener-Extension)
 * [Change from webdav to nexus repository](Change-from-webdav-to-nexus-repository)
