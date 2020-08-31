@@ -154,19 +154,10 @@ User Guide and User Manual:
 -   No special additions may be needed to the user guide other than mentioning how to get to the
     well known `Param` metadata fields, such as `isPassword()`
 
-            | :white_check_mark: | :no_entry: | :warning:               | :negative_squared_cross_mark: |
-------------|--------------------|------------|-------------------------|-------------------------------|
-no progress | done               | impeded    | lack mandate/funds/time | volunteer needed              |
+Tasks:
 
-
-
-+----------------------------------------------------+----------------------------------------------------+
-| Extend the Param class in 2.4.x and trunk          |                                                    |
-+----------------------------------------------------+----------------------------------------------------+
-| Update all supported DataStore implementations     |                                                    |
-| that use passwords to create their Parameter       |                                                    |
-| object with isPassword() == true                   |                                                    |
-+----------------------------------------------------+----------------------------------------------------+
+* [x] Extend the Param class in 2.4.x and trunk
+* [x] Update all supported DataStore implementations that use passwords to create their Parameter object with isPassword() == true
 
 
 
