@@ -2,6 +2,7 @@
 In a library as old as GeoTools we have managed to accumulate some technical debt over time; this is
 often work that was undone or incomplete.
 
+-   [Unchecked cleanup notes]
 -   [Replace JAI](Replace-JAI)
 -   [Date Time handling](Date-Time-handling)
 -   [Document Rendering](Document-Rendering)
