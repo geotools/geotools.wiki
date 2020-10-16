@@ -8,3 +8,14 @@ gt-main
 * There is a WKTReader able to read ISO geometries, that has a bunch of unchecked casts I cannot solve in the "multi" geometry parsing. I have a feeling the API behind ISO geometries is badly designed... For the moment I've just suppressed the warnings, also considering the class is probably not in active use.
 * An issue about ``DataAccessFactory``/``DataStoreFactorySpi`` asking parameter values to be Serializable is being discussed on the list.
 * ``DiffFeatureReader`` is designed to work against generic ``Feature``, but ``Diff``, used by the reader, is coded specifically against SimpleFeature. Looks like a broken design case. In fact, only simple feature stores can do transactions, so probably the easiest approach is to accept reality and make ``DiffFeatureReader`` also work against ``SimpleFeature``. Generifying ``Diff`` is another possibility, made less simple than it seems by ``Diff.NULL``, a null object constant, that cannot be generic itself. For the time being, suppressed warnings in ``DiffFeatureReader``.
+
+
+mb-style
+--------
+
+The use of json simple library ends up with JSONArray (extends ArrayList) and JSONObject (extends HashMap) without the use of generics:
+```
+@SupressWarning("unchecked")
+ArrayList<Object> array = (ArrayList<Object>) jsonArray;
+array.put(1L);
+```
