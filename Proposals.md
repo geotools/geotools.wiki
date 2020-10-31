@@ -11,7 +11,9 @@ Completed
 
 Proposals that have been approved and completed are listed under the release in which they first make a public appearance.
 
-## 24.x
+## 25.x
+
+- [Switch DataAccess/DataStore parameters map values from String to generic object(https://github.com/geotools/geotools/wiki/Switch-DataAccess-DataStore-parameters-map-values-from-String-to-generic-object)
 
 
 ## 23.x
