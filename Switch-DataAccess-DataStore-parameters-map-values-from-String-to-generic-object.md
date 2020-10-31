@@ -1,4 +1,4 @@
-* Contact: [Andrea Aime](https://github.com/aaime
+* Contact: [Andrea Aime](https://github.com/aaime)
 * Tracker: <https://osgeo-org.atlassian.net/browse/GEOT-6728>
 * TLDR: Adapt store creation interfaces to actual usage
 * Branch: <https://github.com/aaime/geotools/tree/store_parameter_map>
@@ -22,6 +22,7 @@ This proposal switches the relevant factory API bits to use ``Map<String, ?>`` i
 Using ``?`` instead of ``Object`` allows to preserve most client code un-modified, as any type of actual parameter can be used
 for the second generic, while forcing a ``Map<String, Object>`` would have broken existing clients building and providing a
 ``Map<String, Serializable>``. 
+As proof of that, the existing documentation, using ``DataStoreFinder`` with a variety of Map implementatations and generics (String to Serializable, String to String, String to Object), did not need to be modified to build under the updated API.
 
 Regardless of this, the API switch is going to break ``DataAcessFactory`` and ``DataStoreFactory`` implementations using the
 previous generics.
