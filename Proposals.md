@@ -13,7 +13,7 @@ Proposals that have been approved and completed are listed under the release in 
 
 ## 25.x
 
-- [Switch DataAccess/DataStore parameters map values from String to generic object(https://github.com/geotools/geotools/wiki/Switch-DataAccess-DataStore-parameters-map-values-from-String-to-generic-object)
+- [Switch DataAccess/DataStore parameters map values from String to generic object](https://github.com/geotools/geotools/wiki/Switch-DataAccess-DataStore-parameters-map-values-from-String-to-generic-object)
 
 
 ## 23.x
