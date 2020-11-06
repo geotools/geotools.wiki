@@ -48,7 +48,7 @@ Voting:
 * Ian Turton: +1
 * Jody Garnett: +1
 * Nuno Oliveira:
-* Simone Giannecchini:
+* Simone Giannecchini: +1
 * Torben Barsballe:
 
 # Tasks
