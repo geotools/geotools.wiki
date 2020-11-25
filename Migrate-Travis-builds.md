@@ -14,7 +14,7 @@ What do we need to migrate:
   
   Linux environment available in github actions so this can be migrated 
 
-* [ ] sqlserver build
+* [ ] sqlserver build: https://github.com/geotools/geotools/pull/3238
 * [ ] oracle build
 * [x] MySQL 5 and 8: https://github.com/geotools/geotools/pull/3237
 
