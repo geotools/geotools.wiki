@@ -9,33 +9,28 @@ What do we need to migrate:
 * [ ] GeoServer → java 8, java 11, and QA builds
    
    Linux environment available in github actions so this can be migrated
-
 * [ ] GeoTools → java 8, java 11, and QA builds
-  
-  Linux environment available in github actions so this can be migrated 
 
+  Linux environment available in github actions so this can be migrated: https://github.com/geotools/geotools/pull/3236
 * [x] MS SQL Server build: https://github.com/geotools/geotools/pull/3238
 * [ ] Oracle build: https://github.com/geotools/geotools/pull/3239
 * [x] MySQL 5 and 8 builds: https://github.com/geotools/geotools/pull/3237
 * [ ] GeoServer documentation build
 
   requires sphinx, so “not simple”
-
 * [ ] GeoTools documentation build
   
   Current build likely useless, as sphinx not installed
-
 * [ ] GeoServer package build
 
   Should be “simple” to migrate as linux environment available
 
 ## Options
 
-
 * Pay Travis: We have budget, we could look at value for paying
 * github Actions:
   
-  Not useful for all database services, as an example postgis tests run against well-known service “postgis service”,is there an equivalent for Oracle, sqlserver and mysql 5/8?
+  Not useful for all database services, as an example postgis tests run against well-known service “postgis service”,~~is there an equivalent for Oracle, sqlserver and mysql 5/8?~~
 
   Also worried about using only one tool, and everyone is switching to them.
   
