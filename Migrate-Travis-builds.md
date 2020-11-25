@@ -14,10 +14,9 @@ What do we need to migrate:
   
   Linux environment available in github actions so this can be migrated 
 
-* [ ] sqlserver build: https://github.com/geotools/geotools/pull/3238
-* [ ] oracle build
-* [x] MySQL 5 and 8: https://github.com/geotools/geotools/pull/3237
-
+* [x] MS SQL Server build: https://github.com/geotools/geotools/pull/3238
+* [ ] Oracle build: https://github.com/geotools/geotools/pull/3239
+* [x] MySQL 5 and 8 builds: https://github.com/geotools/geotools/pull/3237
 * [ ] GeoServer documentation build
 
   requires sphinx, so “not simple”
@@ -28,7 +27,7 @@ What do we need to migrate:
 
 * [ ] GeoServer package build
 
-  Should be “simple” to migrate as linux environment availale
+  Should be “simple” to migrate as linux environment available
 
 ## Options
 
