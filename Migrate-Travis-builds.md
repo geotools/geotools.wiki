@@ -16,8 +16,7 @@ What do we need to migrate:
 
 * [ ] sqlserver build
 * [ ] oracle build
-* [ ] mysql 5
-* [ ] mysql 8
+* [x] MySQL 5 and 8: https://github.com/geotools/geotools/pull/3237
 
 * [ ] GeoServer documentation build
 
