@@ -6,9 +6,9 @@ We need volunteers to migrate travis builds, this can be done with a pull-reques
 
 What do we need to migrate:
 
-* [ ] GeoServer → java 8, java 11, and QA builds
+* [ ] GeoServer → java 8, java 11, and QA builds 
    
-   Linux environment available in github actions so this can be migrated
+   Linux environment available in github actions so this can be migrated: https://github.com/geoserver/geoserver/pull/4581
 * [ ] GeoTools → java 8, java 11, and QA builds
 
   Linux environment available in github actions so this can be migrated: https://github.com/geotools/geotools/pull/3236
@@ -23,13 +23,14 @@ What do we need to migrate:
   * Travis does not run MySQL online tests for 23.x
 * [ ] GeoServer documentation build
 
-  requires sphinx, so “not simple”
+  requires sphinx, so “not simple” https://github.com/geoserver/geoserver/pull/4581
 * [ ] GeoTools documentation build
   
   Current build likely useless, as sphinx not installed
 * [ ] GeoServer package build
 
-  Should be “simple” to migrate as linux environment available
+  Should be “simple” to migrate as linux environment available https://github.com/geoserver/geoserver/pull/4581
+
 * [X] GeoWebCache builds
 
 ## Options
