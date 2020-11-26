@@ -12,9 +12,15 @@ What do we need to migrate:
 * [ ] GeoTools → java 8, java 11, and QA builds
 
   Linux environment available in github actions so this can be migrated: https://github.com/geotools/geotools/pull/3236
-* [x] MS SQL Server build: https://github.com/geotools/geotools/pull/3238
-* [x] Oracle build: https://github.com/geotools/geotools/pull/3239
-* [x] MySQL 5 and 8 builds: https://github.com/geotools/geotools/pull/3237
+* [x] MS SQL Server `master` build: https://github.com/geotools/geotools/pull/3238
+  * [ ] backport to 24.x
+  * [ ] backport to 23.x
+* [x] Oracle `master` build: https://github.com/geotools/geotools/pull/3239
+  * [ ] backport to 24.x
+  * Travis doen not run Oracle online tests for 23.x
+* [x] MySQL 5 and 8 `master` builds: https://github.com/geotools/geotools/pull/3237
+  * [ ] backport to 24.x
+  * Travis doen not run MySQL online tests for 23.x
 * [ ] GeoServer documentation build
 
   requires sphinx, so “not simple”
