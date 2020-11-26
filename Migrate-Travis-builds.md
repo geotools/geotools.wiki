@@ -14,7 +14,7 @@ What do we need to migrate:
   Linux environment available in github actions so this can be migrated: https://github.com/geotools/geotools/pull/3236
 * [x] MS SQL Server `master` build: https://github.com/geotools/geotools/pull/3238
   * [ ] backport to 24.x
-  * [ ] backport to 23.x
+  * [ ] backport to 23.x: https://github.com/geotools/geotools/pull/3241
 * [x] Oracle `master` build: https://github.com/geotools/geotools/pull/3239
   * [ ] backport to 24.x
   * Travis doen not run Oracle online tests for 23.x
