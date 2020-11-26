@@ -30,6 +30,7 @@ What do we need to migrate:
 * [ ] GeoServer package build
 
   Should be “simple” to migrate as linux environment available
+* [X] GeoWebCache builds
 
 ## Options
 
