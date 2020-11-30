@@ -9,22 +9,24 @@ What do we need to migrate:
 * [ ] GeoServer → java 8, java 11, and QA builds 
    
    Linux environment available in github actions so this can be migrated: https://github.com/geoserver/geoserver/pull/4581
-* [ ] GeoTools → java 8, java 11, and QA builds
+* [x] GeoTools → java 8, java 11, and QA builds
 
   Linux environment available in github actions so this can be migrated: https://github.com/geotools/geotools/pull/3236
+  * [x] backport to 24.x: https://github.com/geotools/geotools/pull/3242
+  * [x] backport to 23.x: https://github.com/geotools/geotools/pull/3241
 * [x] MS SQL Server `master` build: https://github.com/geotools/geotools/pull/3238
-  * [ ] backport to 24.x: https://github.com/geotools/geotools/pull/3242
-  * [ ] backport to 23.x: https://github.com/geotools/geotools/pull/3241
+  * [x] backport to 24.x: https://github.com/geotools/geotools/pull/3242
+  * [x] backport to 23.x: https://github.com/geotools/geotools/pull/3241
 * [x] Oracle `master` build: https://github.com/geotools/geotools/pull/3239
-  * [ ] backport to 24.x: https://github.com/geotools/geotools/pull/3242
+  * [x] backport to 24.x: https://github.com/geotools/geotools/pull/3242
   * Travis does not run Oracle online tests for 23.x
 * [x] MySQL 5 and 8 `master` builds: https://github.com/geotools/geotools/pull/3237
-  * [ ] backport to 24.x: https://github.com/geotools/geotools/pull/3242
+  * [x] backport to 24.x: https://github.com/geotools/geotools/pull/3242
   * Travis does not run MySQL online tests for 23.x
 * [ ] GeoServer documentation build
 
   requires sphinx, so “not simple” https://github.com/geoserver/geoserver/pull/4581
-* [ ] GeoTools documentation build
+* [x] GeoTools documentation build
   
   Current build likely useless, as sphinx not installed
 * [ ] GeoServer package build
