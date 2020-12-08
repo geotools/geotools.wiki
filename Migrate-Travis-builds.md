@@ -23,7 +23,7 @@ What do we need to migrate:
 * [x] MySQL 5 and 8 `master` builds: https://github.com/geotools/geotools/pull/3237
   * [x] backport to 24.x: https://github.com/geotools/geotools/pull/3242
   * Travis does not run MySQL online tests for 23.x
-* [ ] GeoServer documentation build
+* [x] GeoServer documentation build
 
   requires sphinx, so “not simple” https://github.com/geoserver/geoserver/pull/4581
 * [x] GeoTools documentation build
