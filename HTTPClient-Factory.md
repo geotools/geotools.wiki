@@ -9,16 +9,19 @@ We have some duplication between modules implementing their own HTTPClient inter
 
 This proposal combines these http client interfaces into a single api, and uses the factory pattern rather than a constructor parameter.
 
-* 
 * TestHttpResponse
 
 ```Java
-
+HTTPClient client = CommonFactoryFinder.getHttpClientFactory().getClient();
 ```
 
 References:
 
 * [geotools-devel email discussion](http://osgeo-org.1560.x6.nabble.com/Replacing-Vecmath-td5185578.html)
+
+# Assigned to Release
+
+GeoTools 25 series.
 
 # Status
 
@@ -41,11 +44,11 @@ Voting:
 
 # Tasks
 
-1. Setup gt-http module with HTTPClient interface
+1. Setup gt-http module with HTTPClient interface, with gt-http-commons plugin.
 2. Migrate gt-wfs
 3. Migrate gt-wms
 4. Migrate gt-tile
-6. Documentation changes
+5. Documentation changes
    * API change make a note [upgrading page](http://docs.geotools.org/latest/userguide/welcome/upgrade.html).
    * Update the user guide with gt-http page and code example
 
@@ -55,10 +58,22 @@ WMS Extension (interface is method compatible so just change import):
 
 ````Java
 import org.geotools.ows.wms.MultithreadedHttpClient;
+
+capabilities.getRequest().getGetCapabilities().getGet(), new SimpleHttpClient(), capabilities);
 ````
 
 After:
 
+```xml
+  <dependency>
+    <groupId>org.geotools</groupId>
+    <artifactId>gt-http</artifactId>
+    <version>${project.version}</version>
+  </dependency>
+```
+
 ````Java
 import org.geotools.http.MultithreadedHttpClient;
+
+capabilities.getRequest().getGetCapabilities().getGet(), CommonFactoryFinder.getHttpClientFactory().getClient(), capabilities);
 ````
