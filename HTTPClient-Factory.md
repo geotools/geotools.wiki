@@ -31,6 +31,7 @@ References:
 
 * [HTTPClient](https://github.com/geotools/geotools/blob/24.x/modules/library/main/src/main/java/org/geotools/data/ows/HTTPClient.java) (24.x branch)
 * [Apache HTTP Components](https://hc.apache.org/httpcomponents-client-ga/)
+* https://github.com/geotools/geotools/pull/3256
 
 # Assigned to Release
 
