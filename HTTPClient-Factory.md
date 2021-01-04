@@ -9,15 +9,28 @@ We have some duplication between modules implementing their own HTTPClient inter
 
 This proposal combines these http client interfaces into a single api, and uses the factory pattern rather than a constructor parameter.
 
-* TestHttpResponse
-
 ```Java
-HTTPClient client = CommonFactoryFinder.getHttpClientFactory().getClient();
+
+HTTPClient http = CommonFactoryFinder.getHttpClientFactory().getClient();
+http.setUser("test");
+http.setPassword("1234");
+http.setConnectionTimeout(15); // seconds
+http.setReadTimeout(15); // seconds
+http.setTryGzip(false);
+
+URL url = new URL("http://localhost:8080/geoserver/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetCapabilities");
+HTTPResponse response = http.get( url );
+try (InputStream = response.getResponseStream() ){
+  parsed = DocumentFactory.getInstance( inputStream );
+} finally {
+  response.dispose();
+}
 ```
 
 References:
 
-* [geotools-devel email discussion](http://osgeo-org.1560.x6.nabble.com/Replacing-Vecmath-td5185578.html)
+* [HTTPClient](https://github.com/geotools/geotools/blob/24.x/modules/library/main/src/main/java/org/geotools/data/ows/HTTPClient.java) (24.x branch)
+* [Apache HTTP Components](https://hc.apache.org/httpcomponents-client-ga/)
 
 # Assigned to Release
 
@@ -45,10 +58,14 @@ Voting:
 # Tasks
 
 1. Setup gt-http module with HTTPClient interface, with gt-http-commons plugin.
-2. Migrate gt-wfs
-3. Migrate gt-wms
-4. Migrate gt-tile
-5. Documentation changes
+2. Migrate geotools to new interface:
+   * gt-wfs
+   * gt-wms
+   * gt-mongodb
+   * gt-tile
+   * gt-wps
+3. Deprecate previous HTTPClient interfaces providing one release cycle for geotools users to migrate their code
+4. Documentation changes
    * API change make a note [upgrading page](http://docs.geotools.org/latest/userguide/welcome/upgrade.html).
    * Update the user guide with gt-http page and code example
 
