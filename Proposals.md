@@ -4,7 +4,7 @@ The following are proposals considered by the GeoTools community, following our 
 
 Recently modified proposals are first:
 
-* [Streaming renderer symbolizers pre-processor extensions handling](https://github.com/geotools/geotools/wiki/RenderListener-Extension)
+* [HTTPClient Factory](HTTPClient-Factory)
 
 Completed
 =========
