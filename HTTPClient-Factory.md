@@ -71,7 +71,7 @@ Voting:
 
 # API Change
 
-WMS Extension (interface is method compatible so just change import):
+Before:
 
 ````Java
 import org.geotools.ows.wms.MultithreadedHttpClient;
