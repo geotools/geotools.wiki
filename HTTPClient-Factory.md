@@ -1,5 +1,5 @@
 * Contact: [Roar Brænden](https://github.com/roarbra)
-* Tracker: <https://osgeo-org.atlassian.net/browse/GEOT-1234>
+* Tracker: [GEOT-6755](https://osgeo-org.atlassian.net/browse/GEOT-6755)
 * TLDR: Use factory to create HTTPClient instance for url access
 * Branch: https://github.com/roarbra/geotools/tree/http-creation
 
