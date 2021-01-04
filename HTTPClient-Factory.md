@@ -77,7 +77,7 @@ Before:
 ````Java
 import org.geotools.ows.wms.MultithreadedHttpClient;
 
-capabilities.getRequest().getGetCapabilities().getGet(), new SimpleHttpClient(), capabilities);
+capabilities.getRequest().getGetCapabilities().getGet(), new MultithreadedHttpClient(), capabilities);
 ````
 
 After:
@@ -85,13 +85,23 @@ After:
 ```xml
   <dependency>
     <groupId>org.geotools</groupId>
-    <artifactId>gt-http</artifactId>
+    <artifactId>gt-http-commons</artifactId>
     <version>${project.version}</version>
   </dependency>
 ```
 
 ````Java
 import org.geotools.http.MultithreadedHttpClient;
+
+capabilities.getRequest().getGetCapabilities().getGet(), CommonFactoryFinder.getHttpClientFactory()
+                                                                       .getClient(new Hints(Hints.HTTP_CLIENT, MultithreadedHttpClient.class))
+                                                       , capabilities);
+````
+
+Or:
+
+````Java
+System.setProperty("org.geotools.http.client", "org.geotools.http.MultithreadedHttpClient");
 
 capabilities.getRequest().getGetCapabilities().getGet(), CommonFactoryFinder.getHttpClientFactory().getClient(), capabilities);
 ````
