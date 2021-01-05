@@ -54,7 +54,7 @@ Voting:
 * Jody Garnett: +1
 * Nuno Oliveira:
 * Simone Giannecchini:
-* Torben Barsballe:
+* Torben Barsballe: +1
 
 # Tasks
 
