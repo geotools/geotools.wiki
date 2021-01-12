@@ -11,7 +11,7 @@ This proposal combines these http client interfaces into a single api, and uses 
 
 ```Java
 
-HTTPClient http = CommonFactoryFinder.getHttpClientFactory().getClient();
+HTTPClient http = HTTPFactoryFinder.getHttpClientFactory().getClient();
 http.setUser("test");
 http.setPassword("1234");
 http.setConnectionTimeout(15); // seconds
@@ -60,12 +60,13 @@ Voting:
 
 1. Setup gt-http module with HTTPClient interface, with gt-http-commons plugin.
 2. Migrate geotools to new interface:
-   * gt-wfs
+   * gt-wfs-ng
    * gt-wms
+   * gt-wmts
    * gt-mongodb
-   * gt-tile
+   * gt-tile-client
    * gt-wps
-3. Deprecate previous HTTPClient interfaces providing one release cycle for geotools users to migrate their code
+3. Deprecate previous HTTPClient and HTTPResponse interfaces providing one release cycle for geotools users to migrate their code
 4. Documentation changes
    * API change make a note [upgrading page](http://docs.geotools.org/latest/userguide/welcome/upgrade.html).
    * Update the user guide with gt-http page and code example
@@ -93,7 +94,7 @@ After:
 ````Java
 import org.geotools.http.MultithreadedHttpClient;
 
-capabilities.getRequest().getGetCapabilities().getGet(), CommonFactoryFinder.getHttpClientFactory()
+capabilities.getRequest().getGetCapabilities().getGet(), HTTPFactoryFinder.getHttpClientFactory()
                                                                        .getClient(new Hints(Hints.HTTP_CLIENT, MultithreadedHttpClient.class))
                                                        , capabilities);
 ````
