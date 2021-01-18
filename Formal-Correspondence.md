@@ -14,6 +14,7 @@ Annual reports as a project in the Open Source Geospatial Foundation:
 
 Budget requests:
 
+- [[GeoTools Budget Request 2021]]
 - [[GeoTools Budget Request 2020]]
 - GeoTools Budget Request 2019 - default $2000 operational budget via email
 - [GeoTools Budget Request 2018](GeoTools-Budget-Request-2018)
