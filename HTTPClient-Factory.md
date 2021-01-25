@@ -11,7 +11,7 @@ This proposal combines these http client interfaces into a single api, and uses 
 
 ```Java
 
-HTTPClient http = HTTPFactoryFinder.getClient();
+HTTPClient http = HTTPClientFinder.getClient();
 http.setUser("test");
 http.setPassword("1234");
 http.setConnectionTimeout(15); // seconds
@@ -92,9 +92,9 @@ After:
 ```
 
 ````Java
-import org.geotools.http.MultithreadedHttpClient;
+import org.geotools.http.HTTPConnectionPooling;
 
-capabilities.getRequest().getGetCapabilities().getGet(), HTTPFactoryFinder.getClient(new Hints(Hints.HTTP_CLIENT, MultithreadedHttpClient.class))
+capabilities.getRequest().getGetCapabilities().getGet(), HTTPClientFinder.getClient(HTTPConnectionPooling.class)
                                                        , capabilities);
 ````
 
@@ -103,5 +103,5 @@ Or:
 ````Java
 System.setProperty("org.geotools.http.client", "org.geotools.http.MultithreadedHttpClient");
 
-capabilities.getRequest().getGetCapabilities().getGet(), HTTPFactoryFinder.getClient(), capabilities);
+capabilities.getRequest().getGetCapabilities().getGet(), HTTPClientFinder.getClient(), capabilities);
 ````
