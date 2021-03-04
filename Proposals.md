@@ -2,9 +2,6 @@ Change proposals are added to this page. To create a new proposal see [[Home]] f
 
 The following are proposals considered by the GeoTools community, following our [change proposal procedure](http://docs.geotools.org/latest/developer/procedures/proposal.html). The pages are the proposal in their final form, if you wish to explore the discussion associated with each proposal please review the Jira issue and email links provided with each one.
 
-Recently modified proposals are first:
-
-* [HTTPClient Factory](HTTPClient-Factory)
 
 Completed
 =========
@@ -13,6 +10,7 @@ Proposals that have been approved and completed are listed under the release in 
 
 ## 25.x
 
+* [HTTPClient Factory](HTTPClient-Factory)
 - [Switch DataAccess/DataStore parameters map values from String to generic object](https://github.com/geotools/geotools/wiki/Switch-DataAccess-DataStore-parameters-map-values-from-String-to-generic-object)
 
 
