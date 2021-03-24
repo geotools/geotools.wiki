@@ -42,6 +42,8 @@ The usage in SLD 1.0 and 1.1 will be similar to symbolizers and rules, e.g.:
   </Rule>
 ```
 
+Support will be added in both SLD 1.0 and SLD 1.1 parsers, as well as in the SLD 1.0 encoder (SLD 1.1 encoding support is missing in GeoTools, binding classes are not symmetric).
+
 # Assigned to Release
 
 Assigned to GeoTools 26.
