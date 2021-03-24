@@ -24,18 +24,27 @@ public interface Rule {
 }
 ```
 
-References:
+The usage in SLD 1.0 and 1.1 will be similar to symbolizers and rules, e.g.:
 
-* OGC documents
-* design docs
-* [geotools-devel email discussion](http://osgeo-org.1560.x6.nabble.com/Replacing-Vecmath-td5185578.html)
-* [GeoTools change proposal](http://docs.geotools.org/latest/developer/procedures/proposal.html)
+```xml
+  <Rule>
+    <Name>Test rule</Name>
+    <PolygonSymbolizer>
+      <Fill>
+        <CssParameter name="fill">#A66A13</CssParameter>
+      </Fill>
+      <Stroke>
+        <CssParameter name="stroke">#464646</CssParameter>
+        <CssParameter name="stroke-width">0.6</CssParameter>
+      </Stroke>
+    </PolygonSymbolizer>
+    <VendorOption name="myVendorOption">theValue</VendorOption>
+  </Rule>
+```
 
 # Assigned to Release
 
-_The version of GeoTools that will include this change._
-
-GeoTools 25.
+Assigned to GeoTools 26.
 Since it's a simple addition to the API, and alternative implementations of Rule (besides RuleImpl) are not known, we might ask for a backport.
 
 # Status
