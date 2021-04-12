@@ -1,4 +1,4 @@
-* Contact: [Andrea Aime](https://github.com/aaime
+* Contact: [Andrea Aime](https://github.com/aaime)
 * Tracker: <https://osgeo-org.atlassian.net/browse/GEOT-6851>
 * TLDR: Vendor options/options map for rules
 
