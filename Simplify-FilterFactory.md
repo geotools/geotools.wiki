@@ -1,4 +1,4 @@
-* Contact: [jodygarnett](https://github.com/jodygarnett
+* Contact: [jodygarnett](https://github.com/jodygarnett)
 * Tracker: https://osgeo-org.atlassian.net/browse/GEOT-3056
 * TLDR: Combine FilterFactory and FilterFactory2
 * Branch: pending
