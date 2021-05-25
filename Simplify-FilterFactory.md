@@ -16,10 +16,10 @@ Formally this is the difference between:
 
 References:
 
-* [[Support-for-three-dimensional-envelopes-and-bounding-box-filters]]
+* [[Support for three dimensional envelopes and bounding box filters]]
 * [[Support Multi-Valued Attributes in Filter Comparison Operators]]
-* [[Temporal-Filters]] - proposal extending FilterFactory rather than introducing FilterFactory3
-* [[FilterFactory-cleanup]] - Pull up methods from FilterFactory2
+* [[Temporal Filters]] - proposal extending FilterFactory rather than introducing FilterFactory3
+* [[FilterFactory cleanup]] - Pull up methods from FilterFactory2
 
 # Status
 
@@ -42,29 +42,53 @@ Voting:
 
 # Tasks
 
-_This section is used to make sure your proposal is complete (did you remember documentation?) and has enough paid or volunteer time lined up to be a success. Use initials to indicate volunteer, or :warning: where volunteer is neededs. Proposals that lack resources to be successful are unlikely to be approved._
+1. Moves all methods into FilterFactory
 
-1. Update implementation
-2. Verify with test case
-3. Remove deprecated code
-4. Documentation changes
-   * API change make a note [upgrading page](http://docs.geotools.org/latest/userguide/welcome/upgrade.html).
-   * Update the user guide with code example
+2. Pull up methods into FilterFactory; update javadocs to indicate what is strict OGC (for anyone who cares).
+
+3. Allow methods that expected a literal ISO Geometry to accept a JTS geometry.
+
+   * Change methods using an ISO Geometry to take a Object instead
+
+4. Add default methods to FilterFactory to reduce the amount of coding required by implementations.
 
 # API Change
 
 Before:
 
-    import org.geotools.filter.Filter;
-    public void exampleMethod( DataStore store, Filter filter){
-        FeatureCollection collection = store.getFeatures( filter )
-         ...   
-    }
+```java
+public interface FilterFactory {
+    ...
+    /** Checks if the feature's geometry touches, but does not overlap with the geometry held by this object. */
+    Touches touches(String propertyName, Geometry geometry);
+    ...
+}
+public interface FilterFactory2 extends FilterFactory {
+    /** Checks if the feature's geometry touches, but does not overlap with the geometry held by this object. */
+    Touches     touches(Expression propertyName1, Expression geometry2);
+}
+```
 
 After:
 
-    import org.opengis.filter.Filter;
-    public void exampleMethod( Source source, Filter filter){
-        Collection collection = source.content( filter )
-        ...   
+```java
+public interface FilterFactory {
+    ...
+    /**
+     * Checks if the feature's geometry touches, but does not overlap with the geometry held by this object.
+     *
+     * Defined as a propertyName and literal geometry comparison following OGC Filter and CQL specifications.
+     */
+    Touches touches(String propertyName, Object geometry) {
+        return touches( property(propertyName), literal(geometry) );
     }
+    /**
+     * Checks if the feature's geometry touches, but does not overlap with a second geometry.
+     */
+    Touches touches(Expression geometry1, Expression geometry2);
+    ...
+}
+public interface FilterFactory2 extends FilterFactory {
+    // empty
+}
+```
