@@ -2,7 +2,6 @@
 In a library as old as GeoTools we have managed to accumulate some technical debt over time; this is
 often work that was undone or incomplete.
 
--   [Migrate Travis Builds](migrate-travis-builds)
 -   [Replace JAI](Replace-JAI)
 -   [Date Time handling](Date-Time-handling)
 -   [Document Rendering](Document-Rendering)
@@ -20,6 +19,7 @@ on a branch with little feedback). So be kind and concentrate on the fixing.
 
 ## Resolved
 
+-   [Migrate Travis Builds](migrate-travis-builds)
 -   [Unchecked cleanup notes](Unchecked-cleanup-notes)
 -   [Replace Vecmath](Replace-Vecmath) - [14.x](14.x)
 
