@@ -49,22 +49,25 @@ Voting:
 
 # Tasks
 
-## GeoTools Rendering extension point.
+## GeoTools Rendering Hints processor.
 
-Create a Geotools extension point to process, order and filter MarkFactory extension [in the code line where the Mark Factories are loaded](https://github.com/geotools/geotools/blob/2c0f22f0a5a13885aa1d85faa6f715ea87f3c90e/modules/library/render/src/main/java/org/geotools/renderer/style/SLDStyleFactory.java#L1362).
+Make Geotools rendering for Mark factories search for an optional MarkFactoryProcessorProvider instance and use it to pre-process MarkFactory iterator obtained from the ```DynamicSymbolFactoryFinder.getMarkFactories()``` method [in the code line where the Mark Factories are loaded](https://github.com/geotools/geotools/blob/2c0f22f0a5a13885aa1d85faa6f715ea87f3c90e/modules/library/render/src/main/java/org/geotools/renderer/style/SLDStyleFactory.java#L1362).
 
-The extension point on Geotools side will use the Java Service Provider Interface and will load registered implementation of the ```MarkFactoriesProcessor``` interface and execute them in the ```priority()``` order.
-
-The MarkFactoriesProcessor interface will be coded in this example:
+The MarkFactoryProcessorProvider interface will be coded in this example:
 ```java
-public interface MarkFactoriesProcessor {
+public interface MarkFactoryProcessorProvider {
 
-    Iterator<MarkFactory> processFactories(Iterator<MarkFactory> factories);
+    public static final Hints.Key MARK_FACTORY_PROCESSOR_PROVIDER_KEY =
+            new Hints.Key(MarkFactoryProcessorProvider.class);
 
-    int priority();
-
-}
-```
+    /**
+     * Return the {@link MarkFactoryProcessor} corresponding to the provided feature.
+     *
+     * @param feature the feature to process or null if not needed.
+     * @return the {@link MarkFactoryProcessor} instance.
+     */
+    MarkFactoryProcessor get(Feature feature);
+}```
 
 ## Application side usage
-Applications will be able to implement and register this new extension interface to pre-process ordering and filtering the Mark Factories to allow better rendering performance.
+Applications will be able to implement and pass this new interface instances on the rendering hints to pre-process ordering and filtering the Mark Factories to allow better rendering performance.
