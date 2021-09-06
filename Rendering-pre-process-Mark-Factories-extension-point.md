@@ -67,7 +67,8 @@ public interface MarkFactoryProcessorProvider {
      * @return the {@link MarkFactoryProcessor} instance.
      */
     MarkFactoryProcessor get(Feature feature);
-}```
+}
+```
 
 ## Application side usage
 Applications will be able to implement and pass this new interface instances on the rendering hints to pre-process ordering and filtering the Mark Factories to allow better rendering performance.
