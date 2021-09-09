@@ -136,14 +136,16 @@ Voting:
 
 * Andrea Aime:
 * Ian Turton:
-* Jody Garnett:
+* Jody Garnett: +1 Alternate
 * Nuno Oliveira:
 * Simone Giannecchini:
 * Torben Barsballe:
 
 # Tasks
 
+Proposal tasks:
+
 #. Implement *MarkFactoryProcessorProvider* and *MarkFactoryProcessor* interfaces, including Hints.
-#. Test case to ensure Hint is respected by SLDFactory2
-#. Provide a default implementation that sorts the slower factories (such as *SVGMarkFactory* to the end)
+#. Test case to ensure Hint is respected by *SLDStyleFactory*
+#. Optional: Provide a default implementation that sorts the slower factories (such as *SVGMarkFactory* to the end)
 
