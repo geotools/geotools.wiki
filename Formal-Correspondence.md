@@ -2,6 +2,8 @@
 
 Annual reports as a project in the Open Source Geospatial Foundation:
 
+-   Annual Report 2021 - see AGM slides
+-   Annual Report 2020 - see AGM slides
 -   Annual Report 2019 - see AGM slides
 -   Annual Report 2018 - see AGM slides
 -   [Annual Report 2017](GeoTools-Annual-Report-2017)
