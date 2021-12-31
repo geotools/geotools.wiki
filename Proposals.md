@@ -12,7 +12,7 @@ Proposals that have been approved and completed are listed under the release in 
 
 ## 25.x
 
-* [Vendor options options map for rules]
+* [[Vendor options options map for rules]]
 
 ## 25.x
 
