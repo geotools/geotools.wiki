@@ -2,6 +2,7 @@ Change proposals are added to this page. To create a new proposal see [[Home]] f
 
 The following are proposals considered by the GeoTools community, following our [change proposal procedure](http://docs.geotools.org/latest/developer/procedures/proposal.html). The pages are the proposal in their final form, if you wish to explore the discussion associated with each proposal please review the Jira issue and email links provided with each one.
 
+* [[Change tutorial and example code from public domain to CC0]]
 * [Simplify FilterFactory](Simplify-FilterFactory)
 * [Rendering pre process Mark Factories extension point](Rendering-pre-process-Mark-Factories-extension-point)
 
