@@ -1,4 +1,4 @@
-* Contact: [jodygarnett](https://github.com/jodygarnett
+* Contact: [jodygarnett](https://github.com/jodygarnett)
 * Tracker: https://osgeo-org.atlassian.net/browse/GEOT-7094
 * TLDR: Use CC0 for tutorials and sample code in documentation
 * Branch: https://github.com/jodygarnett/geotools/tree/docs_tutorial_projects
@@ -40,7 +40,7 @@ Choose one of:
 Voting:
 
 * Andrea Aime:
-* Ian Turton:
+* Ian Turton: +1
 * Jody Garnett: +1
 * Nuno Oliveira:
 * Simone Giannecchini:
