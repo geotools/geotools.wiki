@@ -1,11 +1,11 @@
 * Contact: [Fernando](https://github.com/fernandor777)
 * Tracker: <https://osgeo-org.atlassian.net/browse/GEOT-6948>
 * TLDR: Rendering mark factory ordering and filtering due to performance issues.
-* Branch: pending
 
 # Description
 
 ## Motivation
+
 We found on some deployments GeoServer WKT evaluation starts with SVG instead GeoTools core ones.
 
 ### Tomcat 8+ class loading order changed
