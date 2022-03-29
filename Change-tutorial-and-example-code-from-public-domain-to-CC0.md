@@ -51,7 +51,9 @@ Voting:
 1. Update documentation java file headers
 2. Documentation changes
    * Update developers guide
-3. Check if docs can skip QA check for LGPL headers
+3. Check if docs can skip QA check for LGPL headers? No need the header is close enough ...
+
+Result: https://github.com/geotools/geotools/pull/3823
 
 # API Change
 
