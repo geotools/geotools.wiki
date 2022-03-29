@@ -15,7 +15,7 @@ Proposals that have been approved and completed are listed under the release in 
 
 ## 26.x
 
-* [Rendering pre process Mark Factories extension point](Rendering-pre-process-Mark-Factories-extension-point)
+* [Rendering pre process Mark Factories extension point](Rendering-pre-process-Mark-Factories-Hint)
 
 ## 25.x
 
