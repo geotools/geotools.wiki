@@ -21,7 +21,6 @@ The method getResponseStream() should throw an exception in cases isOK would ret
 
 References:
 
-* [Issue that might have use of this change](https://osgeo-org.atlassian.net/browse/GEOT-7092)
 * [Issue that are suggesting something similar](https://osgeo-org.atlassian.net/browse/GEOT-7067)
 
 # Status
