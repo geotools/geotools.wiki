@@ -1,4 +1,4 @@
-* Contact: [jodygarnett](https://github.com/jodygarnett
+* Contact: [jodygarnett](https://github.com/jodygarnett)
 * Tracker: [GEOT-7254 Java 11 LTS minimum, dropping Java 8 support](https://osgeo-org.atlassian.net/browse/GEOT-7254)
 * TLDR: Java 11 LTS minimum, dropping Java 8 support (including documentation and build environment)
 * Branch: not yet
