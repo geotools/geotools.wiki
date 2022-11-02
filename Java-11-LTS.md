@@ -27,7 +27,7 @@ References:
 * [Java 8 vs Java 11](https://www.javatpoint.com/java-8-vs-java-11)
 * Java 11: Apache Tomcat 10.1.x
 * Jetty 10.x, Java 11 and later, JakartaEE 9
-* Later ... Java 17: [Spring Framework 6.0](https://spring.io/blog/2022/10/12/spring-framework-6-0-goes-rc1)), [Wicket 10.0](https://cwiki.apache.org/confluence/display/WICKET/Migration+to+Wicket+10.0))
+* Later ... Java 17: [Spring Framework 6.0](https://spring.io/blog/2022/10/12/spring-framework-6-0-goes-rc1), [Wicket 10.0](https://cwiki.apache.org/confluence/display/WICKET/Migration+to+Wicket+10.0)
 * [H2 Planned date for migration to Java 11](https://github.com/geotools/geotools/wiki/Java-11-LTS)
 * H2GIS 2.0 with H2 2.0 requires Java 11
 * [geotools-devel email discussion](https://sourceforge.net/p/geotools/mailman/geotools-devel/thread/CAOhbgAnDXsfD4LOwYXaGy3tk5pMwa244KJsVc8Wj%3D_4GGa9zTw%40mail.gmail.com/#msg37700449)
