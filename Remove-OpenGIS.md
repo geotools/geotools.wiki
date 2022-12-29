@@ -62,10 +62,34 @@ Voting:
 
 The following outlines the technical tasks required for the change; however this activity requires resources (funding and people) to proceed. 
 
-1. TBD
+IDE refactor responsible for updating library and test cases; resulting in stand-alone commit:
 
+1. Method pulldown to existing GeoTools interface.
+   
+   This is preferred to restore the original GeoTools naming convention of *Interface*, *Interface*Factory, *Interface*Impl, or Default*Interface* alongside each other in the same package.
+
+2. Interface refactor to existing GeoTools package.
+   
+   If there is not an existing GeoTools interface, refactor org.opengis interface to operate alongside it's implementation.  
+
+3. Interface refactor to org.geotools.api package.
+   
+   This can be used if there is not a good existing geotools package, or if we need to define concepts in the same module to avoid split-package across module boundaries.
+
+4. Ant script to update client projects (concurrent with steps 1-3 above).
+   
+   Test against geotools doc examples, geowebcache, and geoserver.
+   
 # API Change
 
+## Method pulldown to existing GeoTools interface
+
+Where an existing GeoTools interface extends an org.opengis interface the methods can be pulled back down into GeoTools. Client code can then use the GeoTools interface directly (if they were not already doing so).
+
+The key differences observed:
+- GeoTools interfaces are often read-write (with set methods), where org.opengis interfaces are read-only. This is a change of meaning that we may wish to preserve (having immutable interfaces can be nice to avoid making copies when sharing a data structure between threads).
+
+ 
 Before:
 
 ````Java
@@ -79,9 +103,102 @@ public void exampleMethod( DataStore store, Filter filter){
 After:
 
 ````Java
-import org.geotools.StyleFactory;
+import org.geotools.styling.StyleFactory;
 
 public void exampleMethod( DataStore store, Filter filter){
     StyleFactory sf = CommonFactoryFinder.getStyleFactory();
 }
 ````
+
+Upgrade:
+
+```xml
+    <replace dir="${update}">
+      <include name="**/*.java"/> <!-- source-code -->
+      <include name="**/*.rst"/> <!-- documentation -->
+      <include name="**/*.txt"/> <!-- documentation -->
+      <include name="**/*.md"/> <!-- documentation -->
+      <include name="**/*.html"/> <!-- package.html -->
+      <replacefilter token="org.opengis.style.StyleFactory" value="org.geotools.styling.StyleFactory"/>
+    </replace>
+```
+
+## Interface refactor to existing GeoTools package
+
+For **org.opengis** interfaces with no GeoTools equivalent - remove or refactor to existing **org.geotools** package along side their implementation. Care should be taken to preserve GeoTools naming conventions.
+
+In the example of SortBy the **org.opengis.filter.sort.SortBy** interface is refactored to **org.geotools.filter.SortBy** to be used alongside the existing **org.geotools.filter.SortByImpl** class.
+
+BEFORE:
+```java
+package org.opengis.filter.sort;
+
+public interface SortBy {
+  PropertyName getPropertyName();
+  SortOrder getSortOrder();
+}
+```
+
+AFTER:
+```java
+package org.geotools.filter;
+
+public interface SortBy {
+  PropertyName getPropertyName();
+  SortOrder getSortOrder();
+}
+```
+
+Upgrade:
+```xml
+    <replacefilter token="org.opengis.filter.sort.SortBy" value="org.geotools.filter.SortBy"/>
+```
+
+## Interface refactor to org.geotools.api package
+
+For **org.opengis** interfaces with no GeoTools equivalent and no suitable GeoTools package - either remove or refactor to **org.opengis.api**.
+
+BEFORE:
+
+```java
+package org.opengis.annotation;
+
+...
+
+@Documented
+@Target(METHOD)
+@Retention(SOURCE)
+public @interface Association {
+    /**
+     * Association name.
+     *
+     * @return The association name.
+     */
+    String value();
+}
+```
+
+AFTER:
+
+```java
+package org.geotools.api.annotation;
+
+...
+
+@Documented
+@Target(METHOD)
+@Retention(SOURCE)
+public @interface Association {
+    /**
+     * Association name.
+     *
+     * @return The association name.
+     */
+    String value();
+}
+```
+
+Upgrade:
+```xml
+    <replacefilter token="org.geotools.api.annotation.Association" value="org.geotools.api.annotation.Association"/>
+```
