@@ -87,8 +87,11 @@ IDE refactor responsible for updating library and test cases; resulting in stand
 Where an existing GeoTools interface extends an org.opengis interface the methods can be pulled back down into GeoTools. Client code can then use the GeoTools interface directly (if they were not already doing so).
 
 The key differences observed:
-- GeoTools interfaces are often read-write (with set methods), where org.opengis interfaces are read-only. This is a change of meaning that we may wish to preserve (having immutable interfaces can be nice to avoid making copies when sharing a data structure between threads).
+- GeoTools interfaces are often read-write (with set methods or direct list access), where org.opengis interfaces are read-only.
 
+  This is a change of meaning that we may wish to preserve (having immutable interfaces can be nice to avoid making copies when sharing a data structure between threads).
+
+- GeoTools interfaces often have extra helper methods to make the data structure easier to use.
  
 Before:
 
