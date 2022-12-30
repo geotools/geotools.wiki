@@ -1,4 +1,6 @@
-* Contact: [jodygarnett](https://github.com/jodygarnett
+⚠️ This is a Technical Debt Page waiting on funding before being considered as a Proposal ⚠️ 
+
+* Contact: [jodygarnett](https://github.com/jodygarnett)
 * Tracker: [GEOT-7287](https://osgeo-org.atlassian.net/browse/GEOT-7287)
 * TLDR: Remove "GeoAPI" org.opengis interfaces
 
