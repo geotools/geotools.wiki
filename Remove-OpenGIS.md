@@ -255,19 +255,49 @@ public interface Fill {
 
 The org.geotools.styling interfaces follow java bean naming conventions with ``get`` and ``set`` methods, and are documented as being mutable:
 
+```java
+package org.geotools.styling;
+
+public interface Fill extends org.opengis.style.Fill {
+  static final Fill DEFAULT;
+  static final Fill NULL;
+
+  Graphic getGraphicFill();
+  void setGraphicFill(org.opengis.style.Graphic graphicFill);
+
+  void accept(org.geotools.styling.StyleVisitor visitor);
+}
+```
+
 Implementation ``set`` methods use ``cast`` convention to convert to mutable implementations (creating copy if required). Type narrowing on ``get`` methods to document that mutable implementations are being returned.
 
 ```java
 package org.geotools.styling;
 
-  public org.geotools.styling.Graphic getGraphicFill().
+public class FillImpl implements Fill, Cloneable {
+  protected FillImpl();
+  FillImpl(FilterFactory factory);
+  setFilterFactory(FilterFactory factory);
+
+  public Expression getColor();
+  public void setColor(Expression rgb);
+  public void setColor(String rgb);
+
+  public Expression getOpacity();
+  public void setOpacity(Expression opacity);
+  public void setOpacity(String opacity);
+
+  public org.geotools.styling.Graphic getGraphicFill();
   public void setGraphicFill(org.opengis.style.Graphic graphicFill);
+
   public Object accept(StyleVisitor visitor, Object data);
   public void accept(org.geotools.styling.StyleVisitor visitor);
-  public Object clone();
+
   public int hashCode();
   public boolean equals(Object oth);
 
+  public Object clone();
+  static FillImpl cast(org.opengis.style.Fill fill)
 }
 ```
 
