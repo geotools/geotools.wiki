@@ -27,6 +27,39 @@ Approach:
    
    Recommend code-sprint working on this script, when it is able to do the "automatic" conversion of GeoWebCache and GeoServer it is ready.
 
+4. Stretch goal: Consistent handling of mutable vs immutable data structures.
+
+The key differences observed between GeoAPI interfaces and GeoTools interfaces:
+
+- GeoTools interfaces are often read-write (with set methods or direct list access), where org.opengis interfaces are read-only.
+
+  Discussion Topic: This is a change of meaning that we may wish to preserve (having immutable interfaces can be nice to avoid making copies when sharing a data structure between threads).
+
+  Consider [immutable naming conventions](https://programming.guide/immutable-setters-naming-conventions.html):
+  
+  ```java
+  // mutable convention
+  int getX();
+  void setX(int value);
+
+  // immutable convention
+  int x();            
+  T x(int value);
+  ```
+  
+  The filter and style classes have a lot of workarounds with ``clone()`` and ``cast()`` methods to bridge this difference.
+
+- GeoTools interfaces often have extra helper methods to make the data structure easier to use (and thus may not be minimal).
+  
+  Discussion Topic: Use of interface default methods for extra helper methods can provide ease-of-use comforts while avoiding
+  requiring boiler-plate code in each implementation.
+  
+  ```java
+  public Object accept(StyleVisitor visitor, Object data) {
+    return visitor.visit(this, data);
+  }
+  ```
+
 References:
 
 * [[https://github.com/geotools/geotools/wiki/Resolve-GeoAPI-3.0.0-Incompatibilities]] (withdrawn proposal)
@@ -39,13 +72,13 @@ References:
 
 _The version of GeoTools that will include this change._
 
-GeoTools 29.x.
+Waiting on resources
 
 # Status
 
 Choose one of:
 
-* [x] Under Discussion
+* [ ] Under Discussion
 * [ ] In Progress
 * [ ] Completed
 * [ ] Rejected,
@@ -87,13 +120,6 @@ IDE refactor responsible for updating library and test cases; resulting in stand
 ## Method pulldown to existing GeoTools interface
 
 Where an existing GeoTools interface extends an org.opengis interface the methods can be pulled back down into GeoTools. Client code can then use the GeoTools interface directly (if they were not already doing so).
-
-The key differences observed:
-- GeoTools interfaces are often read-write (with set methods or direct list access), where org.opengis interfaces are read-only.
-
-  This is a change of meaning that we may wish to preserve (having immutable interfaces can be nice to avoid making copies when sharing a data structure between threads).
-
-- GeoTools interfaces often have extra helper methods to make the data structure easier to use.
  
 Before:
 
@@ -206,4 +232,66 @@ public @interface Association {
 Upgrade:
 ```xml
     <replacefilter token="org.geotools.api.annotation.Association" value="org.geotools.api.annotation.Association"/>
+```
+
+## Consistent handling of mutable vs immutable data structures
+
+One side effect of pulling down **org.opengis.style** and **org.opengis.filter** interfaces is that they are documented as being immutable, while the GeoTools equivalent classes are mutable with set methods.
+
+BEFORE:
+
+The org.opengis interfaces follow java bean naming conventions with ``get`` methods, but are documented as being immutable:
+
+```java
+package org.opengis.style;
+
+public interface Fill {
+  GraphicFill getGraphicFill();
+  Expression getColor();
+  Expression getOpacity();
+  Object accept(StyleVisitor visitor, Object extraData);
+}
+```
+
+The org.geotools.styling interfaces follow java bean naming conventions with ``get`` and ``set`` methods, and are documented as being mutable:
+
+Implementation ``set`` methods use ``cast`` convention to convert to mutable implementations (creating copy if required). Type narrowing on ``get`` methods to document that mutable implementations are being returned.
+
+```java
+package org.geotools.styling;
+
+  public org.geotools.styling.Graphic getGraphicFill().
+  public void setGraphicFill(org.opengis.style.Graphic graphicFill);
+  public Object accept(StyleVisitor visitor, Object data);
+  public void accept(org.geotools.styling.StyleVisitor visitor);
+  public Object clone();
+  public int hashCode();
+  public boolean equals(Object oth);
+
+}
+```
+
+AFTER:
+
+```java
+package org.geotools.styling;
+
+public interface Fill {
+  GraphicFill graphicFill();
+  Expression color();
+  Expression opacity();
+  default Object accept(StyleVisitor visitor, Object extraData);
+}
+```
+
+
+
+```java
+package org.geotools.styling;
+
+  public Object clone();
+  public int hashCode();
+  public boolean equals(Object oth);
+
+}
 ```
