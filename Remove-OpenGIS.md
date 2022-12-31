@@ -238,6 +238,8 @@ Upgrade:
 
 One side effect of pulling down **org.opengis.style** and **org.opengis.filter** interfaces is that they are documented as being immutable, while the GeoTools equivalent classes are mutable with set methods.
 
+This proposal takes a strong stance that the mutable objects are acting as builders for the immutable data structure shared between threads. The builders should be freely editable, with their own visitors for changing in place. The result can be built at any time into the immutable data structure.
+
 BEFORE:
 
 The org.opengis interfaces follow java bean naming conventions with ``get`` methods, but are documented as being immutable:
@@ -266,10 +268,12 @@ public interface Fill extends org.opengis.style.Fill {
   void setGraphicFill(org.opengis.style.Graphic graphicFill);
 
   void accept(org.geotools.styling.StyleVisitor visitor);
+
+  abstract class ConstantFill implements Fill;
 }
 ```
 
-Implementation ``set`` methods use ``cast`` convention to convert to mutable implementations (creating copy if required). Type narrowing on ``get`` methods to document that mutable implementations are being returned.
+Implementation ``set`` methods use ``cast`` convention to convert to mutable implementations (creating copy if required). Type narrowing on ``get`` methods to document that mutable implementations are being returned. These classes occasionally have **Constant**Interface where the set methods throw an UnsupportedOperationException.
 
 ```java
 package org.geotools.styling;
@@ -303,25 +307,105 @@ public class FillImpl implements Fill, Cloneable {
 
 AFTER:
 
+Following immutable naming conventions, with default methods for any boiler-plate code:
+
 ```java
-package org.geotools.styling;
+package org.geotools.api.style;
 
 public interface Fill {
   GraphicFill graphicFill();
+  Fill graphicFill(GraphicFill graphicFill);
   Expression color();
+  Fill color(Expression color);
   Expression opacity();
-  default Object accept(StyleVisitor visitor, Object extraData);
+  Fill opacity(Expression opacity);
+  default Object accept(StyleVisitor visitor, Object extraData) {
+    return visitor.visit(this)
+  }
 }
 ```
 
-
+Following java bean naming conventions for mutable extension:
 
 ```java
 package org.geotools.styling;
 
-  public Object clone();
-  public int hashCode();
-  public boolean equals(Object oth);
+public interface FillBuilder extends Buildable<org.geotools.api.style.Fill> {
+  default StyleFactory getStyleFactory(){
+    return CommonFactoryFinder.getStyleFactory();
+  }
+  default FilterFactory getFilterFactory(){
+    return CommonFactoryFinder.getFilterFactory();
+  }
 
+  default Expression color(){
+    return getColor();
+  }
+  default Fill color(Expression color){
+    Fill copy = getStyleFactory.fill(this);
+    copy.setColor(color);
+    return copy.build();
+  }
+  Expression getColor();
+  void setColor(Color color);
+  default void setColor(String rgb) {
+     setColor( getFilterFactory().literal(rgb) );
+  }
+
+  default Expression opacity(){
+    return getColor();
+  }
+  default Fill opacity(Expression opacity){
+    Fill copy = getStyleFactory.fill(this);
+    copy.setOpacity(opacity);
+    return copy.build();
+  }
+  Expression setOpacity();
+  void setOpacity(Expression opacity);
+  default void setOpacity(String opacity) {
+     setColor( getFilterFactory().literal(rgb) );
+  }
+
+  default Graphic graphicFill(){
+    return getGraphic();
+  }
+  default Fill graphicFill(Graphic graphicFill){
+    Fill copy = getStyleFactory.fill(this);
+    copy.setGraphicFill(graphicFill);
+    return copy.build();
+  }
+  Graphic getGraphicFill();
+  void setGraphicFill(Graphic graphicFill);
+  
+  default void accept(org.geotools.styling.StyleVisitor visitor) {
+    visitor.visit(this);
+  }
+  default org.geotools.api.style.Fill build() {
+    return DynamicStyleProxy.immutable(org.geotools.api.style.Fill.class, this);
+  }
+}
+```
+
+The default data object implementation:
+
+```java
+package org.geotools.styling;
+
+public class FillImpl implements Fill {
+  FillImpl()
+  FillImpl(Fill copy);
+  FillImpl(org.geotools.style.Fill copy);
+  StyleFactory getStyleFactory(){..}
+  void setStyleFactory(StyleFactory factory){..}
+  
+  Expression geColor(){..}
+  void setColor(Expression color){..}
+  Expression getOpacity(){..}
+  void setOpacity(Expression opacity){..}
+  GraphicFill getGraphicFill(){..}
+  void setGraphicFill(GraphicFill graphicFill){..}
+
+  public int hashCode(){..}
+  public boolean equals(Object other){..}
 }
 ```
