@@ -35,7 +35,7 @@ The key differences observed between GeoAPI interfaces and GeoTools interfaces:
 
   Discussion Topic: This is a change of meaning that we may wish to preserve (having immutable interfaces can be nice to avoid making copies when sharing a data structure between threads).
 
-  Consider [immutable naming conventions](https://programming.guide/immutable-setters-naming-conventions.html):
+  reference: [immutable naming conventions](https://programming.guide/immutable-setters-naming-conventions.html) which we have reversed!
   
   ```java
   // mutable convention
@@ -238,7 +238,9 @@ Upgrade:
 
 One side effect of pulling down **org.opengis.style** and **org.opengis.filter** interfaces is that they are documented as being immutable, while the GeoTools equivalent classes are mutable with set methods.
 
-This proposal takes a strong stance that the mutable objects are acting as builders for the immutable data structure shared between threads. The builders should be freely editable, with their own visitors for changing in place. The result can be built at any time into the immutable data structure.
+This proposal takes a strong stance that the mutable objects are acting as builders for the immutable data structure shared between threads. The builders should be freely editable, with their own visitors for changing in place.
+
+If my thinking is correct we can use the copy on write approach, so that the immutable object under construction is available to be shared at any time. It may even be possible to automate a bit of this with a dynamic proxy.
 
 BEFORE:
 
