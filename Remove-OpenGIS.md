@@ -160,7 +160,7 @@ For **org.opengis** interfaces with no GeoTools equivalent - remove or refactor 
 
 In the example of SortBy the **org.opengis.filter.sort.SortBy** interface is refactored to **org.geotools.filter.SortBy** to be used alongside the existing **org.geotools.filter.SortByImpl** class.
 
-BEFORE:
+### BEFORE
 ```java
 package org.opengis.filter.sort;
 
@@ -170,7 +170,7 @@ public interface SortBy {
 }
 ```
 
-AFTER:
+### AFTER
 ```java
 package org.geotools.filter;
 
@@ -180,7 +180,7 @@ public interface SortBy {
 }
 ```
 
-Upgrade:
+### Upgrade
 ```xml
     <replacefilter token="org.opengis.filter.sort.SortBy" value="org.geotools.filter.SortBy"/>
 ```
@@ -189,7 +189,7 @@ Upgrade:
 
 For **org.opengis** interfaces with no GeoTools equivalent and no suitable GeoTools package - either remove or refactor to **org.opengis.api**.
 
-BEFORE:
+### BEFORE
 
 ```java
 package org.opengis.annotation;
@@ -209,7 +209,7 @@ public @interface Association {
 }
 ```
 
-AFTER:
+### AFTER
 
 ```java
 package org.geotools.api.annotation;
@@ -229,7 +229,7 @@ public @interface Association {
 }
 ```
 
-Upgrade:
+### Upgrade
 ```xml
     <replacefilter token="org.geotools.api.annotation.Association" value="org.geotools.api.annotation.Association"/>
 ```
@@ -242,7 +242,7 @@ This proposal takes a strong stance that the mutable objects are acting as build
 
 If my thinking is correct we can use the copy on write approach, so that the immutable object under construction is available to be shared at any time. It may even be possible to automate a bit of this with a dynamic proxy.
 
-BEFORE:
+### BEFORE
 
 The org.opengis interfaces follow java bean naming conventions with ``get`` methods, but are documented as being immutable:
 
@@ -307,7 +307,7 @@ public class FillImpl implements Fill, Cloneable {
 }
 ```
 
-AFTER:
+### AFTER immutable naming conventions
 
 Following immutable naming conventions, with default methods for any boiler-plate code:
 
@@ -327,7 +327,7 @@ public interface Fill {
 }
 ```
 
-Following java bean naming conventions for mutable extension:
+Following java bean naming conventions ``get/set`` for mutable extension:
 
 ```java
 package org.geotools.styling;
@@ -409,5 +409,97 @@ public class FillImpl implements Fill {
 
   public int hashCode(){..}
   public boolean equals(Object other){..}
+}
+```
+
+### AFTER copy on write
+
+Following java bean naming conventions, with only ``get`` methods:
+
+```java
+package org.geotools.api.style;
+
+public interface Fill {
+  Expression getColor();
+  Expression getOpacity();
+  GraphicFill getGraphicFill();
+  default Object accept(StyleVisitor visitor, Object extraData) {
+    return visitor.visit(this)
+  }
+}
+```
+
+The default Fill data object implementation:
+```java
+package org.geotools.styling;
+
+public class DefaultFill implements Fill {
+  private Expression color;
+  private Expression opacity;
+  private GraphicFill fill;
+  DefaultFill(Expression color, Expression opacity, GraphicFill fill){ ... }
+  Expression getColor(){ return color; }
+  Expression getOpacity(){ return opacity; }
+  GraphicFill getGraphicFill(){ return fill; }
+  int hashcode(){..}
+  boolean equals(Object other){..}
+}
+```
+
+Following java bean naming conventions ``get/set`` for a mutable builder:
+
+```java
+package org.geotools.styling;
+
+public interface FillBuilder {
+  Expression getColor();
+  void setColor(Expression color);
+  Expression getOpacity();
+  void setOpacity(Expression opacity);
+  GraphicFill getGraphicFill();
+  void setGraphicFill(GraphicFill graphicFill);
+  default void setGraphicFill(GraphicFillBuilder builder){
+     setGraphicFill( builder.build() );
+  }
+  default Object accept(StyleVisitor visitor, Object extraData) {
+    return build().visitor.visit(this)
+  }
+  default void accept(org.geotools.styling.StyleVisitor visitor) {
+    visitor.visit(this);
+  }
+  Fill build();
+}
+```
+
+The default copy on write implementation:
+
+```java
+package org.geotools.styling;
+
+public class FillImpl implements FillBuilder {
+
+  Fill obj;
+
+  FillImpl(){...}
+  FillImpl(FillBuilder copy){...}
+  FillImpl(org.geotools.style.Fill copy){...}
+  StyleFactory getStyleFactory(){..}
+  void setStyleFactory(StyleFactory factory){..}
+  
+  Expression geColor(){
+    return fill.getColor();
+  }
+  void setColor(Expression color){
+     this.obj = getStyleFactory.fill( color, obj.getOpacity(), obj.getGraphicFill() );
+  }
+  Expression getOpacity(){..}
+  void setOpacity(Expression opacity){..}
+  GraphicFill getGraphicFill(){..}
+  void setGraphicFill(GraphicFill graphicFill){..}
+  
+  public int hashCode(){..}
+  public boolean equals(Object other){..}
+
+  Fill build(){ return obj; }
 }
 ```
