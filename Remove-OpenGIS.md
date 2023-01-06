@@ -446,7 +446,7 @@ public class DefaultFill implements Fill {
 }
 ```
 
-Following java bean naming conventions ``get/set`` for a mutable builder:
+Following java bean naming conventions ``get/set`` for a mutable builder, with lazy copy-on-write creation:
 
 ```java
 package org.geotools.styling;
@@ -471,7 +471,7 @@ public interface FillBuilder {
 }
 ```
 
-The default copy on write implementation:
+The default copy on write implementation showing the approach:
 
 ```java
 package org.geotools.styling;
@@ -479,6 +479,7 @@ package org.geotools.styling;
 public class FillImpl implements FillBuilder {
 
   Fill obj;
+  GraphicFillBuilder graphicFill;
 
   FillImpl(){...}
   FillImpl(FillBuilder copy){...}
@@ -487,19 +488,39 @@ public class FillImpl implements FillBuilder {
   void setStyleFactory(StyleFactory factory){..}
   
   Expression geColor(){
-    return fill.getColor();
+    return obj.getColor();
   }
   void setColor(Expression color){
-     this.obj = getStyleFactory.fill( color, obj.getOpacity(), obj.getGraphicFill() );
+     if (getColor() != color){
+       this.obj = getStyleFactory().fill( color, getOpacity(), getGraphicFill() );
+     }
   }
-  Expression getOpacity(){..}
-  void setOpacity(Expression opacity){..}
-  GraphicFill getGraphicFill(){..}
-  void setGraphicFill(GraphicFill graphicFill){..}
-  
+  Expression getOpacity(){
+    return obj.getOpacity();
+  }
+  void setOpacity(Expression opacity){
+    if (getOpacity() != opacity) {
+      this.obj = getStyleFactory().fill( getColor(), opacity, getGraphicFill() );
+    }
+  }
+  GraphicFillBuilder getGraphicFill(){
+     return this.graphicFill != null ? this.graphicFill.build() : this.object.getGraphicFill();
+  }
+  void setGraphicFill(GraphicFill graphicFill){
+     if (getGraphicFill() != graphicFill) {
+       this.graphicFill = new GraphicFillBuilder(graphicFill);
+       this.graphicFill.setStyleBuilder(getStyleBuilder);
+     }
+  }
   public int hashCode(){..}
   public boolean equals(Object other){..}
 
-  Fill build(){ return obj; }
+  Fill build(){
+      GraphicFill fill = getGraphicFill();
+      if( obj.getGraphicFill() != fill ){
+         this.obj = getStyleFactory().fill( getColor(), getOpacity(), fill );
+      }
+      return this.obj;
+  }
 }
 ```
