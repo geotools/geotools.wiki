@@ -1,12 +1,10 @@
-The OSGeo [issue#142](https://git.osgeo.org/gitea/osgeo/todo/issues/142) as GeoTools library to look into the use of package **org.opengis** by the GeoTools project, and estimate level of effort and resources to remove.
-
-GeoTools project has a good track record with successful use of 2022 budget allocation, addressing technical debt (Log4j2 upgrade) highlighted in our 2022 budget request.
+Thank you for supporting the GeoTools project. GeoTools project has a good track record with successful use of 2022 budget allocation, addressing technical debt (Log4j2 upgrade) highlighted in our 2022 budget request.
 
 See also:
 * [Board Meeting 2023-01-30](https://wiki.osgeo.org/wiki/Board_Meeting_2023-01-30)
 * Previous [[GeoTools Budget Request 2022]]
 
-# Budget Request $10,000
+# Budget Request $10,500
 
 * $500: Operational Budget: $500 - the project has completed its migration from boundless infrastructure reducing operational budget request to the default
 * $10,000: Outstanding Technical Debt and Maintenance activities
@@ -15,11 +13,13 @@ See also:
 
 ## Outstanding Technical Debt and Maintenance activities
 
-The following activities are of interest:
+The OSGeo [issue#142](https://git.osgeo.org/gitea/osgeo/todo/issues/142) asks the GeoTools library to look into the use of package **org.opengis** by the GeoTools project, and estimate level of effort and resources to remove.
 
-[issue#142](https://git.osgeo.org/gitea/osgeo/todo/issues/142) org.opengis name usage by OSGeo GeoTools
+This issue highlights the scope of work:
 
 > Recommended putting in a budget request of 10k for geotools, and 5k for geowebcache, and 5k for geoserver to cover a similar undertaking. If successful we will still need to ask for in-kind participation for individuals and organizations (even if just to cover their risk).
+
+For more information please see the technical debt page: [[Remove-OpenGIS]]
 
 ## GeoTools Code Sprint participation
 
