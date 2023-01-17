@@ -1,4 +1,4 @@
-Previous [[GeoTools Budget Request 2021]] was not met, providing estates beyond operational budget not worthwhile.
+Previous [[budget request|GeoTools Budget Request 2021]] was not met, providing estates beyond operational budget not worthwhile.
 
 # Budget Request $2000
 
