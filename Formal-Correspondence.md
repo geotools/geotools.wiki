@@ -16,6 +16,7 @@ Annual reports as a project in the Open Source Geospatial Foundation:
 
 Budget requests:
 
+- [[GeoTools Budget Request 2023]]
 - [[GeoTools Budget Request 2022]]
 - [[GeoTools Budget Request 2021]]
 - [[GeoTools Budget Request 2020]]
