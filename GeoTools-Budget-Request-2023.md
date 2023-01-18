@@ -1,4 +1,4 @@
-Thank you for supporting the GeoTools project. GeoTools project has a good track record with successful use of 2022 budget allocation, addressing technical debt highlighted in our [[2022 budget request|GeoTools Budget Request 2022]] ([key library improvements](https://docs.geotools.org/stable/userguide/library/metadata/logging/index.html) for upgrading to Log4j2).
+Thank you for supporting the GeoTools project. GeoTools project has a good track record with successful use of 2022 budget allocation, addressing technical debt highlighted in our [[budget request|GeoTools Budget Request 2022]] ([key library improvements](https://docs.geotools.org/stable/userguide/library/metadata/logging/index.html) for upgrading to Log4j2).
 
 # Budget Request $10,500
 
