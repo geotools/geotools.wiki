@@ -14,7 +14,7 @@ Approach:
 
 1. Introduce an **org.geotools.api** packages as a drop-in replacement for **org.opengis** packages where there is no clear GeoTools interface in place. 
    
-   This approach is recommended for **org.opengis.geometry** where no clear GeoTools interfaces exist.
+   This approach is recommended for **org.opengis.metadata** where no clear GeoTools interfaces exist.
 
 2. Pull methods down into existing GeoTools interface and extends relationship.
 
@@ -25,7 +25,9 @@ Approach:
    
    Recommend code-sprint working on this script, when it is able to do the "automatic" conversion of GeoWebCache and GeoServer it is ready.
 
-4. Stretch goal: Consistent handling of mutable vs immutable data structures. This addresses a design change that was introduced to take part in the GeoAPI project.
+4. Stretch goal: Remove interfaces that are not viable, such as **org.opengis.geometry** interfaces.
+
+5. Stretch goal: Consistent handling of mutable vs immutable data structures. This addresses a design change that was introduced to take part in the GeoAPI project.
    
    To prevent having two API disruptions for our community of [downstream projects](https://mvnrepository.com/artifact/org.geotools/gt-main/usages?sort=newest) this topic should be addressed in conjunction with the removal of ``org.opengis`` package use.
 
