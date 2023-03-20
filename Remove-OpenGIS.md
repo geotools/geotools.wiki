@@ -69,6 +69,7 @@ References:
 * [[Update-Style-Interfaces-to-use-GeoAPI-Filter]] (withdrawn proposal)
 * [[Upgrading-styles-with-GeoAPI-Interfaces]] (withdrawn proposal)
 * [[Refactor-OpenGIS]]
+* [GeoAPI 3.0](https://www.ogc.org/standard/geoapi/)
 
 # Assigned to Release
 
