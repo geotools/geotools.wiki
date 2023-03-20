@@ -35,25 +35,11 @@ The key differences observed between GeoAPI interfaces and GeoTools interfaces:
 
 - GeoTools interfaces are often read-write (with set methods or direct list access), where org.opengis interfaces are read-only.
 
-  Discussion Topic: This is a change of meaning that we may wish to preserve (having immutable interfaces can be nice to avoid making copies when sharing a data structure between threads).
-
-  reference: [immutable naming conventions](https://programming.guide/immutable-setters-naming-conventions.html) which we have reversed!
-  
-  ```java
-  // mutable convention
-  int getX();
-  void setX(int value);
-
-  // immutable convention
-  int x();            
-  T x(int value);
-  ```
-  
-  The filter and style classes have a lot of workarounds with ``clone()`` and ``cast()`` methods to bridge this difference.
+  This is an important distinction, having immutable interfaces avoids requirement to copies when sharing a data structure between threads. The filter and style classes have a lot of workarounds with ``clone()`` and ``cast()`` methods to bridge this difference.
 
 - GeoTools interfaces often have extra helper methods to make the data structure easier to use (and thus may not be minimal).
   
-  Discussion Topic: Use of interface default methods for extra helper methods can provide ease-of-use comforts while avoiding
+  Use of interface default methods for extra helper methods can provide ease-of-use comforts while avoiding
   requiring boiler-plate code in each implementation.
   
   ```java
@@ -69,6 +55,7 @@ References:
 * [[Update-Style-Interfaces-to-use-GeoAPI-Filter]] (withdrawn proposal)
 * [[Upgrading-styles-with-GeoAPI-Interfaces]] (withdrawn proposal)
 * [[Refactor-OpenGIS]]
+* [immutable naming conventions](https://programming.guide/immutable-setters-naming-conventions.html)
 * [GeoAPI 3.0](https://www.ogc.org/standard/geoapi/)
 
 # Assigned to Release
