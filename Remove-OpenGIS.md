@@ -93,15 +93,13 @@ Voting:
 
 # Tasks
 
-Preflight checks:
+The following outlines the technical tasks required for the change; however this activity requires resources (funding and people) to proceed. 
 
 0. Request funding from OSGeo and Sponsors for a breaking change effecting downstream projects.
    
    Presented as an [cross-project OSGeo initiative](https://wiki.osgeo.org/wiki/OSGeo_Budget_2023#OSGeo_Initiatives) with target of $20,000. See OSGeo [todo#142] for background.
    
    This activity is not worth starting without both communication and resources to support downstream projects.
-
-The following outlines the technical tasks required for the change; however this activity requires resources (funding and people) to proceed. 
 
 IDE refactor responsible for updating library and test cases; resulting in stand-alone commit:
 
