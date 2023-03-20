@@ -2,7 +2,7 @@ Change proposals are added to this page. To create a new proposal see [[Home]] f
 
 The following are proposals considered by the GeoTools community, following our [change proposal procedure](http://docs.geotools.org/latest/developer/procedures/proposal.html). The pages are the proposal in their final form, if you wish to explore the discussion associated with each proposal please review the Jira issue and email links provided with each one.
 
-* [[Java 11 LTS]]
+* [[Remove OpenGIS]]
 * [Simplify FilterFactory](Simplify-FilterFactory)
 
 Completed
@@ -10,6 +10,9 @@ Completed
 
 Proposals that have been approved and completed are listed under the release in which they first make a public appearance.
 
+## 29.x
+
+* [[Java 11 LTS]]
 
 ## 27.x
 
