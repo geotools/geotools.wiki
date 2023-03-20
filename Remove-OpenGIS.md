@@ -1,7 +1,7 @@
 ⚠️ This is a [[Technical Debt]] Page waiting on funding before being considered as a [Proposal](Proposals) ⚠️ 
 
 * Contact: [jodygarnett](https://github.com/jodygarnett)
-* Tracker: [GEOT-7287](https://osgeo-org.atlassian.net/browse/GEOT-7287)
+* Tracker: [GEOT-7287](https://osgeo-org.atlassian.net/browse/GEOT-7287), OSGeo [todo#142](https://git.osgeo.org/gitea/osgeo/todo/issues/142)
 * TLDR: Remove "GeoAPI" org.opengis interfaces
 
 # Description
@@ -27,7 +27,9 @@ Approach:
    
    Recommend code-sprint working on this script, when it is able to do the "automatic" conversion of GeoWebCache and GeoServer it is ready.
 
-4. Stretch goal: Consistent handling of mutable vs immutable data structures.
+4. Stretch goal: Consistent handling of mutable vs immutable data structures. This addresses a design change that was introduced to take part in the GeoAPI project.
+   
+   To prevent having two API disruptions for our community of [downstream projects](https://mvnrepository.com/artifact/org.geotools/gt-main/usages?sort=newest) this topic should be addressed in conjunction with the removal of ``org.opengis`` package use.
 
 The key differences observed between GeoAPI interfaces and GeoTools interfaces:
 
@@ -70,15 +72,13 @@ References:
 
 # Assigned to Release
 
-_The version of GeoTools that will include this change._
-
-Waiting on resources
+Pending resources, GeoTools ``30.x``.
 
 # Status
 
 Choose one of:
 
-* [ ] Under Discussion
+* [x] Under Discussion
 * [ ] In Progress
 * [ ] Completed
 * [ ] Rejected,
@@ -88,12 +88,20 @@ Voting:
 
 * Andrea Aime:
 * Ian Turton:
-* Jody Garnett:
+* Jody Garnett: +1 
 * Nuno Oliveira:
 * Simone Giannecchini:
 * Torben Barsballe:
 
 # Tasks
+
+Preflight checks:
+
+0. Request funding from OSGeo and Sponsors for a breaking change effecting downstream projects.
+   
+   Presented as an [cross-project OSGeo initiative](https://wiki.osgeo.org/wiki/OSGeo_Budget_2023#OSGeo_Initiatives) with target of $20,000. See OSGeo [todo#142] for background.
+   
+   This activity is not worth starting without both communication and resources to support downstream projects.
 
 The following outlines the technical tasks required for the change; however this activity requires resources (funding and people) to proceed. 
 
