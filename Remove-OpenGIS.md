@@ -306,7 +306,7 @@ public class FillImpl implements Fill, Cloneable {
 Following java bean naming conventions, with only ``get`` methods:
 
 ```java
-package org.geotools.api.style;
+package org.geotools.styling;
 
 public interface Fill {
   Expression getColor();
@@ -322,7 +322,7 @@ The default Fill data object implementation:
 ```java
 package org.geotools.styling;
 
-public class DefaultFill implements Fill {
+public class FillImpl implements Fill {
   private Expression color;
   private Expression opacity;
   private GraphicFill fill;
@@ -340,32 +340,7 @@ Following java bean naming conventions ``get/set`` for a mutable builder, with l
 ```java
 package org.geotools.styling;
 
-public interface FillBuilder {
-  Expression getColor();
-  void setColor(Expression color);
-  Expression getOpacity();
-  void setOpacity(Expression opacity);
-  GraphicFill getGraphicFill();
-  void setGraphicFill(GraphicFill graphicFill);
-  default void setGraphicFill(GraphicFillBuilder builder){
-     setGraphicFill( builder.build() );
-  }
-  default Object accept(StyleVisitor visitor, Object extraData) {
-    return build().visitor.visit(this)
-  }
-  default void accept(org.geotools.styling.StyleVisitor visitor) {
-    visitor.visit(this);
-  }
-  Fill build();
-}
-```
-
-The default copy on write implementation showing the approach:
-
-```java
-package org.geotools.styling;
-
-public class FillImpl implements FillBuilder {
+public class FillBuilder {
 
   Fill obj;
   GraphicFillBuilder graphicFill;
@@ -373,10 +348,11 @@ public class FillImpl implements FillBuilder {
   FillImpl(){...}
   FillImpl(FillBuilder copy){...}
   FillImpl(org.geotools.style.Fill copy){...}
-  StyleFactory getStyleFactory(){..}
-  void setStyleFactory(StyleFactory factory){..}
+  StyleFactory getStyleFactory(){...}
+  void setStyleFactory(StyleFactory factory){...}
+  void init(Fill fill){...}
   
-  Expression geColor(){
+  Expression getColor(){
     return obj.getColor();
   }
   void setColor(Expression color){
@@ -401,6 +377,11 @@ public class FillImpl implements FillBuilder {
        this.graphicFill.setStyleBuilder(getStyleBuilder);
      }
   }
+
+  void accept(org.geotools.styling.StyleBuilderVisitor visitor) {
+    visitor.visit(this);
+  }
+
   public int hashCode(){..}
   public boolean equals(Object other){..}
 
