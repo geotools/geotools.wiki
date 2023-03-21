@@ -301,111 +301,6 @@ public class FillImpl implements Fill, Cloneable {
 }
 ```
 
-### AFTER immutable naming conventions
-
-Following immutable naming conventions, with default methods for any boiler-plate code:
-
-```java
-package org.geotools.api.style;
-
-public interface Fill {
-  GraphicFill graphicFill();
-  Fill graphicFill(GraphicFill graphicFill);
-  Expression color();
-  Fill color(Expression color);
-  Expression opacity();
-  Fill opacity(Expression opacity);
-  default Object accept(StyleVisitor visitor, Object extraData) {
-    return visitor.visit(this)
-  }
-}
-```
-
-Following java bean naming conventions ``get/set`` for mutable extension:
-
-```java
-package org.geotools.styling;
-
-public interface FillBuilder extends Buildable<org.geotools.api.style.Fill> {
-  default StyleFactory getStyleFactory(){
-    return CommonFactoryFinder.getStyleFactory();
-  }
-  default FilterFactory getFilterFactory(){
-    return CommonFactoryFinder.getFilterFactory();
-  }
-
-  default Expression color(){
-    return getColor();
-  }
-  default Fill color(Expression color){
-    Fill copy = getStyleFactory.fill(this);
-    copy.setColor(color);
-    return copy.build();
-  }
-  Expression getColor();
-  void setColor(Color color);
-  default void setColor(String rgb) {
-     setColor( getFilterFactory().literal(rgb) );
-  }
-
-  default Expression opacity(){
-    return getColor();
-  }
-  default Fill opacity(Expression opacity){
-    Fill copy = getStyleFactory.fill(this);
-    copy.setOpacity(opacity);
-    return copy.build();
-  }
-  Expression setOpacity();
-  void setOpacity(Expression opacity);
-  default void setOpacity(String opacity) {
-     setColor( getFilterFactory().literal(rgb) );
-  }
-
-  default Graphic graphicFill(){
-    return getGraphic();
-  }
-  default Fill graphicFill(Graphic graphicFill){
-    Fill copy = getStyleFactory.fill(this);
-    copy.setGraphicFill(graphicFill);
-    return copy.build();
-  }
-  Graphic getGraphicFill();
-  void setGraphicFill(Graphic graphicFill);
-  
-  default void accept(org.geotools.styling.StyleVisitor visitor) {
-    visitor.visit(this);
-  }
-  default org.geotools.api.style.Fill build() {
-    return DynamicStyleProxy.immutable(org.geotools.api.style.Fill.class, this);
-  }
-}
-```
-
-The default data object implementation:
-
-```java
-package org.geotools.styling;
-
-public class FillImpl implements Fill {
-  FillImpl()
-  FillImpl(Fill copy);
-  FillImpl(org.geotools.style.Fill copy);
-  StyleFactory getStyleFactory(){..}
-  void setStyleFactory(StyleFactory factory){..}
-  
-  Expression geColor(){..}
-  void setColor(Expression color){..}
-  Expression getOpacity(){..}
-  void setOpacity(Expression opacity){..}
-  GraphicFill getGraphicFill(){..}
-  void setGraphicFill(GraphicFill graphicFill){..}
-
-  public int hashCode(){..}
-  public boolean equals(Object other){..}
-}
-```
-
 ### AFTER copy on write
 
 Following java bean naming conventions, with only ``get`` methods:
@@ -515,6 +410,134 @@ public class FillImpl implements FillBuilder {
          this.obj = getStyleFactory().fill( getColor(), getOpacity(), fill );
       }
       return this.obj;
+  }
+}
+```
+
+### ALTERNATIVE: fluent api with immutable naming conventions
+
+Following immutable naming conventions, with default methods for any boiler-plate code:
+
+```java
+package org.geotools.styling;
+
+public interface Fill {
+  GraphicFill graphicFill();
+  Fill graphicFill(GraphicFill graphicFill);
+  Expression color();
+  Fill color(Expression color);
+  Expression opacity();
+  Fill opacity(Expression opacity);
+  default Object accept(StyleVisitor visitor, Object extraData) {
+    return visitor.visit(this)
+  }
+}
+```
+
+Implementation:
+
+```java
+package org.geotools.styling;
+
+public class FillImpl implements Fill {
+   StyleFactory factory;
+   Expression color;
+   Expression opacity;   
+   public FillImpl(StyleFactory factory){
+      this.factory = factory;
+   }
+   public Expression color(){
+    return color;
+  }
+  Fill color(Expression color){
+    return factory.fill(color,this.opacity,this.graphicFill);
+  }
+  Expression opacity(){
+    return this.opacity;
+  }
+  Fill opacity(Expression opacity){
+    return factory.fill(this.color,opacity,this.graphicFill);
+  }
+ Graphic graphicFill(){
+    return this.graphicFill;
+  }
+  Fill graphicFill(Graphic graphicFill){
+    return factory.fill(this.color,this.opacity,graphicFill);
+  }  
+  default void accept(org.geotools.styling.StyleVisitor visitor) {
+    visitor.visit(this);
+  }
+}
+```
+
+To help with migration a builder can be created following ``get/set`` naming conventions, with ``build()`` being called before use:
+
+```java
+package org.geotools.styling;
+
+public class FillBuilder extends Buildable<Fill> {
+  StyleFactory factory;
+  Expression color;
+  Expression opacity;
+  GraphicBuilder graphicFill;
+  public FillBuilder(StyleFactory factory){
+    this.factory = factory;
+  }
+  public FillBuilder init(Fill fill){
+     this.color = fill.color();
+     this.opacity = opacity();
+     this.graphic graphicFill = new GraphicBuilder().init(fill.graphicFill);
+  }
+  public StyleFactory getStyleFactory(){
+    return this.factory;
+  }
+  public FilterFactory getFilterFactory(){
+    return this.factory. getFilterFactory();
+  }
+  public Expression color(){
+    return getColor();
+  }
+  public Fill color(Expression color){
+    setColor(color);
+    return build();
+  }
+  public Expression getColor();
+  public void setColor(Color color);
+  public void setColor(String rgb) {
+     setColor( getFilterFactory().literal(rgb) );
+  }
+
+  public Expression opacity(){
+    return getColor();
+  }
+  public Fill opacity(Expression opacity){
+    setOpacity(opacity);
+    return build();
+  }
+  public Expression setOpacity();
+  public void setOpacity(Expression opacity);
+  public void setOpacity(float opacity) {
+     setOpacity( getFilterFactory().literal(opacity) );
+  }
+
+  public Graphic graphicFill(){
+    return getGraphic();
+  }
+  public Fill graphicFill(Graphic graphicFill){
+    setGraphicFill(graphicFill);
+    return build();
+  }
+  Graphic getGraphicFill(){
+    return this.graphicFill.build();
+  }
+  setGraphicFill(Graphic graphicFill){
+    this.graphicFill.init(graphicFill);
+  }
+  public void accept(StyleBuilderVisitor visitor) {
+    visitor.visit(this);
+  }
+  public Fill build() {
+    return factory.fill(color,opacity,graphicFill.build());
   }
 }
 ```
