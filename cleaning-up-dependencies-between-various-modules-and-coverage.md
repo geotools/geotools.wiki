@@ -61,13 +61,13 @@ Before | After
 -------|-----------
 `org.geotools.data.coverage.grid.*` | `org.geotools.coverage.grid.io.*`
 `org.geotools.data.coverage.grid.file`, `org.geotools.data.coverage.grid.stream` | dismissed
-`org.geotools.coverage.io.AbstractGridCoverageReader.java`, `org.geotools.coverage.io.AmbiguousMetadataException.java`, `org.geotools.coverage.io.ExoreferencedGridCoverageReader.java`, `org.geotools.coverage.io.MetadataBuilder.jav`a,  `org.geotools.coverage.io.MetadataException.java`,  `org.geotools.coverage.io.MissingMetadataException.java` | Moved under spike/exoreferenced waiting for Martin to review
-`org.geotools.image.io.RawBinaryImageReader`,  `org.geotools.image.io.RawBinaryImageReadParam` | dismissed
+`org.geotools.coverage.io.AbstractGridCoverageReader`, `org.geotools.coverage.io.AmbiguousMetadataException`, `org.geotools.coverage.io.ExoreferencedGridCoverageReader`, `org.geotools.coverage.io.MetadataBuilder`,  `org.geotools.coverage.io.MetadataException`, `org.geotools.coverage.io.MissingMetadataException` | Moved under spike/exoreferenced waiting for Martin to review
+`org.geotools.image.io.RawBinaryImageReader`, `org.geotools.image.io.RawBinaryImageReadParam` | dismissed
 `org.geotools.resources.image.CoverageUtilities` | `org.geotools.resources.coverage.CoverageUtilities`
 `org.geotools.image.imageio.*` | `org.geotools.coverage.grid.io.imageio.*`
 `org.geotools.image.io.SimpleImageReader` subclasses |  Moved to spike/simpleimagereader waiting for Martin to review
 `org.geotools.map.*` | Moved to renderer
-`org.geotools.data.DataUtilities\#wrapGc(GridCoverage gridCoverage)`,`org.geotools.data.DataUtilities\#wrapGcReader(AbstractGridCoverage2DReader gridCoverageReader, GeneralParameterValue[] params)` | Moved to org.geotools.resources.coverage.CoverageUtilities
+`org.geotools.data.DataUtilities#wrapGc(GridCoverage)`, `org.geotools.data.DataUtilities#wrapGcReader(AbstractGridCoverage2DReader, GeneralParameterValue[])` | Moved to org.geotools.resources.coverage.CoverageUtilities
 `ext/coverage\_development/imageio/*` | Move to `spike/imageio/*`
 
 ## Documentation Changes
