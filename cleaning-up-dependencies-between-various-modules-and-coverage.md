@@ -1,4 +1,4 @@
-* Motivation: GeoTools codebas has some strange dependencies (main depends on coverage??) as well as some old unused code floating aroundl
+* Motivation: GeoTools codebase has some strange dependencies (main depends on coverage??) as well as some old and unused code floating around
 
 * Contact: [Simone Giannecchini](https://github.com/simboss)
 
@@ -17,9 +17,9 @@ This proposal is all about moving some code into a more appropriate module:
 -   mapcontext implementations in **main** go to **rendering** module
 -   move all the ImageIO plugins and GC plugins to its own directories
 -   old GridCoverageExchange implementations go to the recycle bin
--   renderer is using a lot of classes that atually act as adapters between JTS gemetries and Java2D Shapes, my goal is to move this classes n module main in order to allow people to leverage on them.
+-   renderer is using a lot of classes that actually act as adapters between JTS geometries and Java2D Shapes, my goal is to move this classes n module main in order to allow people to leverage on them.
 
-I am planning on achieving these goals in two steps. First I want to finish the first four tasks which would just clean up and reorganize a bit code between core modules. Once this step pis done and reviewed, I would like to move all the JTS-to\_Shape adapters to main in order to be able to leverage on them from other modules (like for doing Region of Interestes in Coverages).
+I am planning on achieving these goals in two steps. First I want to finish the first four tasks which would just clean up and reorganize a bit code between core modules. Once this step pis done and reviewed, I would like to move all the JTS-to\_Shape adapters to main in order to be able to leverage on them from other modules (like for doing Region of Interests in Coverages).
 
 This change is similar to the recent requests to break out **data** and **jdbc** modules from **main**; this time however an appropriate location is already available.
 
