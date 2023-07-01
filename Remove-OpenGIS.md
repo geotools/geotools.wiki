@@ -67,25 +67,25 @@ Pending resources, GeoTools ``30.x``.
 Choose one of:
 
 * [x] Under Discussion
-* [ ] In Progress
+* [x] In Progress
 * [ ] Completed
 * [ ] Rejected,
 * [ ] Deferred
 
 Voting:
 
-* Andrea Aime:
-* Ian Turton:
+* Andrea Aime: +1
+* Ian Turton: +1
 * Jody Garnett: +1 
-* Nuno Oliveira:
-* Simone Giannecchini:
-* Torben Barsballe:
+* Nuno Oliveira: +0
+* Simone Giannecchini: +1
+* Torben Barsballe: +1
 
 # Tasks
 
 The following outlines the technical tasks required for the change; however this activity requires resources (funding and people) to proceed. 
 
-0. Request funding from OSGeo and Sponsors for a breaking change effecting downstream projects.
+0. ✅ Request funding from OSGeo and Sponsors for a breaking change effecting downstream projects.
    
    Presented as an [cross-project OSGeo initiative](https://wiki.osgeo.org/wiki/OSGeo_Budget_2023#OSGeo_Initiatives) with target of $20,000. See OSGeo [todo#142] for background.
    
