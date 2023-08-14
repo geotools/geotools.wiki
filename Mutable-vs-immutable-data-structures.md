@@ -1,3 +1,22 @@
+   The key differences observed between GeoAPI interfaces and GeoTools interfaces:
+
+   - GeoTools interfaces are often read-write (with set methods or direct list access), where org.opengis interfaces are read-only.
+
+     This is an important distinction, having immutable interfaces avoids requirement to copies when sharing a data structure between threads. The filter and style classes have a lot of workarounds with ``clone()`` and ``cast()`` methods to bridge this difference.
+
+   - GeoTools interfaces often have extra helper methods to make the data structure easier to use (and thus may not be minimal).
+  
+     Use of interface default methods for extra helper methods can provide ease-of-use comforts while avoiding
+     requiring boiler-plate code in each implementation.
+  
+     ```java
+     public Object accept(StyleVisitor visitor, Object data) {
+       return visitor.visit(this, data);
+     }
+     ```
+
+## Consistent handling
+
 One side effect of pulling down **org.opengis.style** and **org.opengis.filter** interfaces is that they are documented as being immutable, while the GeoTools equivalent classes are mutable with set methods.
 
 This proposal takes a strong stance that the mutable objects are acting as builders for the immutable data structure shared between threads. The builders should be freely editable, with their own visitors for changing in place.
