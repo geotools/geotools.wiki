@@ -181,31 +181,6 @@ For **org.opengis** interfaces with no GeoTools equivalent - remove or refactor 
    * GridNotEditableException → remove
    * InvalidRangeException → remove
 
-### BEFORE
-```java
-package org.opengis.filter.sort;
-
-public interface SortBy {
-  PropertyName getPropertyName();
-  SortOrder getSortOrder();
-}
-```
-
-### AFTER
-```java
-package org.geotools.filter;
-
-public interface SortBy {
-  PropertyName getPropertyName();
-  SortOrder getSortOrder();
-}
-```
-
-### Upgrade
-```xml
-    <replacefilter token="org.opengis.filter.sort.SortBy" value="org.geotools.filter.SortBy"/>
-```
-
 ## Interface refactor to org.geotools.api package
 
 For **org.opengis** interfaces with no GeoTools equivalent and no suitable GeoTools package - either remove or refactor to **org.opengis.api**.
