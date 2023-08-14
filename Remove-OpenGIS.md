@@ -91,24 +91,42 @@ The following outlines the technical tasks required for the change; however this
    
    This activity is not worth starting without both communication and resources to support downstream projects.
 
-IDE refactor responsible for updating library and test cases; resulting in stand-alone commit:
+1. IDE refactor responsible for updating library and test cases; resulting in stand-alone commit:
 
-1. Method pulldown to existing GeoTools interface.
+2. Make a decision on a package by package basis
+
+   * 👍🏻 Interface refactor to org.geotools.api package.
    
-   This is preferred to restore the original GeoTools naming convention of *Interface*, *Interface*Factory, *Interface*Impl, or Default*Interface* alongside each other in the same package.
+     This can be used if there is not a good existing geotools package, or if we need to define concepts in the same module to avoid split-package across module boundaries.
 
-2. Interface refactor to existing GeoTools package.
+   * 👍🏻 Method pulldown to existing GeoTools interface.
+
+     This is preferred to restore the original GeoTools naming convention of *Interface*, *Interface*Factory, *Interface*Impl, or Default*Interface* alongside each other in the same package.
+
+   * 👎🏻  Interface refactor to existing GeoTools package.
    
-   If there is not an existing GeoTools interface, refactor org.opengis interface to operate alongside it's implementation.  
+     If there is not an existing GeoTools interface, refactor org.opengis interface to operate alongside it's implementation.
+     *This approach is not working as it results in too much interaction between modules forcing split-packages*
 
-3. Interface refactor to org.geotools.api package.
-   
-   This can be used if there is not a good existing geotools package, or if we need to define concepts in the same module to avoid split-package across module boundaries.
-
-4. Ant script to update client projects (concurrent with steps 1-3 above).
+3. Ant script to update client projects (concurrent with steps 1-3 above).
    
    Test against geotools doc examples, geowebcache, and geoserver.
-   
+
+Communication (using issues to communicate with affected projects):
+
+* GeoTools: https://osgeo-org.atlassian.net/browse/GEOT-7287
+* GeoTools branch: https://github.com/geotools/geotools/blob/remove-opengis/
+* GeoWebCache: https://github.com/GeoWebCache/geowebcache/issues/1151
+* mapfish-print-v2: https://github.com/mapfish/mapfish-print-v2/issues/11
+* GeoFence: https://github.com/geoserver/geofence/issues/246
+* GeoServer: https://osgeo-org.atlassian.net/browse/GEOS-11070
+* GeoNode: https://github.com/GeoNode/geoserver-geonode-ext/issues/173 / https://github.com/GeoNode/geoserver-geonode-ext/issues/172
+* GeoMesa: https://geomesa.atlassian.net/browse/GEOMESA-3285
+* GeoNetwork: https://github.com/geonetwork/core-geonetwork/issues/7215
+* GeoWave: https://github.com/locationtech/geowave/issues/1914
+* GeoTrellis: https://github.com/locationtech/geotrellis/issues/3515
+* 52North SOS: https://github.com/52North/SOS/issues/1565
+
 # API Change
 
 ## Method pulldown to existing GeoTools interface
@@ -152,7 +170,17 @@ Upgrade:
 
 For **org.opengis** interfaces with no GeoTools equivalent - remove or refactor to existing **org.geotools** package along side their implementation. Care should be taken to preserve GeoTools naming conventions.
 
-In the example of SortBy the **org.opengis.filter.sort.SortBy** interface is refactored to **org.geotools.filter.SortBy** to be used alongside the existing **org.geotools.filter.SortByImpl** class.
+* org.opengis.coverage.grid can move to org.geotools.coverage.grid
+
+   * Format! → just move it!
+   * GridCoordinate → just move it
+   * GridCoverage → just move it
+   * GridCoverageReader → move it
+   * GridCoverageWriter → move it
+   * GridEnvelope → safe to move
+   * GridGeometry → safe
+   * GridNotEditableException → remove
+   * InvalidRangeException → remove
 
 ### BEFORE
 ```java
@@ -225,7 +253,7 @@ public @interface Association {
 
 ### Upgrade
 ```xml
-    <replacefilter token="org.geotools.api.annotation.Association" value="org.geotools.api.annotation.Association"/>
+    <replacefilter token="org.opengis.coverage.grid" value="org.geotools.coverage.grid"/>
 ```
 
 ## Consistent handling of mutable vs immutable data structures
