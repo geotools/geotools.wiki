@@ -95,18 +95,17 @@ The following outlines the technical tasks required for the change; however this
 
 2. Make a decision on a package by package basis
 
-   * 👍🏻 Interface refactor to org.geotools.api package.
+   * Interface refactor to org.geotools.api package.
    
      This can be used if there is not a good existing geotools package, or if we need to define concepts in the same module to avoid split-package across module boundaries.
 
-   * 👍🏻 Method pulldown to existing GeoTools interface.
+   * Method pulldown to existing GeoTools interface.
 
      This is preferred to restore the original GeoTools naming convention of *Interface*, *Interface*Factory, *Interface*Impl, or Default*Interface* alongside each other in the same package.
 
-   * 👎🏻  Interface refactor to existing GeoTools package.
+   * Interface refactor to existing GeoTools package.
    
      If there is not an existing GeoTools interface, refactor org.opengis interface to operate alongside it's implementation.
-     *This approach is not working as it results in too much interaction between modules forcing split-packages*
 
 3. Ant script to update client projects (concurrent with steps 1-3 above).
    
