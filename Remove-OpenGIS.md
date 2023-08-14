@@ -36,23 +36,9 @@ Phase 2: Clean up the mess
 6. Stretch goal: Consistent handling of mutable vs immutable data structures. This addresses a design change that was introduced to take part in the GeoAPI project.
    
    To prevent having two API disruptions for our community of [downstream projects](https://mvnrepository.com/artifact/org.geotools/gt-main/usages?sort=newest) this topic should be addressed in conjunction with the removal of ``org.opengis`` package use.
+   
+   [[Mutable vs immutable data structures]]
 
-   The key differences observed between GeoAPI interfaces and GeoTools interfaces:
-
-   - GeoTools interfaces are often read-write (with set methods or direct list access), where org.opengis interfaces are read-only.
-
-     This is an important distinction, having immutable interfaces avoids requirement to copies when sharing a data structure between threads. The filter and style classes have a lot of workarounds with ``clone()`` and ``cast()`` methods to bridge this difference.
-
-   - GeoTools interfaces often have extra helper methods to make the data structure easier to use (and thus may not be minimal).
-  
-     Use of interface default methods for extra helper methods can provide ease-of-use comforts while avoiding
-     requiring boiler-plate code in each implementation.
-  
-     ```java
-     public Object accept(StyleVisitor visitor, Object data) {
-       return visitor.visit(this, data);
-     }
-     ```
 
 References:
 
