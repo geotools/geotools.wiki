@@ -1,4 +1,4 @@
-* Contact: [Jody Garnett](https://github.com/jodygarnett
+* Contact: [Jody Garnett](https://github.com/jodygarnett)
 * Tracker: [<https://osgeo-org.atlassian.net/browse/GEOT-1234>](https://osgeo-org.atlassian.net/browse/GEOT-7466)
 * TLDR: Change from sphinx-build to mkdocs for documentation generation
 * Branch: <https://github.com/geotools/geotools/tree/mkdocs>
@@ -60,6 +60,7 @@ References:
 * [OGC documents](http://github.com/jodygarnett/translate)
 * https://squidfunk.github.io/mkdocs-material/
 * https://www.mkdocs.org
+* GeoNetwork: [sphinx-build](https://geonetwork-opensource.org/manuals/4.0.x/en/overview/index.html) vs [mkdocs](https://jodygarnett.github.io/core-geonetwork/4.2.5/)
 
 # Assigned to Release
 
