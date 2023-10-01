@@ -12,19 +12,9 @@ The Journey is tough but the destination appears worth it.
 * Previously I learned convert content and not rewrite at the same time
 * This time I learned not to edit at all and made a script http://github.com/jodygarnett/translate
 * The script uses ``pandoc`` and then cleans up the mess for any ``sphinx-build`` directives that pandoc cannot support
-* A lot of the work went into reverse engineering `doc` and `ref` directives, and processing `toctree` directives that we would not wish to do by hand. These are all sphinx-build directives that require knowledge beyond a single file
+* A lot of the work went into reverse engineering `doc` and `ref` directives, and processing `toctree` directives that we would not wish to do by hand. These are all sphinx-build directives that require knowledge of documentation structure beyond a single file.
 * With such a powerful script it was often faster to fix problems in RST and re-convert (example for unexpected block quotes due to indenting)
 * Compare example [sphinx-build](https://geonetwork-opensource.org/manuals/4.0.x/en/overview/index.html) vs [mkdocs](https://jodygarnett.github.io/core-geonetwork/4.2.5/)
-
-Markdown is less expressive than sphinx-build, so we have to rely on a strong writing guideline to capture conventions that are no longer enforced by inline directives:
-
-| Markdown Convention.     | sphinx-build inline directive |
-|--------------------------|-------------------------------|
-| `**strong**`             | gui label, menu selection     |
-| `` `monospace` ``        | text input, item selection    |
-| `*emphasis*`             | figure (caption)              |
-| `***strong-emphasis***`  | application, command          |
-| **`monospace-strong`**   | file                          |
 
 The destination:
 
@@ -38,9 +28,19 @@ The destination:
 
 * Disappointing: We give up some explicit features (guilabel, menuselection, file, download) and can make do with a clear writing guideline. It seems I may of been the only person appreciating these capabilities of sphinx-build
 
-* Great: Some of the advanced features we enjoy like literal-include are covered by mkdocs plugins(so the result is not simple markdown)
+* Great: Some of the advanced features we enjoy like literal-include are covered by markdown extensions 
 
 * Bonus: version management for docs is much nicer
+
+Markdown is less expressive than sphinx-build, so we have to rely on a strong writing guideline to capture conventions that are no longer enforced by inline directives:
+
+| Markdown Convention.     | sphinx-build inline directive |
+|--------------------------|-------------------------------|
+| `**strong**`             | gui label, menu selection     |
+| `` `monospace` ``        | text input, item selection    |
+| `*emphasis*`             | figure (caption)              |
+| `***strong-emphasis***`  | application, command          |
+| **`monospace-strong`**   | file                          |
 
 References:
 
