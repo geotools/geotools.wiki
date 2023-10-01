@@ -7,9 +7,82 @@
 
 Change from sphinx-build and reStructuredText to mkdocs and MarkDown.
 
-```bash
-mkdocs serve
-```
+The Journey is tough but the destination appears worth it.
+
+* Previously I learned convert content and not rewrite at the same time
+* This time I learned not to edit at all and made a script http://github.com/jodygarnett/translate
+* The script uses ``pandoc`` and then cleans up the mess for any ``sphinx-build`` directives that pandoc cannot support
+* A lot of the work went into reverse engineering `doc` and `ref` directives, and processing `toctree` directives that we would not wish to do by hand. These are all sphinx-build directives that require knowledge beyond a single file
+* With such a powerful script it was often faster to fix problems in RST and re-convert (example for unexpected block quotes due to indenting)
+* Compare example [sphinx-build](https://geonetwork-opensource.org/manuals/4.0.x/en/overview/index.html) vs [mkdocs](https://jodygarnett.github.io/core-geonetwork/4.2.5/)
+
+Markdown is less expressive than sphinx-build, so we have to rely on a strong writing guideline to capture conventions that are no longer enforced by inline directives:
+
+| Markdown Convention.     | sphinx-build inline directive |
+|--------------------------|-------------------------------|
+| `**strong**`             | gui label, menu selection     |
+| `` `monospace` ``        | text input, item selection    |
+| `*emphasis*`             | figure (caption)              |
+| `***strong-emphasis***`  | application, command          |
+| **`monospace-strong`**   | file                          |
+
+The destination:
+
+* mkdocs build is faster, and responsive when editing
+
+* the material theme is very good and well supported
+
+* mkdocs.yml requires a navigation tree of all pages (but there may be a plugin to glob *.md files)
+
+* Amazing: the search actually works
+
+* Disappointing: We give up some explicit features (guilabel, menuselection, file, download) and can make do with a clear writing guideline. It seems I may of been the only person appreciating these capabilities of sphinx-build
+
+* Great: Some of the advanced features we enjoy like literal-include are covered by mkdocs plugins(so the result is not simple markdown)
+
+* Bonus: version management for docs is much nicer
+
+References:
+
+* [OGC documents](http://github.com/jodygarnett/translate)
+* https://squidfunk.github.io/mkdocs-material/
+* https://www.mkdocs.org
+
+# Assigned to Release
+
+If I can get this done for the 30.0 release (next week) it would be a good time to do so; much of the documentation needs updating and this would be a good visual change to go along with the code change. 
+
+GeoTools 30.0
+
+# Status
+
+Choose one of:
+
+* [x] Under Discussion
+* [ ] In Progress
+* [ ] Completed
+* [ ] Rejected,
+* [ ] Deferred
+
+Voting:
+
+* Andrea Aime:
+* Ian Turton:
+* Jody Garnett:
+* Nuno Oliveira:
+* Simone Giannecchini:
+* Torben Barsballe:
+
+# Tasks
+
+_This section is used to make sure your proposal is complete (did you remember documentation?) and has enough paid or volunteer time lined up to be a success. Use initials to indicate volunteer, or :warning: where volunteer is neededs. Proposals that lack resources to be successful are unlikely to be approved._
+
+1. Run the script on geotools user docs
+2. Update script to handle literal includes for code examples, using the mkdocs-include plugin
+3. Update maven to call mkdocs rather than sphinx-build, packaging and so on remains unchanged
+5. Backport to 30.x branch (in time for release)
+
+## Documentation Change
 
 BEFORE:
 ```rst
@@ -54,44 +127,3 @@ and [extension](extension)`.
    
    Version: {{ version }}
 ```
-
-References:
-
-* [OGC documents](http://github.com/jodygarnett/translate)
-* https://squidfunk.github.io/mkdocs-material/
-* https://www.mkdocs.org
-* GeoNetwork: [sphinx-build](https://geonetwork-opensource.org/manuals/4.0.x/en/overview/index.html) vs [mkdocs](https://jodygarnett.github.io/core-geonetwork/4.2.5/)
-
-# Assigned to Release
-
-If I can get this done for the 30.0 release (next week) it would be a good time to do so; much of the documentation needs updating and this would be a good visual change to go along with the code change. 
-
-GeoTools 30.0
-
-# Status
-
-Choose one of:
-
-* [x] Under Discussion
-* [ ] In Progress
-* [ ] Completed
-* [ ] Rejected,
-* [ ] Deferred
-
-Voting:
-
-* Andrea Aime:
-* Ian Turton:
-* Jody Garnett:
-* Nuno Oliveira:
-* Simone Giannecchini:
-* Torben Barsballe:
-
-# Tasks
-
-_This section is used to make sure your proposal is complete (did you remember documentation?) and has enough paid or volunteer time lined up to be a success. Use initials to indicate volunteer, or :warning: where volunteer is neededs. Proposals that lack resources to be successful are unlikely to be approved._
-
-1. Run the script on geotools user docs
-2. Update script to handle literal includes for code examples, using the mkdocs-include plugin
-3. Update maven to call mkdocs rather than sphinx-build, packaging and so on remains unchanged
-5. Backport to 30.x branch (in time for release)
