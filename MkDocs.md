@@ -7,6 +7,8 @@
 
 Change from sphinx-build and reStructuredText to mkdocs and MarkDown.
 
+<img width="1052" alt="image" src="https://github.com/geotools/geotools/assets/629681/73f11e36-94c4-425e-84d9-c01b869b9e12">
+
 The Journey is tough but the destination appears worth it.
 
 * Previously I learned convert content and not rewrite at the same time
