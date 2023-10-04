@@ -16,7 +16,7 @@ The Journey is tough but the destination appears worth it.
 * The script uses ``pandoc`` and then cleans up the mess for any ``sphinx-build`` directives that pandoc cannot support
 * A lot of the work went into reverse engineering `doc` and `ref` directives, and processing `toctree` directives that we would not wish to do by hand. These are all sphinx-build directives that require knowledge of documentation structure beyond a single file.
 * With such a powerful script it was often faster to fix problems in RST and re-convert (example for unexpected block quotes due to indenting)
-* Compare example [sphinx-build](https://geonetwork-opensource.org/manuals/4.0.x/en/overview/index.html) vs [mkdocs](https://jodygarnett.github.io/core-geonetwork/4.2.5/)
+* geonetwork: [sphinx-build](https://geonetwork-opensource.org/manuals/4.0.x/en/overview/index.html) vs [mkdocs](https://docs.geonetwork-opensource.org/4.2/)
 
 The destination:
 
@@ -33,6 +33,8 @@ The destination:
 * Great: Some of the advanced features we enjoy like literal-include are covered by markdown extensions 
 
 * Bonus: version management for docs is much nicer
+
+### About writing guidelines
 
 Markdown is less expressive than sphinx-build, so we have to rely on a strong writing guideline to capture conventions that are no longer enforced by inline directives:
 
