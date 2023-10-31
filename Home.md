@@ -14,7 +14,7 @@ Content:
 * [[Development]]
 * [[Linking to SVN]]
 
-![osgeo-project.png](home/osgeo-project.png)  <!-- .element height="50%" width="50%" -->
+<img src="https://github.com/geotools/geotools/wiki/home/osgeo-project.png" width="296" height="128"/>
 
 ## Wiki Tips and Instructions
 
