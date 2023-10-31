@@ -4,7 +4,7 @@ GeoTools is a "Java GeoSpatial Toolkit" providing an open source ([LGPL](https:/
 
 ## Sponsorship Opportunities
 
-GeoTools is looking at a significant challenge obtaining Java 21 LTS compatibility, with several sponsorship opportunities anticipated for key technical challenges.
+GeoTools is looking at a significant challenges in 2024, with several sponsorship opportunities anticipated for key technical challenges.
 
 * sphinx-build to mkdocs
 
