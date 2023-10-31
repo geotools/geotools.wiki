@@ -35,7 +35,7 @@ GeoTools is looking at a significant challenge obtaining Java 21 LTS compatibili
   
   Spring 5.3 support ends December 2024, and with it spring-framework support for Java Enterprise Edition.
   
-  The project was donated to the Eclipse Foundation as "Jakarta Enterprise Edition".
+  The JavaEE project was donated to the Eclipse Foundation as "Jakarta Enterprise Edition".
   Migrating to JakartaEE will likely obsolete a number of GeoTools dependencies requiring replacement or upgrade.
   
   **Deadline: December 2024**
