@@ -14,8 +14,9 @@ Annual reports as a project in the Open Source Geospatial Foundation:
 -   [Annual Report 2008](Annual-Report-2008)
 -   [Annual Report 2007](Annual-Report-2007) - [blog](http://geotoolsnews.blogspot.ca/2007/10/geotools-was-really-well-represented-at.html)
 
-Budget requests:
+Project planning and budget:
 
+- [[GeoTools Budget 2024]]
 - [[GeoTools Budget Request 2023]]
 - [[GeoTools Budget Request 2022]]
 - [[GeoTools Budget Request 2021]]
