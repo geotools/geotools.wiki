@@ -39,4 +39,14 @@ Easy for one-time donations, although PayPal takes a small overhead:
 
 ### Donate via GitHub Sponsors
 
+1.  Visit GitHub Sponsors page for [OSGeo](https://github.com/sponsors/OSGeo)
+
+2.  Select a monthly donation sponsorship tier.
+
+     Tip: Select $50/montly to qualify for OSGeo Bronze Sponsorship
+
+3.  OSGeo Treasurer will contact both you and the GeoServer PSC to acknowledge your sponsorship:
+     
+     * Please have a logo ready for your organization if you wish to be recognized publicly
+     * As with any OSGeo activity your sponsorship (at your request) will be cross listed on the OSGeo [sponsorship page](http://osgeo.org/sponsors/).
 
