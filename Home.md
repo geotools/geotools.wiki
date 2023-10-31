@@ -8,6 +8,7 @@ Development:
 Content:
 
 * [[About]]
+* [[Sponsorship]]
 * [[Articles]]
 * [[Formal Correspondence]]
 * [[Development]]
