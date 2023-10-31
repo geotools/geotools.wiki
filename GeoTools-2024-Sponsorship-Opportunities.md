@@ -6,55 +6,72 @@ GeoTools is a "Java GeoSpatial Toolkit" providing an open source ([LGPL](https:/
 
 GeoTools is looking at a significant challenge obtaining Java 21 LTS compatibility, with several sponsorship opportunities anticipated for key technical challenges.
 
-* Java 21 LTS Compatibility
+* sphinx-build to mkdocs
+
+  [Proposed](MkDocs) activity to transitioned from reStructuredText to markdown.
+  If sponsors are interested in this activity it would be a welcome change, it is a common request.
+
+* Jira to GitHub issues 
   
-  Java 21 is now available, GeoTools requires some changes to work in this environment. 
+  GeoTools has used Jira for many years, however maintaining an issue tracker separate from codebase makes the project harder to mange.
+  If sponsors are interested in this activity it would be a welcome change, it is a common request.
+
+* Java 17 LTS Build
+  
+  Java 11 support ends October 2024, some changes are required to build in Java 17 environment.
+
+  **Deadline: October 2024**
   
 * Java Advanced Imaging -> ImageN transition
   
   JAI was originally setup with the Java 2 plugin system. The plugin system was replaced with a module system in Java 9.
-  With Java 21 further restrictions are in place restricting the ``javax`` packages.
+  With Java 17 further restrictions are in place restricting the use ``javax`` packages by JAI.
   
   We prepared for this day, working with Oracle to donate the JAI codebase to the Eclispe Foundation as the ImageN project.
 
+  **Deadline: October 2024**
+
 * We anticipate supporting downstream projects migrating to JakartaEE.
   
-  This activity will likely obsolete a number of GeoTools dependencies requiring replacement or upgrade.
+  Spring 5.3 support ends December 2024, and with it spring-framework support for Java Enterprise Edition.
+  
+  The project was donated to the Eclipse Foundation as "Jakarta Enterprise Edition".
+  Migrating to JakartaEE will likely obsolete a number of GeoTools dependencies requiring replacement or upgrade.
+  
+  **Deadline: December 2024**
 
 * We anticipate supporting downstream projects and service providers meet CRA reporting requirements.
   
   Draft legislation identifies rapid disclosure and patching as two priorities that would impact GeoTools operation.
-  Other requirements such as notification will require voluntairy participation to remain informed.
+  Other requirements such as notification will require voluntary participation to remain informed.
 
 Financing these activities is an important goal: the above topics are a lot of work, but do not pose a technical risk. GeoTools has an excellent track record of meeting goals with recent org.geotools.api and log4j activities completing successfully.
 
 Your [[Sponsorship]] of GeoTools is managed by the OpenSource Geospatial Foundation. OSGeo provides [public recognition](http://osgeo.org/sponsors/) of sponsors annually. 
 
-## OSGeo Budget Request
-
-| ---: | --- |
-| $500 | Operational budget |
-| $0 | Maintenance activities |
-| $0 | Code sprint participation |
-| $0 | AGM Attendance |
-
-### Operational budget
-
-We request a small operational budget to facilitate PSC operation.
-
-### Maintenance Activities
-
-### Security Vulnerability
-
-
-
-### Code sprint participation
+## Code sprints
 
 The following code sprints are of interest to our community:
 
 * GeoTools Code Sprint
 * OSGeo Code Sprint
 * OGC Code Sprints on standards development
+
+GeoTools participation in these activities will be in the context of the sponsorship opportunities defined above.
+
+## OSGeo Budget Request
+
+| request | activity |
+| ----:| --- |
+| $500 | Operational |
+| $1500 | Security CRA reporting requirements |
+| $0 | AGM Attendance |
+
+### Operational
+
+We request a small operational budget to facilitate PSC operation.
+
+GeoTools PSC has traditionally used operation funds to support infrastructure changes, or to sponsor libraries and tools that have made our project more successful.
 
 ### AGM Attendance
 
