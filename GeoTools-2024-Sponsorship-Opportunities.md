@@ -69,9 +69,15 @@ GeoTools participation in these activities will be in the context of the sponsor
 
 ### Operational
 
-We request a small operational budget to facilitate PSC operation.
+$500: Request a small operational budget to facilitate PSC operation.
 
 GeoTools PSC has traditionally used operation funds to support infrastructure changes, or to sponsor libraries and tools that have made our project more successful.
+
+### Security CRA reporting requirements
+
+$1500: Request funding to facilitate communication with downstream projects and service providers. Goal is gather requirements, and assemble a proposal to vulnerability reporting and communication requirements.
+
+Any kind of "phone home" or "monitoring" requirements are expected to be especially bothersome for downstream applications. A sensible response may be to provide a library method downstream applications can use to check for vulnerabilities over time (that would check against an OSGeo website).
 
 ### AGM Attendance
 
