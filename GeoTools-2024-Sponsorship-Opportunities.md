@@ -47,7 +47,7 @@ GeoTools is looking at a significant challenges in 2024, with several sponsorshi
 
 Financing these activities is an important goal: the above topics are a lot of work, but do not pose a technical risk. GeoTools has an excellent track record of meeting goals with recent org.geotools.api and log4j activities completing successfully.
 
-Your [[Sponsorship]] of GeoTools is managed by the OpenSource Geospatial Foundation. OSGeo provides [public recognition](http://osgeo.org/sponsors/) of sponsors annually. 
+Your [[Sponsorship]] of GeoTools is managed by the OpenSource Geospatial Foundation. OSGeo provides [public recognition](http://osgeo.org/sponsors/) of sponsors annually. GeoTools maintains a tradition of highlighting sponsors in blog posts, project presentations and release announcements to acknowledge financial assistance received.
 
 ## Code sprints
 
