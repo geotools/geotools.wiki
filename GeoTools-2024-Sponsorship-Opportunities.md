@@ -18,9 +18,9 @@ GeoTools is looking at a significant challenges in 2024, with several sponsorshi
 
 * Java 17 LTS Build
   
-  Java 11 support ends October 2024, some changes are required to build in Java 17 environment.
+  Java 11 support was supposed to end on September 2024, but has now been delayed. Yet, Spring 6 (see later) will only support Java 17, so we are going to need a Java 17 environment anyways to support GeoServer evolution.
 
-  **Deadline: October 2024**
+  **Deadline: December 2024**
   
 * Java Advanced Imaging -> ImageN transition
   
