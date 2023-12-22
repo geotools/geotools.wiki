@@ -28,7 +28,7 @@ The larger picture (beyond just a proposal for a new project) is a four step joi
 
 The advantage of this game plan is the ability to benchmark raster processing engine against java advanced imaging and confirm performance targets are met. By supporting the raster-processing-engine api each project can transition at their own pace.
 
-# Initial 2016 Scope
+## Initial 2016 Scope
 
 Create a *Raster Processing Engine*:
 
