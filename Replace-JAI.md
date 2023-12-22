@@ -28,7 +28,7 @@ The larger picture (beyond just a proposal for a new project) is a four step joi
 
 The advantage of this game plan is the ability to benchmark raster processing engine against java advanced imaging and confirm performance targets are met. By supporting the raster-processing-engine api each project can transition at their own pace.
 
-# Scope
+# Initial 2016 Scope
 
 Create a *Raster Processing Engine*:
 
@@ -44,17 +44,36 @@ Impact:
 - raster process: base class for WPS raster process (tend not to this approach)
 - grid coverage wrapper: geotools operators classes that handle raster + bounds 
 
-## Approach
+### Approach
 
 We would like to *carefully* create a replacement, with a minimal disruption, keeping in mind that applications (and organizations) world wide are dependent on this functionality.
 
 GeoTools operations currently wrap JAI operations. We are not in position to reuse JAI Interfaces (due to license restrictions). Our approach is to create a new API, and update the GeoTools wrappers, carefully shielding downstream projects from the change of image proccessing library.
 
-## Clarification
+### Clarification
 
 JAI provides both tile staging (loading data into an in-memory tile cache) and image processing (working on the individual tiles once in memory). This is a key point of difference allowing GeoTools to work with images larger than memory. Indeed image processing libraries can be used to implement "native" JAI Operations at this stage.
 
 To keep this goal in mind we will focus on "Tile Processing" when discussing scope.
+
+## Updated 2018 Scope
+
+As work on LocationTech Raster Processing Engine began at LocationTech we made one last-ditch effort to contact Oracle.
+
+Thanks to Andrea Ross and some careful negotiation we arranged the donation of the JAI codebase to the Eclipse Foundation.
+
+1. Raster Processing Engine was renamed as ImageN: 
+2. The source code has been integrated and compiles in a modern maven environment
+3. Documentation was converted to Markdown
+4. Pending: Test cases were not donated to the project and will need to be written.
+   
+   * short term: While we can trust integration testing at the JAI-EXT and GeoTools level; a minimum of test cases should be be included.
+   * medium term: Add Unit tests as issues are encountered and fixed
+   * long term:  Use the perceptual difference testing code from GeoTools and build up a suite of test examples. This approach has been used successfully by the JTS Topology Suite and promote library stability.
+
+5. Pending: Port JAI-EXT operations and functionality to a JAI-EXT 2.x, or ImageN-Ext 1.x, or integrate with ImageN project directly.
+
+Thanks to Boundless for starting this process, and Jody Garnett for working on this activity thus far.
 
 ## ImageIO and ImageIO-EXT
 
