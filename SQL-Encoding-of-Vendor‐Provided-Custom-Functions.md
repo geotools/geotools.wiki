@@ -64,6 +64,8 @@ In [`FilterToSqlHelper`](https://github.com/geotools/geotools/blob/main/modules/
 
 1. Function classes implementing the proposed tag interface(s) always get encoded in SQL, no matter what the store's _encode functions_ option is set to (that is, the registration of the tag interface happens out of the `if (encodeFunctions) {` branch).
 
+   Actually, I guess, that's not the best idea...
+
 2. Using two distinct tag interfaces, `SQLEncodableFunction` and `ForcedSQLEncodedFunction`. The first is registered inside the `if (encodeFunctions) {` branch, the latter one out of it.
 
 References:
