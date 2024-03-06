@@ -34,7 +34,7 @@ Change control is managed using quick proposals which are reviewed, discussed an
 The following [[template]] can be cut and pasted when creating a new proposal:
 
 ```Markdown
-* Contact: [whoami](https://github.com/whoami
+* Contact: [whoami](https://github.com/whoami)
 * Tracker: <https://osgeo-org.atlassian.net/browse/GEOT-1234>
 * TLDR: one line description
 * Branch: <https://github.com/geotools/geotools/tree/matrix>
