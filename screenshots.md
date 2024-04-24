@@ -95,6 +95,8 @@ Geostatistical charts
 
 ## ESA SNAP
 
+https://step.esa.int/main/
+
 ![ESA SNAP V10](https://github.com/geotools/geotools/assets/114815570/702df04c-4a63-4ef1-b6a4-04bc014a6078)
 
 SNAP showing Landsat data together with an S2 Cloudless basemap from a WMS server and a country boundary shapefile.
