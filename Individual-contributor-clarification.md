@@ -1,7 +1,7 @@
 * Contact: [Peter Smythe](https://github.com/petersmythe)
-* Tracker: TODO <https://osgeo-org.atlassian.net/browse/GEOT-1234>
+* Tracker: https://osgeo-org.atlassian.net/browse/GEOT-7561
 * TLDR: Similar to GeoServer GSIP224, a quick proposal to update the language to reflect GeoTools commit access is granted to individuals (not a group).
-* Branch: N/A <https://github.com/geotools/geotools/tree/matrix>
+* Branch: N/A 
 
 # Description
 
