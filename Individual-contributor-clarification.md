@@ -5,7 +5,11 @@
 
 # Description
 
-A quick proposal to update the language to reflect GeoTools commit access is granted to individuals (not a group).
+A quick proposal to update the language to reflect GeoTools commit access is granted to individuals (not a group). 
+
+### Proposed text:
+
+Updating https://docs.geotools.org/latest/developer/procedures/contribution_license.html
 
 > All new [contributors](https://docs.geotools.org/latest/developer/roles/contributor.html) will be required to grant copyright to the foundation using a [Contributor Licenses](https://www.osgeo.org/about/licenses/):
 > 
