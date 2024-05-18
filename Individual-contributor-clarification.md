@@ -31,8 +31,8 @@ GeoTools 31.1
 
 Choose one of:
 
-* [x] Under Discussion
-* [ ] In Progress
+* [ ] Under Discussion
+* [x] In Progress
 * [ ] Completed
 * [ ] Rejected,
 * [ ] Deferred
@@ -43,12 +43,12 @@ Voting:
 * Ian Turton: +1
 * Jody Garnett: +1
 * Nuno Oliveira:
-* Simone Giannecchini:
+* Simone Giannecchini: +1
 * Torben Barsballe:
 
 # Tasks
 
-1. Update documentation: https://docs.geotools.org/latest/developer/procedures/contribution_license.html
+1. Update documentation: https://docs.geotools.org/latest/developer/procedures/contribution_license.html via https://github.com/geotools/geotools/pull/4766
 
 # API Change
 
