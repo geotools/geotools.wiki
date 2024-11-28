@@ -1,5 +1,9 @@
 Sponsorship and associated recognition is an opportunity for the team to thank those who can contribute financially.
 
+2024 [[GeoTools-2024-Sponsorship-Opportunities]]
+
+* No sponsorship in 2024
+
 2023 sponsors:
 
 * [Open Source Geospatial Foundation](http://osgeo.org/) - OpenGIS Harmonization Activity
