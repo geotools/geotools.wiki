@@ -2,6 +2,7 @@
 * Tracker: <https://osgeo-org.atlassian.net/browse/GEOT-7759>
 * TLDR: Implement Maven Bill of Materials (BOM) pattern for consistent dependency management
 * Branch: <https://github.com/geotools/geotools/tree/geoserver3/geotools-bom>
+* Pull request: <https://github.com/geotools/geotools/pull/5196>
 
 # Adopt Maven Bill of Materials Pattern for GeoTools
 
