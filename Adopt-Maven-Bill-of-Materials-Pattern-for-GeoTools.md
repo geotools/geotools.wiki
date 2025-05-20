@@ -8,11 +8,17 @@
 
 ## Description
 
-This proposal aims to implement the Maven Bill of Materials (BOM) pattern across GeoTools to improve dependency management, module versioning, and build reproducibility. Modern Java projects typically use BOMs to manage dependencies and provide consistent versioning across modules. This approach is used by Spring Boot, Spring Framework, Quarkus, Jakarta EE, and many other large Java projects.
+This proposal aims to implement the [Maven Bill of Materials (BOM)](https://maven.apache.org/guides/introduction/introduction-to-dependency-mechanism.html#bill-of-materials-bom-poms) pattern across GeoTools to improve dependency management, module versioning, and build reproducibility.
 
-A BOM (Bill of Materials) is a special POM file that manages dependency versions across a project. Rather than specifying versions for each dependency individually, you can import the BOM which provides consistent versioning.
+* A BOM (Bill of Materials) is a special POM file that manages dependency versions across a project. Rather than specifying versions for each dependency individually, you can import the BOM which provides consistent versioning.
 
-A key principle of this proposal is establishing a single, canonical source of truth for all dependency versions - both GeoTools modules and third-party libraries. Currently, there's a disconnect between internal dependency management (versions scattered across various module POMs and properties in the root POM) and how downstream projects consume GeoTools. By implementing BOMs that are used both internally by GeoTools modules and externally by downstream projects, we avoid the maintenance burden of maintaining two separate dependency management systems. The alternative approach - having BOMs only for downstream use while retaining the current version management for internal modules - would create duplication and potential inconsistencies.
+* Modern Java projects typically use BOMs to manage dependencies and provide consistent versioning across modules. This approach is used by Spring Boot, Spring Framework, Quarkus, Jakarta EE, and many other large Java projects.
+
+A key principle of this proposal is establishing a single, canonical source of truth for all dependency versions - both GeoTools modules and third-party libraries. Currently, there's a disconnect between internal dependency management (versions scattered across various module POMs and properties in the root POM) and how downstream projects consume GeoTools.
+
+* By implementing BOMs that are used both internally by GeoTools modules and externally by downstream projects, we avoid the maintenance burden of maintaining two separate dependency management systems.
+
+* The alternative approach - having BOMs only for downstream use while retaining the current version management for internal modules - would create duplication and potential inconsistencies.
 
 The implementation adds two key BOM modules:
 
@@ -46,7 +52,7 @@ The BOM pattern provides a clean solution by centralizing version management:
 </dependency>
 ```
 
-This proposal is directly related to the "GeoServer 3" project's modernization efforts and will simplify dependency management for all downstream projects that use GeoTools.
+This proposal is directly related to the "GeoServer 3" project's modernization efforts and will simplify dependency management for all downstream projects that use GeoTools. It is help to do this activity before updating to Java 17 LTS (which will update a lot of dependencies). 
 
 References:
 
