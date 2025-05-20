@@ -75,7 +75,7 @@ GeoTools `34.0`
 Voting:
 * Andrea Aime:
 * Ian Turton:
-* Jody Garnett:
+* Jody Garnett: +1
 * Nuno Oliveira:
 * Simone Giannecchini:
 * Torben Barsballe:
