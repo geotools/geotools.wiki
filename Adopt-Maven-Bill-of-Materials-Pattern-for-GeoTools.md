@@ -22,7 +22,7 @@ A key principle of this proposal is establishing a single, canonical source of t
 
 The implementation adds two key BOM modules:
 
-1. `geotools-platform-dependencies` BOM: Manages all third-party dependency versions
+1. `gt-platform-dependencies` BOM: Manages all third-party dependency versions
 2. `gt-bom`: Provides version management for all GeoTools modules
 
 GeoTools currently has several dependency management issues that this proposal addresses:
@@ -82,12 +82,12 @@ Voting:
 
 ## Tasks
 
-1. Create `platform-dependencies` BOM module
+1. Create `gt-platform-dependencies` BOM module
    * Define third-party dependency versions
    * Organize by library categories
    
 2. Create `gt-bom` module
-   * Import platform-dependencies
+   * Import gt-platform-dependencies
    * Include all GeoTools modules
    * Add test artifacts with proper classifiers
    
