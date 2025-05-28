@@ -1,5 +1,5 @@
 * Contact: [Gabriel Roldan](https://github.com/groldan)
-* Tracker: <https://osgeo-org.atlassian.net/browse/GEOT-XXXX>
+* Tracker: <https://osgeo-org.atlassian.net/browse/GEOT-7759>
 * TLDR: Upgrade GeoTools build to Java 17 baseline for GeoServer 3 Spring Framework 6 compatibility
 * Branch: <https://github.com/groldan/geotools/tree/geoserver3/java17>
 
