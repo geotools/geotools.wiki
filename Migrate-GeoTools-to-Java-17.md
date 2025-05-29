@@ -45,14 +45,19 @@ GeoTools 34
 
 * Andrea Aime:
 * Ian Turton:
-* Jody Garnett:
+* Jody Garnett: +1
 * Nuno Oliveira:
 * Simone Giannecchini:
 * Torben Barsballe:
 
+Community support:
+
+* Gabriel Roldan (initial motion)
+
 # Tasks
 
 **Phase 1 (Build Stabilization):**
+
 1. Update build configuration
    - Configure maven-enforcer-plugin for Java 17
    - Update GitHub Actions workflows  
@@ -69,6 +74,7 @@ GeoTools 34
    - Note breaking change in [upgrading page](http://docs.geotools.org/latest/userguide/welcome/upgrade.html)
 
 **Phase 2 (Code Modernization - after Phase 1 stable):**
+
 1. Apply OpenRewrite Java 17 migration recipe
    - Exclude JakartaEE upgrades (reserved for Milestone 2)
    - Modernize language features where appropriate
