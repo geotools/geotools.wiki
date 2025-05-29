@@ -36,7 +36,7 @@ GeoTools 34
 # Status
 
 * [x] Under Discussion
-* [ ] In Progress
+* [x] In Progress
 * [ ] Completed
 * [ ] Rejected
 * [ ] Deferred
@@ -44,7 +44,7 @@ GeoTools 34
 ## Voting:
 
 * Andrea Aime:
-* Ian Turton:
+* Ian Turton: +1
 * Jody Garnett: +1
 * Nuno Oliveira:
 * Simone Giannecchini:
