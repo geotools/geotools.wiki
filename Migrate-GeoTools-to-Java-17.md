@@ -53,6 +53,7 @@ GeoTools 34
 Community support:
 
 * Gabriel Roldan (initial motion)
+* Peter Smythe: +1
 
 # Tasks
 
