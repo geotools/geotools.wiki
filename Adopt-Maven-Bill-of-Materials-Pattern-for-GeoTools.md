@@ -67,13 +67,13 @@ GeoTools `34.0`
 ## Status
 
 * [x] Under Discussion
-* [ ] In Progress
+* [x] In Progress
 * [ ] Completed
 * [ ] Rejected
 * [ ] Deferred
 
 Voting:
-* Andrea Aime:
+* Andrea Aime: +1
 * Ian Turton: +1
 * Jody Garnett: +1
 * Nuno Oliveira:
