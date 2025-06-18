@@ -54,13 +54,14 @@ GeoTools 34
 * Ian Turton: +1
 * Jody Garnett: +1
 * Nuno Oliveira:
-* Simone Giannecchini:
-* Torben Barsballe:
+* Simone Giannecchini: +0
+* Torben Barsballe: +1
 
 Community support:
 
-* Gabriel Roldan (initial motion)
+* Gabriel Roldan + 1 (initial motion)
 * Peter Smythe: +1
+* Jukka: +1
 
 # Tasks
 
