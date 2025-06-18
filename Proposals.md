@@ -2,8 +2,6 @@ Change proposals are added to this page. To create a new proposal see [[Home]] f
 
 The following are proposals considered by the GeoTools community, following our [change proposal procedure](http://docs.geotools.org/latest/developer/procedures/proposal.html). The pages are the proposal in their final form, if you wish to explore the discussion associated with each proposal please review the Jira issue and email links provided with each one.
 
-* [[Migrate GeoTools to Java 17]]
-* [[Adopt Maven Bill of Materials Pattern for GeoTools]]
 * [[MkDocs]]
 * [[SQL Encoding of Vendor‐Provided Custom Functions]]
 
@@ -11,6 +9,11 @@ Completed
 =========
 
 Proposals that have been approved and completed are listed under the release in which they first make a public appearance.
+
+## 34.x
+
+* [[Migrate GeoTools to Java 17]]
+* [[Adopt Maven Bill of Materials Pattern for GeoTools]]
 
 ## 30.x
 
