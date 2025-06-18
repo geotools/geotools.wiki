@@ -10,7 +10,9 @@ This change is essential for the GeoServer 3 crowdfunding effort to migrate to S
 
 While GeoServer, GeoTools, and GeoWebcache can run on Java 17, compilation requires addressing module system restrictions and updating build tooling.
 
-The upgrade is split into two phases within GeoServer 3 Milestone 1:
+**GeoTools 34.x**
+
+The upgrade is split into two phases within GeoServer 3 Milestone 1 activities:
 
 **Phase 1:** Build infrastructure stabilization
 - Maven build configuration updates to enforce Java 17
@@ -21,8 +23,13 @@ The upgrade is split into two phases within GeoServer 3 Milestone 1:
 
 **Phase 2:** Code modernization (after Phase 1 is stable)
 - Run OpenRewrite "Migrate to Java 17" recipe without JakartaEE upgrades, applying Java 17 language features (text blocks, pattern matching, etc.)
-- Keep javax packages (JakartaEE migration reserved for Milestone 2)
+- Keep javax packages (JakartaEE migration reserved for GeoTools 35.x below)
 
+These changes are scheduled for GeoTools 34.0 release in September.
+
+**GeoTools 35.0**
+
+- JakarataEE migration as part of GS3 Milestone 2 activities
 References:
 
 * [GeoServer 3 Crowdfunding](https://geoserver.org/sponsor/gs3-crowdfunding)
