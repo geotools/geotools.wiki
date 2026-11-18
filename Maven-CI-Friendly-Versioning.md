@@ -10,7 +10,7 @@ Maven offers an easier to manage "CI Friendly" versioning, allowing us to update
 <revision>35.3-SNAPSHOT</revision>
 ```
 
-I would also like to transition to the maven standard: `35.3-SNAPSHOT` --> `35.3` --> `35.4-SNAPSHOT` so that the `35.x` branch has a clear change history with tags visible as we go. This is compatible with the maven-release-plugin.
+I would also like to transition to the maven standard: `35.3-SNAPSHOT` --> `35.3` --> `35.4-SNAPSHOT` so that the `35.x` branch has a clear change history with tags visible as we go.
 
 References:
 
