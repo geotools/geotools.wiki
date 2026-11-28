@@ -1,7 +1,8 @@
 * Contact: [jodygarnett](https://github.com/jodygarnett
-* Tracker: 
+* Tracker: https://osgeo-org.atlassian.net/jira/browse/GEOT-8042
 * TLDR: Adopt Maven CI Friendly versioning fir release process
 * Branch: All active branches
+* https://github.com/geotools/geotools/pull/6090
 
 # Description
 
