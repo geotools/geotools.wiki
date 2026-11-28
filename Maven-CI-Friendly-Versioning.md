@@ -2,7 +2,6 @@
 * Tracker: https://osgeo-org.atlassian.net/jira/browse/GEOT-8042
 * TLDR: Adopt Maven CI Friendly versioning fir release process
 * Branch: All active branches
-* https://github.com/geotools/geotools/pull/6090
 
 # Description
 
@@ -16,7 +15,8 @@ I would also like to transition to the maven standard: `35.3-SNAPSHOT` --> `35.3
 References:
 
 * [Maven CI Friendly Versions](https://maven.apache.org/guides/mini/guide-maven-ci-friendly.html) (Maven 3.5.0 feature)
-* https://osgeo-org.atlassian.net/browse/GEOS-12257 
+* https://osgeo-org.atlassian.net/browse/GEOS-12257
+* https://github.com/geotools/geotools/pull/6090 
 
 # Assigned to Release
 
